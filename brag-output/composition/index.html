@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; }
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; }
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-600.woff2') format('woff2'); font-weight: 600; }
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; }
+      /* FORGE Studio tokens, straight from assets/css/forge.css */
+      :root {
+        --ink: #0A0908; --ink-2: #121110; --steel: #2B2B2B; --bone: #F4EFE6; --dim: #A8A196;
+        --gold: #FFC247; --ember: #FF8A00;
+        --f: 'General Sans', sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--f); color: var(--bone); background: var(--ink); }
+      .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      .label { font-size: 28px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+      .label b { color: var(--gold); font-weight: 600; }
+      .gold { color: var(--gold); }
+      .mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+      .mask > span { display: inline-block; will-change: transform; }
+
+      /* ---------- Stage: furnace, grid, shards, veil with the mark-shaped hole ---------- */
+      #stage { z-index: 2; }
+      #stage svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+      #kick { position: absolute; inset: 0; transform-origin: 960px 385px; }
+      #readout { position: absolute; left: 0; right: 0; top: 770px; text-align: center; }
+      #readout .label { color: var(--gold); letter-spacing: .4em; }
+      #temp { position: relative; height: 150px; margin-top: 10px; }
+      #temp span { position: absolute; left: 0; right: 0; font-size: 140px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; opacity: 0; }
+      #strikes { position: absolute; left: 120px; bottom: 90px; }
+      #strikes span { position: absolute; left: 0; bottom: 0; opacity: 0; }
+      #hint { position: absolute; right: 120px; bottom: 90px; }
+      #lock2 { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 118px; letter-spacing: -0.035em; line-height: 1; }
+      #lock2 b { font-weight: 700; }
+      #lock2 i { font-style: normal; font-weight: 400; }
+      #head2 { position: absolute; left: 0; right: 0; top: 548px; text-align: center; }
+      #head2 .label { margin-bottom: 28px; }
+      #head2 h1 { font-size: 116px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+      #head2 h1 .mask { display: inline-block; vertical-align: top; margin-right: .22em; }
+      #head2 h1 .mask:last-child { margin-right: 0; }
+
+      /* ---------- Archive ---------- */
+      #archive { z-index: 1; }
+      #wall { position: absolute; left: 50%; top: 50%; width: 1880px; height: 1080px; margin: -540px 0 0 -940px; display: flex; gap: 24px; justify-content: center; }
+      .col { display: flex; flex-direction: column; gap: 24px; width: 356px; flex: none; }
+      .col img { width: 356px; height: 541px; object-fit: cover; border-radius: 4px; display: block; }
+      #arch-shade { position: absolute; inset: 0; background:
+        linear-gradient(15deg, rgba(10,9,8,.96) 0%, rgba(10,9,8,.82) 30%, rgba(10,9,8,.15) 62%, rgba(10,9,8,0) 80%),
+        linear-gradient(0deg, rgba(10,9,8,.6), rgba(10,9,8,0) 40%); opacity: 0; }
+      #arch-copy { position: absolute; left: 120px; bottom: 120px; }
+      #arch-copy h2 { font-size: 150px; font-weight: 600; letter-spacing: -0.045em; line-height: .95; }
+      #arch-copy p { font-size: 40px; font-weight: 500; color: var(--bone); margin-top: 26px; letter-spacing: -0.01em; }
+
+      /* ---------- Recognition ---------- */
+      .rec-bg { position: absolute; inset: 0; background: radial-gradient(900px 640px at 30% 50%, rgba(255,138,0,.16), rgba(255,138,0,0) 70%); }
+      #tv { position: absolute; left: 110px; top: 250px; width: 1010px; height: 568px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,194,71,.5), 0 40px 120px rgba(0,0,0,.6), 0 0 160px rgba(255,138,0,.18); background: #000; }
+      #tvclip { position: absolute; left: 110px; top: 250px; width: 1010px; height: 568px; object-fit: cover; border-radius: 10px; z-index: 4; }
+      #tv { z-index: 3; }
+      #onair { position: absolute; left: 110px; top: 196px; display: flex; align-items: center; gap: 14px; }
+      #onair i { width: 14px; height: 14px; border-radius: 50%; background: #FF3B2F; box-shadow: 0 0 18px #FF3B2F; display: block; }
+      .rec-copy { position: absolute; top: 50%; transform: translateY(-50%); }
+      .rec-copy .label { margin-bottom: 30px; }
+      .rec-copy h2 { font-size: 112px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+      #rec1 .rec-copy { left: 1210px; }
+      #rec2 .rec-copy { left: 120px; }
+      .rec2-bg { position: absolute; inset: 0; background: radial-gradient(760px 700px at 72% 52%, rgba(255,194,71,.18), rgba(255,194,71,0) 70%); }
+      #rolex { position: absolute; left: 1180px; top: 110px; height: 860px; width: auto; filter: drop-shadow(0 40px 80px rgba(0,0,0,.6)); }
+
+      /* ---------- Work ---------- */
+      #strike-word { position: absolute; left: 50%; top: 520px; transform: translate(-50%, -50%); font-size: 600px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #0E0D0B; -webkit-text-stroke: 2px rgba(244,239,230,.16); white-space: nowrap; }
+      #work-head { position: absolute; left: 0; right: 0; top: 96px; text-align: center; }
+      #work-head .label { margin-bottom: 22px; }
+      #work-head h2 { font-size: 92px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+      #cards { position: absolute; left: 118px; top: 400px; display: flex; gap: 28px; }
+      .card { width: 404px; }
+      .card .img { width: 404px; height: 303px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(244,239,230,.14), 0 30px 70px rgba(0,0,0,.55); background: var(--ink-2); }
+      .card img { width: 404px; height: 303px; object-fit: cover; display: block; }
+      .card h3 { font-size: 34px; font-weight: 600; letter-spacing: -0.025em; margin-top: 26px; }
+      .card .label { margin-top: 10px; font-size: 28px; letter-spacing: 0; text-transform: none; }
+
+      /* ---------- Outro ---------- */
+      .out-bg { position: absolute; inset: 0; background: radial-gradient(1100px 620px at 50% 44%, rgba(255,138,0,.17), rgba(255,138,0,0) 70%); }
+      #lockup { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+      #lockup svg { width: 214px; height: 180px; overflow: visible; }
+      #lockup .word { font-size: 150px; letter-spacing: -0.035em; line-height: 1; }
+      #lockup .word b { font-weight: 700; }
+      #lockup .word i { font-style: normal; font-weight: 400; }
+      #out-sub { position: absolute; left: 0; right: 0; top: 548px; text-align: center; font-size: 40px; font-weight: 500; color: var(--dim); letter-spacing: -0.01em; }
+      #out-url { position: absolute; left: 0; right: 0; top: 670px; display: flex; justify-content: center; align-items: center; gap: 30px; }
+      #out-url .pill { font-size: 28px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 14px 22px 12px; border-radius: 999px; }
+      #out-url .url { font-size: 72px; font-weight: 500; letter-spacing: -0.03em; }
+
+      /* ---------- Sparks, embers, vignette, flash ---------- */
+      #fx { z-index: 6; pointer-events: none; }
+      .spark { position: absolute; left: 0; top: 0; width: 3px; height: 26px; border-radius: 3px; background: linear-gradient(#FFF6DA, #FFC247 40%, rgba(255,138,0,0)); opacity: 0; }
+      .ember { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 50%; background: #FFB347; box-shadow: 0 0 10px 2px rgba(255,138,0,.7); opacity: 0; }
+      #flash { position: absolute; inset: 0; background: radial-gradient(1200px 900px at 50% 42%, rgba(255,236,190,.9), rgba(255,160,40,.35) 45%, rgba(255,138,0,0) 75%); opacity: 0; z-index: 7; }
+      #vignette { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(130% 110% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.61" data-width="1920" data-height="1080">
+
+      <!-- Shared defs: the FORGE mark exactly as index.html draws it -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
+            <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
+          </linearGradient>
+          <linearGradient id="whiteHotG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFF4D6"/><stop offset="1" stop-color="#FFC247"/>
+          </linearGradient>
+          <radialGradient id="furnace" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FF8A00" stop-opacity=".55"/><stop offset=".45" stop-color="#7A3510" stop-opacity=".22"/><stop offset="1" stop-color="#0A0908" stop-opacity="0"/>
+          </radialGradient>
+          <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
+          <path id="sh1" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z"/>
+          <path id="sh2" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z"/>
+          <path id="sh3" d="M53,2220L516,2488L1162,2314L1430,1851Z"/>
+          <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="90"/></filter>
+          <mask id="hole" maskUnits="userSpaceOnUse" x="-400" y="-400" width="2720" height="1880">
+            <rect x="-400" y="-400" width="2720" height="1880" fill="#fff"/>
+            <g class="mpos" transform="translate(960 430) scale(0.1756)"><g transform="translate(-1500 -1450)">
+              <use id="hole-mark" href="#mark-path" fill="#000" visibility="hidden"/>
+            </g></g>
+          </mask>
+        </defs>
+      </svg>
+
+      <!-- ARCHIVE (sits under the stage; seen only through the hole) -->
+      <div id="archive" class="scene clip" data-start="7.39" data-duration="3.69" data-track-index="1">
+        <div id="wall">
+          <div class="col" data-dir="1"><img src="assets/posters/leo-poster.webp" alt=""><img src="assets/posters/oppenheimer-poster.webp" alt=""><img src="assets/posters/f1-poster.webp" alt=""><img src="assets/posters/kalki-poster.webp" alt=""></div>
+          <div class="col" data-dir="-1"><img src="assets/posters/avengers-poster.webp" alt=""><img src="assets/posters/indian2-poster.webp" alt=""><img src="assets/posters/lik-poster.webp" alt=""><img src="assets/posters/leo-poster.webp" alt=""></div>
+          <div class="col" data-dir="1"><img src="assets/posters/jana-nayagan-poster.webp" alt=""><img src="assets/posters/ps1-poster.webp" alt=""><img src="assets/posters/john-wick-poster.webp" alt=""><img src="assets/posters/avengers-poster.webp" alt=""></div>
+          <div class="col" data-dir="-1"><img src="assets/posters/john-wick-poster.webp" alt=""><img src="assets/posters/kalki-poster.webp" alt=""><img src="assets/posters/jana-nayagan-poster.webp" alt=""><img src="assets/posters/f1-poster.webp" alt=""></div>
+          <div class="col" data-dir="1"><img src="assets/posters/ps1-poster.webp" alt=""><img src="assets/posters/lik-poster.webp" alt=""><img src="assets/posters/oppenheimer-poster.webp" alt=""><img src="assets/posters/indian2-poster.webp" alt=""></div>
+        </div>
+        <div id="arch-shade"></div>
+        <div id="arch-copy">
+          <h2><span class="mask"><span>The archive.</span></span></h2>
+          <p><span class="mask"><span>Fifty-plus posters. 2022 to 2026.</span></span></p>
+        </div>
+      </div>
+
+      <!-- STAGE: hook, weld, breach -->
+      <div id="stage" class="scene clip" data-start="0" data-duration="8.6" data-track-index="2">
+        <div id="kick">
+          <svg viewBox="0 0 1920 1080" aria-hidden="true">
+            <g mask="url(#hole)">
+              <rect id="veil" x="-400" y="-400" width="2720" height="1880" fill="#0A0908"/>
+              <ellipse id="furnace" cx="960" cy="420" rx="900" ry="620" fill="url(#furnace)" opacity="0"/>
+              <g class="mpos" transform="translate(960 430) scale(0.1756)"><g transform="translate(-1500 -1450)">
+                <g id="grid" fill="none" stroke="#FFC247" stroke-opacity=".22" stroke-width="7">
+                  <!-- construction lines along the mark's two edge directions, through its vertices -->
+                  <path class="gl" d="M-4000,1736L6000,-944"/><path class="gl" d="M-4000,2457L6000,-223"/><path class="gl" d="M-4000,3280L6000,600"/>
+                  <path class="gl" d="M-4000,3830L6000,1150"/><path class="gl" d="M-4000,1265L6000,-1415"/>
+                  <path class="gl" d="M196,-1680L2504,2318"/><path class="gl" d="M-1013,-1036L1295,2962"/><path class="gl" d="M1495,-1580L3803,2418"/><path class="gl" d="M-300,-150L2008,3848"/>
+                </g>
+              </g></g>
+            </g>
+            <!-- heat rim that rides the hole as it opens -->
+            <g class="mpos" transform="translate(960 430) scale(0.1756)"><g transform="translate(-1500 -1450)">
+              <use id="rim" href="#mark-path" fill="none" stroke="#FFC247" stroke-width="3" vector-effect="non-scaling-stroke" opacity="0"/>
+            </g></g>
+            <!-- the mark itself -->
+            <g class="mpos" id="markvis" transform="translate(960 430) scale(0.1756)"><g transform="translate(-1500 -1450)">
+              <use id="glow" href="#mark-path" fill="url(#heatG)" filter="url(#bloom)" opacity="0"/>
+              <g id="s1" transform="translate(1500 -1100) rotate(14 1866 560)"><use class="cold" href="#sh1" fill="#161513" stroke="#FFC247" stroke-width="12"/><use class="hot" href="#sh1" fill="url(#heatG)" opacity="0"/><use class="wh" href="#sh1" fill="#FFF6DE" opacity="0"/></g>
+              <g id="s2" transform="translate(-1900 200) rotate(-10 1213 1572)"><use class="cold" href="#sh2" fill="#161513" stroke="#FFC247" stroke-width="12"/><use class="hot" href="#sh2" fill="url(#heatG)" opacity="0"/><use class="wh" href="#sh2" fill="#FFF6DE" opacity="0"/></g>
+              <g id="s3" transform="translate(-900 1500) rotate(16 741 2169)"><use class="cold" href="#sh3" fill="#161513" stroke="#FFC247" stroke-width="12"/><use class="hot" href="#sh3" fill="url(#heatG)" opacity="0"/><use class="wh" href="#sh3" fill="#FFF6DE" opacity="0"/></g>
+              <use id="whole" href="#mark-path" fill="url(#heatG)" stroke="url(#heatG)" stroke-width="18" stroke-linejoin="round" opacity="0"/>
+              <use id="whitehot" href="#mark-path" fill="url(#whiteHotG)" opacity="0"/>
+              <path class="seam" d="M1234,1121L1964,925" stroke="#FFF6DE" stroke-width="26" opacity="0"/>
+              <path class="seam" d="M53,2220L1430,1851" stroke="#FFF6DE" stroke-width="26" opacity="0"/>
+            </g></g>
+          </svg>
+        </div>
+
+        <div id="readout">
+          <div class="label">Ignite</div>
+          <div id="temp" data-layout-ignore></div>
+        </div>
+        <div id="strikes" class="label" data-layout-ignore><span><b>1</b> / 3 strikes</span><span><b>2</b> / 3 strikes</span><span><b>3</b> / 3 strikes</span></div>
+        <div id="hint" class="label">Thinura Anjana <b>/</b> FORGE Studio</div>
+
+        <div id="lock2"><span class="mask"><span><b>FORGE</b> <i>Studio.</i></span></span></div>
+        <div id="head2">
+          <div class="label"><span class="mask"><span>Thinura Anjana <b>/</b> FORGE Studio</span></span></div>
+          <h1><span class="mask"><span>Enter</span></span><span class="mask"><span>the</span></span><span class="mask"><span>world</span></span><span class="mask"><span>of</span></span><span class="mask"><span class="gold">FORGE.</span></span></h1>
+        </div>
+      </div>
+
+      <!-- RECOGNITION 1: on air -->
+      <div id="rec1" class="scene clip" data-start="11.08" data-duration="1.85" data-track-index="3">
+        <div class="rec-bg"></div>
+        <div id="onair" class="label"><i></i>Broadcast clip</div>
+        <div id="tv"></div>
+        <div class="rec-copy">
+          <div class="label"><span class="mask"><span>Thanthi TV <b>/</b> India 2022</span></span></div>
+          <h2><span class="mask"><span>Made it</span></span><span class="mask"><span class="gold">to air.</span></span></h2>
+        </div>
+      </div>
+
+      <video id="tvclip" class="clip" src="assets/img/thanthi.mp4" muted playsinline data-start="11.08" data-duration="1.85" data-media-start="0.6" data-track-index="7"></video>
+
+      <!-- RECOGNITION 2: first of 200 -->
+      <div id="rec2" class="scene clip" data-start="12.93" data-duration="1.84" data-track-index="3">
+        <div class="rec2-bg"></div>
+        <img id="rolex" src="assets/img/rolex-final.webp" alt="">
+        <div class="rec-copy">
+          <div class="label"><span class="mask"><span>Best Watch Design <b>/</b> 2022</span></span></div>
+          <h2><span class="mask"><span>Took first of</span></span><span class="mask"><span class="gold">two hundred.</span></span></h2>
+        </div>
+      </div>
+
+      <!-- SELECTED WORK -->
+      <div id="work" class="scene clip" data-start="14.77" data-duration="3.69" data-track-index="3">
+        <div id="strike-word" data-layout-ignore aria-hidden="true">STRIKE</div>
+        <div id="work-head">
+          <div class="label"><span class="mask"><span><b>03</b> / Selected work</span></span></div>
+          <h2><span class="mask"><span>Six projects. <span class="gold">Four disciplines.</span></span></span></h2>
+        </div>
+        <div id="cards">
+          <div class="card"><div class="img"><img src="assets/img/joey-thumbnail.webp" alt=""></div><h3>Joey Clothing</h3><div class="label">UX case study</div></div>
+          <div class="card"><div class="img"><img src="assets/img/seylune-thumbnail.webp" alt=""></div><h3>Seylune</h3><div class="label">Full-stack website</div></div>
+          <div class="card"><div class="img"><img src="assets/img/avengers-doomsday-v2.webp" alt="" style="object-position:50% 22%"></div><h3>Avengers: Doomsday</h3><div class="label">Cinematic composition</div></div>
+          <div class="card"><div class="img"><img src="assets/img/forge-thumbnail.webp" alt=""></div><h3>FORGE Studio</h3><div class="label">Brand identity</div></div>
+        </div>
+      </div>
+
+      <!-- OUTRO -->
+      <div id="outro" class="scene clip" data-start="18.46" data-duration="4.15" data-track-index="3">
+        <div class="out-bg"></div>
+        <div id="lockup">
+          <svg viewBox="0 0 2962 2488" aria-hidden="true">
+            <use id="o-glow" href="#mark-path" fill="url(#heatG)" filter="url(#bloom)" opacity="0"/>
+            <use href="#mark-path" fill="url(#heatG)"/>
+            <use id="o-white" href="#mark-path" fill="url(#whiteHotG)"/>
+          </svg>
+          <div class="word"><span class="mask"><span><b>FORGE</b> <i>Studio.</i></span></span></div>
+        </div>
+        <div id="out-sub"><span class="mask"><span>Cinematic posters, brand identity, campaigns and UI/UX.</span></span></div>
+        <div id="out-url"><span class="pill">Now live</span><span class="url">forgestudio.web.lk</span></div>
+      </div>
+
+      <!-- sparks, embers, flash -->
+      <div id="fx" class="scene clip" data-start="0" data-duration="22.61" data-track-index="4"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="22.61" data-track-index="5"></div>
+      <div id="vignette"></div>
+
+      <audio id="music" src="assets/home.mp3" data-start="0" data-duration="22.61" data-media-start="11.745" data-volume="0.8" data-fade-out="1.4" data-track-index="8"></audio>
+      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="22.61" data-volume="0.5" data-track-index="9"></audio>
+    </div>
+
+    <script>
+      // ---- deterministic helpers ----
+      let seed = 20261025;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+      // Beat grid (film seconds): music starts at 11.745 s into the track, so the drop lands at 3.64.
+      const B = { s1: 2.31, s2: 2.77, s3: 3.23, weld: 3.64, b1: 4.09, bar2: 5.42, breach: 7.39, arch: 8.31, rec1: 11.08, rec2: 12.93, work: 14.77, out: 18.46, end: 22.61 };
+
+      // Mark placement: the outer <g> sits at the screen point of the zoom anchor P = (1500,1450) in mark units.
+      const C = { x: 1481, y: 1244 }, P = { x: 1500, y: 1450 };
+      const place = (cx, cy, s) => `translate(${(cx + s * (P.x - C.x)).toFixed(2)} ${(cy + s * (P.y - C.y)).toFixed(2)}) scale(${s})`;
+
+      // ---- temperature readout: discrete steps, seek-safe ----
+      const temp = $('#temp');
+      const steps = [];
+      for (let i = 0; i <= 26; i++) { const p = i / 26; steps.push(Math.round((1 - Math.pow(1 - p, 2.4)) * 1300 / 10) * 10); }
+      steps[steps.length - 1] = 1300;
+      steps.forEach((v) => { const s = document.createElement('span'); s.textContent = v.toLocaleString('en-US') + '°C'; temp.appendChild(s); });
+
+      // ---- sparks and embers ----
+      const fx = $('#fx');
+      function makeSparks(n, cls) { const a = []; for (let i = 0; i < n; i++) { const d = document.createElement('div'); d.className = cls; fx.appendChild(d); a.push(d); } return a; }
+      const burst1 = makeSparks(46, 'spark'), burst2 = makeSparks(40, 'spark'), embers = makeSparks(34, 'ember');
+
+      const tl = gsap.timeline({ paused: true });
+
+      // ===================== 1. HOOK 0 – 3.64 =====================
+      const mpos = $$('.mpos');
+      const S1 = 0.1756, S2 = 0.122;
+      tl.set(mpos, { attr: { transform: place(960, 385, S1) } }, 0);
+      tl.fromTo('#furnace', { attr: { opacity: 0 } }, { attr: { opacity: 0.55 }, duration: 2.3, ease: 'power2.inOut' }, 0);
+      tl.fromTo('.gl', { attr: { 'stroke-dasharray': '12000', 'stroke-dashoffset': '12000' } }, { attr: { 'stroke-dashoffset': '0' }, duration: 1.8, ease: 'power2.inOut', stagger: 0.07 }, 0.1);
+      // cold shards drift in, outline drawing
+      tl.fromTo('#markvis .cold', { attr: { 'stroke-dasharray': '9000', 'stroke-dashoffset': '9000', 'fill-opacity': 0 } }, { attr: { 'stroke-dashoffset': '0' }, duration: 1.4, ease: 'power2.inOut', stagger: 0.12 }, 0.15);
+      tl.to('#markvis .cold', { attr: { 'fill-opacity': 1 }, duration: 0.6 }, 1.8);
+      const shard = { s1: [1500, -1100, 14, 1866, 560], s2: [-1900, 200, -10, 1213, 1572], s3: [-900, 1500, 16, 741, 2169] };
+      const pose = (k, f) => { const [x, y, r, cx, cy] = shard[k]; return `translate(${(x * f).toFixed(1)} ${(y * f).toFixed(1)}) rotate(${(r * f).toFixed(2)} ${cx} ${cy})`; };
+      ['s1', 's2', 's3'].forEach((k, i) => {
+        tl.fromTo('#' + k, { attr: { transform: pose(k, 1) } }, { attr: { transform: pose(k, 0.55) }, duration: 2.2, ease: 'power2.out' }, 0.05 + i * 0.05);
+        [[B.s1, 0.34], [B.s2, 0.18], [B.s3, 0.07]].forEach(([t, f]) => tl.to('#' + k, { attr: { transform: pose(k, f) }, duration: 0.3, ease: 'expo.out' }, t));
+        tl.to('#' + k, { attr: { transform: pose(k, 0) }, duration: 0.32, ease: 'expo.in' }, B.weld - 0.32);
+      });
+      tl.fromTo('#strikes', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+      tl.fromTo('#hint', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+      // readout
+      tl.fromTo('#readout', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.1);
+      const tSpans = $$('#temp span');
+      tSpans.forEach((s, i) => {
+        const t = 0.15 + 1.85 * (i / (tSpans.length - 1));
+        tl.set(s, { opacity: 1 }, t);
+        if (i < tSpans.length - 1) tl.set(s, { opacity: 0 }, 0.15 + 1.85 * ((i + 1) / (tSpans.length - 1)));
+      });
+      // three strikes
+      const sp = $$('#strikes span');
+      [B.s1, B.s2, B.s3].forEach((t, i) => {
+        const k = 0.6 + i * 0.2;
+        tl.fromTo('#markvis .wh', { opacity: 0.95 }, { opacity: 0, duration: 0.32, ease: 'power2.out', immediateRender: false }, t);
+        tl.fromTo('#kick', { scale: 1 + 0.035 * k, y: 10 * k }, { scale: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: false }, t);
+        tl.fromTo('#flash', { opacity: 0.22 * k }, { opacity: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, t);
+        tl.fromTo('#furnace', { attr: { opacity: 0.85 } }, { attr: { opacity: 0.55 }, duration: 0.45, immediateRender: false }, t);
+        if (i > 0) tl.set(sp[i - 1], { opacity: 0 }, t);
+        tl.set(sp[i], { opacity: 1 }, t);
+      });
+
+      // ===================== 2. WELD + REVEAL 3.64 – 7.39 =====================
+      const W = B.weld;
+      tl.to(['#readout', '#strikes', '#hint'], { opacity: 0, duration: 0.25, ease: 'power2.in' }, W - 0.1);
+      tl.set(['#readout', '#strikes', '#hint'], { visibility: 'hidden' }, W + 0.2);
+      tl.set('#whitehot', { attr: { opacity: 1 } }, W);
+      tl.set('#markvis .hot', { attr: { opacity: 1 } }, W);
+      tl.set('#markvis .cold', { attr: { opacity: 0 } }, W);
+      tl.set('#whole', { attr: { opacity: 1 } }, W + 0.05);
+      tl.to('#whitehot', { attr: { opacity: 0 }, duration: 1.1, ease: 'power2.out' }, W + 0.08);
+      tl.fromTo('.seam', { attr: { opacity: 1 } }, { attr: { opacity: 0 }, duration: 0.7, ease: 'power2.out', immediateRender: false }, W);
+      tl.fromTo('#glow', { attr: { opacity: 0 } }, { attr: { opacity: 1 }, duration: 0.15 }, W);
+      tl.to('#glow', { attr: { opacity: 0.38 }, duration: 1.4, ease: 'power2.out' }, W + 0.2);
+      tl.fromTo('#flash', { opacity: 0.75 }, { opacity: 0, duration: 0.9, ease: 'power2.out', immediateRender: false }, W);
+      tl.fromTo('#kick', { scale: 1.06, y: 0 }, { scale: 1, duration: 0.8, ease: 'expo.out', immediateRender: false }, W);
+      tl.to('#grid', { attr: { 'stroke-opacity': 0.08 }, duration: 1.2 }, W);
+      // spark burst from the mark's centre
+      burst1.forEach((d) => {
+        const a = rnd() * Math.PI * 2, dist = 260 + rnd() * 620, dur = 0.7 + rnd() * 0.8;
+        const deg = a * 180 / Math.PI + 90;
+        tl.fromTo(d, { x: 960, y: 385, rotation: deg, opacity: 1, scaleY: 1.6 },
+          { x: 960 + Math.cos(a) * dist, y: 385 + Math.sin(a) * dist + 120, opacity: 0, scaleY: 0.4, duration: dur, ease: 'power3.out', immediateRender: false }, W + rnd() * 0.06);
+      });
+      // mark settles up and smaller, wordmark lands
+      tl.to(mpos, { attr: { transform: place(960, 340, S2) }, duration: 0.9, ease: 'power3.inOut' }, B.b1);
+      tl.set('#lock2', { visibility: 'hidden' }, 0); tl.set('#lock2', { visibility: 'visible' }, B.b1); tl.set('#lock2', { visibility: 'hidden' }, B.bar2 + 0.06);
+      tl.set('#head2', { visibility: 'hidden' }, 0); tl.set('#head2', { visibility: 'visible' }, B.bar2 - 0.02);
+      tl.fromTo('#lock2 .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'power4.out' }, B.b1 + 0.2);
+      tl.to('#lock2 .mask > span', { yPercent: -110, duration: 0.45, ease: 'power3.in' }, B.bar2 - 0.4);
+      tl.fromTo('#head2 .label .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'power4.out' }, B.bar2);
+      tl.fromTo('#head2 h1 .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.75, ease: 'power4.out', stagger: 0.06 }, B.bar2 + 0.05);
+
+      // ===================== 3. BREACH + ARCHIVE 7.39 – 11.08 =====================
+      const R = B.breach;
+      tl.to(['#head2', '#lock2'], { opacity: 0, y: 30, duration: 0.3, ease: 'power2.in' }, R - 0.2);
+      tl.set('#hole-mark', { attr: { visibility: 'visible' } }, R);
+      tl.to(['#markvis'], { opacity: 0, duration: 0.18, ease: 'none' }, R);
+      tl.fromTo('#rim', { attr: { opacity: 1 } }, { attr: { opacity: 0 }, duration: 0.9, ease: 'power2.in', immediateRender: false }, R);
+      tl.to(['#grid', '#furnace'], { opacity: 0, duration: 0.4 }, R);
+      tl.to(mpos, { attr: { transform: place(960, 540, 6.5).replace(/translate\([^)]*\)/, 'translate(960 540)') }, duration: 0.95, ease: 'power4.in' }, R + 0.02);
+      tl.set('#stage', { opacity: 0 }, R + 1.0);
+      tl.fromTo('#wall', { scale: 1.35 }, { scale: 1.02, duration: 1.6, ease: 'power3.out' }, R + 0.4);
+      $$('.col').forEach((c, i) => {
+        const dir = +c.dataset.dir;
+        tl.fromTo(c, { y: dir > 0 ? -340 - i * 30 : -900 + i * 20 }, { y: dir > 0 ? -900 + i * 20 : -340 - i * 30, duration: 3.69, ease: 'none' }, R);
+      });
+      tl.fromTo('#arch-shade', { opacity: 0 }, { opacity: 1, duration: 0.6 }, B.arch - 0.25);
+      tl.fromTo('#arch-copy h2 .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: 'power4.out' }, B.arch);
+      tl.fromTo('#arch-copy p .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: 'power4.out' }, B.arch + 0.12);
+      tl.to('#archive', { opacity: 0, duration: 0.18, ease: 'power2.in' }, B.rec1 - 0.18);
+
+      // ===================== 4. RECOGNITION 11.08 – 14.77 =====================
+      tl.fromTo(['#tv', '#tvclip'], { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'expo.out' }, B.rec1);
+      tl.fromTo('#onair', { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.rec1 + 0.2);
+      tl.fromTo('#rec1 .rec-copy .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power4.out', stagger: 0.06 }, B.rec1 + 0.05);
+      tl.to(['#rec1', '#tvclip'], { opacity: 0, duration: 0.15 }, B.rec2 - 0.15);
+      tl.fromTo('#rolex', { y: 90, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'expo.out' }, B.rec2);
+      tl.fromTo('#rec2 .rec-copy .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power4.out', stagger: 0.06 }, B.rec2 + 0.05);
+      tl.to('#rec2', { opacity: 0, duration: 0.15 }, B.work - 0.15);
+
+      // ===================== 5. SELECTED WORK 14.77 – 18.46 =====================
+      tl.fromTo('#strike-word', { xPercent: -46, opacity: 0 }, { xPercent: -54, opacity: 1, duration: 3.69, ease: 'none' }, B.work);
+      tl.fromTo('#work-head .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.65, ease: 'power4.out', stagger: 0.06 }, B.work);
+      [15.24, 15.70, 16.15, 16.62].forEach((t, i) => {
+        tl.fromTo($$('.card')[i], { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, t - 0.12);
+      });
+      tl.to('#work', { opacity: 0, duration: 0.18 }, B.out - 0.18);
+
+      // ===================== 6. OUTRO 18.46 – 22.61 =====================
+      const O = B.out;
+      tl.fromTo('#lockup svg', { scale: 1.3, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.9, ease: 'expo.out' }, O);
+      tl.fromTo('#o-white', { opacity: 1 }, { opacity: 0, duration: 1.0, ease: 'power2.out' }, O + 0.05);
+      tl.fromTo('#o-glow', { opacity: 1 }, { opacity: 0.4, duration: 1.4, ease: 'power2.out' }, O);
+      tl.fromTo('#flash', { opacity: 0.6 }, { opacity: 0, duration: 0.9, ease: 'power2.out', immediateRender: false }, O);
+      tl.fromTo('#lockup .word .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: 'power4.out' }, O + 0.15);
+      tl.fromTo('#out-sub .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'power4.out' }, 18.94);
+      tl.fromTo('#out-url', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 19.46);
+      tl.fromTo('.out-bg', { opacity: 0.4 }, { opacity: 1, duration: 2, ease: 'power2.out' }, O);
+      burst2.forEach((d) => {
+        const a = rnd() * Math.PI * 2, dist = 240 + rnd() * 560, dur = 0.7 + rnd() * 0.8;
+        tl.fromTo(d, { x: 625, y: 390, rotation: a * 180 / Math.PI + 90, opacity: 1, scaleY: 1.5 },
+          { x: 625 + Math.cos(a) * dist, y: 390 + Math.sin(a) * dist + 120, opacity: 0, scaleY: 0.4, duration: dur, ease: 'power3.out', immediateRender: false }, O + rnd() * 0.06);
+      });
+      tl.to('#root', { opacity: 1, duration: 0.01 }, B.end - 0.01); // pin the timeline length
+
+      // ---- embers: slow rising motes for the whole film ----
+      embers.forEach((d) => {
+        const x = 200 + rnd() * 1520, dur = 3 + rnd() * 3, delay = rnd() * dur, sway = (rnd() - 0.5) * 160, s = 0.5 + rnd() * 0.9;
+        const reps = Math.ceil((B.end + delay) / dur);
+        tl.fromTo(d, { x, y: 1120, opacity: 0, scale: s }, { keyframes: { y: [1120, 700, 200], x: [x, x + sway, x - sway * 0.4], opacity: [0, 0.75, 0] }, duration: dur, ease: 'none', repeat: reps, immediateRender: false }, delay * 0.5);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

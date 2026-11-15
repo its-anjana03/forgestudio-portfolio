@@ -1,0 +1,11 @@
+const fs=require('fs');const p=process.argv[2];let s=fs.readFileSync(p,'utf8');
+const rep=(a,b)=>{ if(!s.includes(a)) throw new Error('missing: '+a.slice(0,60)); s=s.replace(a,b); };
+rep('<div id="tv"><video id="tvclip" class="clip" src="assets/img/thanthi.mp4" muted playsinline data-start="11.08" data-duration="1.85" data-media-start="0.6" data-track-index="7"></video></div>','<div id="tv"></div>');
+rep('      <!-- RECOGNITION 2: first of 200 -->','      <video id="tvclip" class="clip" src="assets/img/thanthi.mp4" muted playsinline data-start="11.08" data-duration="1.85" data-media-start="0.6" data-track-index="7"></video>\n\n      <!-- RECOGNITION 2: first of 200 -->');
+rep('#tv video { width: 1010px; height: 568px; object-fit: cover; display: block; }','#tvclip { position: absolute; left: 110px; top: 250px; width: 1010px; height: 568px; object-fit: cover; border-radius: 10px; z-index: 4; }\n      #tv { z-index: 3; }');
+rep("tl.fromTo('#tv', {","tl.fromTo(['#tv', '#tvclip'], {");
+rep("tl.to('#rec1', { opacity: 0, duration: 0.15 }","tl.to(['#rec1', '#tvclip'], { opacity: 0, duration: 0.15 }");
+rep("{ scale: 1, y: 0, duration: 0.42, ease: 'power3.out', immediateRender: false }","{ scale: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: false }");
+rep("tl.fromTo('#lock2 .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.8,","tl.fromTo('#lock2 .mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.7,");
+rep("tl.to('#markvis .cold', { attr: { 'fill-opacity': 1 }, duration: 0.8 }, 0.9);","tl.to('#markvis .cold', { attr: { 'fill-opacity': 1 }, duration: 0.6 }, 1.8);");
+fs.writeFileSync(p,s);

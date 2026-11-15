@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; }
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-600.woff2') format('woff2'); font-weight: 600; }
+      @font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; }
+      @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-serif.woff2') format('woff2'); font-style: normal; }
+      @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-serif-italic.woff2') format('woff2'); font-style: italic; }
+      :root { --ink: #0A0908; --bone: #F4EFE6; --dim: #C9C1B4; --gold: #FFC247; --ember: #FF8A00; --serif: 'Instrument Serif', serif; --sans: 'General Sans', sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: var(--bone); }
+      #cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #fx { position: absolute; inset: 0; width: 1080px; height: 1920px; mix-blend-mode: screen; z-index: 5; pointer-events: none; }
+      #grain { position: absolute; inset: 0; width: 1080px; height: 1920px; mix-blend-mode: overlay; opacity: .55; z-index: 9; pointer-events: none; }
+      #assets { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+      #assets img { width: 1px; height: 1px; }
+
+      .layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+      .scrim { position: absolute; left: 0; right: 0; top: 0; height: 900px; background: linear-gradient(180deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.78) 38%, rgba(0,0,0,.35) 70%, rgba(0,0,0,0) 100%); opacity: 0; }
+      .card { position: absolute; left: 70px; right: 70px; text-align: center; text-shadow: 0 4px 40px rgba(0,0,0,.55); }
+      .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+      .serif em { font-style: italic; color: var(--gold); }
+      .w { display: inline-block; opacity: 0; will-change: transform, filter, opacity; }
+      .label { font-family: var(--sans); font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+
+      #c1 { top: 740px; font-size: 92px; color: var(--dim); }
+      #c2 { top: 860px; font-size: 138px; }
+      #pause, #play { position: absolute; left: 50%; top: 1250px; width: 120px; height: 140px; margin-left: -60px; opacity: 0; }
+      #pause i { position: absolute; top: 0; width: 38px; height: 140px; background: var(--bone); border-radius: 4px; }
+      #pause i:first-child { left: 8px; } #pause i:last-child { right: 8px; }
+      #play svg { width: 120px; height: 140px; }
+      #c3 { top: 230px; font-size: 112px; }
+      #c4 { top: 210px; font-size: 112px; }
+      #c5 { top: 170px; font-size: 86px; color: var(--dim); }
+      #c6 { top: 270px; font-size: 86px; }
+      #c7 { top: 790px; font-size: 176px; }
+      #c7l { top: 1010px; }
+      .slam { position: absolute; left: 0; right: 0; top: 860px; text-align: center; opacity: 0; }
+      .slam .label { display: block; margin-bottom: 26px; font-size: 32px; }
+      .slam b { display: block; font-family: var(--sans); font-weight: 700; font-size: 124px; letter-spacing: .03em; text-transform: uppercase; line-height: 1; }
+      #c8 { top: 190px; }
+      #c8 .label { margin-bottom: 26px; }
+      #c8 .serif { font-size: 128px; }
+      #c9 { position: absolute; left: 0; right: 0; top: 720px; text-align: center; opacity: 0; }
+      #c9 b { display: block; font-family: var(--sans); font-weight: 600; font-size: 300px; letter-spacing: -0.04em; line-height: 1; color: var(--gold); text-shadow: 0 0 60px rgba(255,138,0,.45); }
+      #c9 .label { color: var(--bone); margin-top: 26px; }
+
+      #forge { position: absolute; inset: 0; opacity: 0; z-index: 6; transform-origin: 540px 960px; pointer-events: none; }
+      #markwrap { position: absolute; left: 190px; top: 566px; width: 700px; height: 588px; transform-origin: 350px 294px; }
+      #markwrap svg { width: 700px; height: 588px; overflow: visible; }
+      #e1 { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-family: var(--sans); font-size: 128px; letter-spacing: -0.035em; line-height: 1; }
+      #e1 b { font-weight: 700; } #e1 i { font-style: normal; font-weight: 500; }
+      #e2 { top: 1010px; font-size: 80px; }
+      #e3 { position: absolute; left: 0; right: 0; top: 1170px; text-align: center; opacity: 0; }
+      #e3 .url { font-family: var(--sans); font-weight: 500; font-size: 58px; letter-spacing: -0.02em; }
+      #e3 .pill { display: inline-block; margin-top: 28px; font-family: var(--sans); font-weight: 600; font-size: 30px; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 16px 30px 14px; border-radius: 999px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-fps="24">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
+            <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
+          </linearGradient>
+          <linearGradient id="whiteHotG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFF4D6"/><stop offset="1" stop-color="#FFC247"/>
+          </linearGradient>
+          <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
+          <path id="sh1" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z"/>
+          <path id="sh2" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z"/>
+          <path id="sh3" d="M53,2220L516,2488L1162,2314L1430,1851Z"/>
+          <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="110"/></filter>
+        </defs>
+      </svg>
+
+      <div id="cam">
+        <canvas id="gl" width="1080" height="1920"></canvas>
+
+        <div class="layer" id="text">
+          <div class="scrim" id="scrimT"></div>
+
+          <div class="card serif" id="c1"><span class="w">I</span> <span class="w">design</span> <span class="w">as</span> <span class="w">if</span></div>
+          <div class="card serif" id="c2"><span class="w">every</span> <span class="w">frame</span><br><span class="w">could</span> <span class="w">be</span> <span class="w"><em>paused.</em></span></div>
+          <div id="pause"><i></i><i></i></div>
+          <div id="play"><svg viewBox="0 0 120 140"><path d="M14 4 L114 70 L14 136 Z" fill="#F4EFE6"/></svg></div>
+
+          <div class="card serif" id="c3"><span class="w">As</span> <span class="w">if</span> <span class="w">every</span><br><span class="w"><em>poster</em></span></div>
+          <div class="card serif" id="c4"><span class="w">might</span> <span class="w">one</span> <span class="w">day</span><br><span class="w">hang</span> <span class="w">on</span> <span class="w">a</span> <span class="w"><em>wall,</em></span></div>
+          <div class="card serif" id="c5"><span class="w">or</span> <span class="w">run</span> <span class="w">across</span> <span class="w">a</span> <span class="w">television</span></div>
+          <div class="card serif" id="c6"><span class="w">in</span> <span class="w">a</span> <span class="w">country</span><br><span class="w">I</span> <span class="w">have</span> <span class="w">never</span> <span class="w"><em>visited.</em></span></div>
+
+          <div class="card serif" id="c7"><span class="w">And</span> <span class="w">one</span> <span class="w"><em>did.</em></span></div>
+          <div class="card label" id="c7l"><span class="w">Thanthi TV &nbsp;·&nbsp; India &nbsp;·&nbsp; 2022</span></div>
+
+          <div class="slam" id="w0"><span class="label">N°01</span><b>Posters</b></div>
+          <div class="slam" id="w1"><span class="label">N°02</span><b>Brands</b></div>
+          <div class="slam" id="w2"><span class="label">N°03</span><b>Campaigns</b></div>
+          <div class="slam" id="w3"><span class="label">N°04</span><b>Screens</b></div>
+
+          <div class="card" id="c8"><div class="label"><span class="w">Best Watch Design &nbsp;·&nbsp; 2022</span></div><div class="serif"><span class="w">First</span> <span class="w">of</span> <span class="w"><em>200.</em></span></div></div>
+          <div id="c9"><b>200+</b><div class="label">designs since 2019</div></div>
+
+        </div>
+      </div>
+
+      <canvas id="fx" width="1080" height="1920"></canvas>
+          <div id="forge">
+            <div id="markwrap">
+              <svg viewBox="0 0 2962 2488" aria-hidden="true">
+                <g id="grid" fill="none" stroke="#FFC247" stroke-opacity=".2" stroke-width="7">
+                  <path class="gl" d="M-4000,1736L6000,-944"/><path class="gl" d="M-4000,2457L6000,-223"/><path class="gl" d="M-4000,3280L6000,600"/>
+                  <path class="gl" d="M196,-1680L2504,2318"/><path class="gl" d="M-1013,-1036L1295,2962"/><path class="gl" d="M1495,-1580L3803,2418"/>
+                </g>
+                <use id="mglow" href="#mark-path" fill="url(#heatG)" filter="url(#bloom)" opacity="0"/>
+                <g id="s1"><use class="cold" href="#sh1" fill="#161513" stroke="#FFC247" stroke-width="12"/><use class="hot" href="#sh1" fill="url(#heatG)" opacity="0"/><use class="wh" href="#sh1" fill="#FFF6DE" opacity="0"/></g>
+                <g id="s2"><use class="cold" href="#sh2" fill="#161513" stroke="#FFC247" stroke-width="12"/><use class="hot" href="#sh2" fill="url(#heatG)" opacity="0"/><use class="wh" href="#sh2" fill="#FFF6DE" opacity="0"/></g>
+                <g id="s3"><use class="cold" href="#sh3" fill="#161513" stroke="#FFC247" stroke-width="12"/><use class="hot" href="#sh3" fill="url(#heatG)" opacity="0"/><use class="wh" href="#sh3" fill="#FFF6DE" opacity="0"/></g>
+                <use id="whole" href="#mark-path" fill="url(#heatG)" stroke="url(#heatG)" stroke-width="18" stroke-linejoin="round" opacity="0"/>
+                <use id="whitehot" href="#mark-path" fill="url(#whiteHotG)" opacity="0"/>
+                <path class="seam" d="M1234,1121L1964,925" stroke="#FFF6DE" stroke-width="26" opacity="0"/>
+                <path class="seam" d="M53,2220L1430,1851" stroke="#FFF6DE" stroke-width="26" opacity="0"/>
+              </svg>
+            </div>
+            <div id="e1"><span class="w"><b>FORGE</b> <i>Studio.</i></span></div>
+            <div class="card serif" id="e2"><span class="w">Enter</span> <span class="w">the</span> <span class="w">world</span> <span class="w">of</span> <span class="w"><em>FORGE.</em></span></div>
+            <div id="e3"><div class="url">forgestudio.web.lk</div><span class="pill">Link in bio</span></div>
+          </div>
+      <canvas id="grain" width="540" height="960"></canvas>
+
+      <div id="assets" aria-hidden="true">
+        <img data-key="opp" src="assets/img/oppenheimer-poster.webp" alt=""><img data-key="kalP" src="assets/img/kalki-poster.webp" alt="">
+        <img data-key="leoP" src="assets/img/leo-poster.webp" alt=""><img data-key="av" src="assets/img/avengers-poster.webp" alt="">
+        <img data-key="ps1" src="assets/img/ps1-poster.webp" alt=""><img data-key="jw" src="assets/img/john-wick-poster.webp" alt="">
+        <img data-key="jn" src="assets/img/jana-nayagan-poster.webp" alt=""><img data-key="f1" src="assets/img/f1-poster.webp" alt="">
+        <img data-key="in2" src="assets/img/indian2-poster.webp" alt=""><img data-key="lik" src="assets/img/lik-poster.webp" alt="">
+        <img data-key="kal" src="assets/img/kalki-main.webp" alt=""><img data-key="kalD" src="assets/img/kalki-depth.webp" alt="">
+        <img data-key="leo" src="assets/img/leo-main.webp" alt=""><img data-key="leoD" src="assets/img/leo-depth.webp" alt="">
+        <img data-key="foil" src="assets/img/cover-foil-logo.webp" alt=""><img data-key="icon" src="assets/img/mobile-app-icon.webp" alt="">
+        <img data-key="apps" src="assets/img/applications-collage.webp" alt="">
+        <img data-key="en1" src="assets/img/enchante-social-01.webp" alt=""><img data-key="en5" src="assets/img/enchante-social-05.webp" alt="">
+        <img data-key="adm" src="assets/img/admeliora-26-social-01.webp" alt=""><img data-key="dtw1" src="assets/img/down-the-wicket-poster-01.webp" alt="">
+        <img data-key="dtw2" src="assets/img/down-the-wicket-poster-02.webp" alt=""><img data-key="lan" src="assets/img/lantharuma.webp" alt="">
+        <img data-key="sey" src="assets/img/seylune-home-hero.webp" alt=""><img data-key="seyP" src="assets/img/seylune-phone-home.webp" alt="">
+        <img data-key="joey" src="assets/img/joey-thumbnail.webp" alt=""><img data-key="rolex" src="assets/img/rolex-final.webp" alt="">
+        <img data-key="vij" src="assets/img/main-poster.webp" alt="">
+      </div>
+
+      <div id="driver" class="clip" data-start="0" data-duration="30" data-track-index="0" style="position:absolute;width:1px;height:1px;opacity:0"></div>
+      <audio id="score" src="assets/score.wav" data-start="0" data-duration="30" data-volume="1" data-track-index="1"></audio>
+    </div>
+
+    <script>
+      // the broadcast frames
+      (function () { const box = document.getElementById('assets'); for (let i = 1; i <= 101; i++) { const im = document.createElement('img'); const k = String(i).padStart(3, '0'); im.dataset.key = 'tv' + k; im.src = 'assets/tv/f' + k + '.jpg'; im.alt = ''; box.appendChild(im); } })();
+    </script>
+    <script src="assets/script.js"></script>
+    <script src="assets/engine.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true, onUpdate: () => window.FORGE_RENDER(tl.time()) });
+      tl.to({ v: 0 }, { v: 1, duration: 30, ease: 'none' }, 0);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+      const reveal = (sel, t, o = {}) => tl.fromTo(`${sel} .w`, { opacity: 0, y: o.y ?? 26, filter: `blur(${o.blur ?? 14}px)`, scale: o.scale ?? 1 },
+        { opacity: 1, y: 0, filter: 'blur(0px)', scale: 1, duration: o.dur ?? 0.7, ease: o.ease ?? 'power3.out', stagger: o.stagger ?? 0.08 }, t);
+      const hide = (sel, t, d = 0.25) => tl.to(sel, { opacity: 0, filter: 'blur(10px)', duration: d, ease: 'power2.in' }, t);
+      const cut = (sel, t) => tl.set(sel, { opacity: 0 }, t);
+
+      // ---------- act I
+      reveal('#c1', 1.08, { stagger: 0.1, dur: 0.8 });
+      reveal('#c2', 2.0, { stagger: 0.1, dur: 0.7 });
+      // the freeze: pause appears, picture jitters, then play
+      tl.fromTo('#pause', { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.12, ease: 'power4.out' }, 3.25);
+      [[3.25, 10], [3.29, -8], [3.33, 6], [3.37, 0]].forEach(([t, x]) => tl.set(['#pause', '#c2'], { x }, t));
+      tl.fromTo('#c2', { textShadow: '8px 0 rgba(255,40,70,.8), -8px 0 rgba(40,210,255,.8)' }, { textShadow: '0px 0 rgba(255,40,70,0), 0px 0 rgba(40,210,255,0)', duration: 0.3, immediateRender: false }, 3.25);
+      tl.set('#pause', { opacity: 0 }, 3.95);
+      tl.fromTo('#play', { opacity: 1, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.05, immediateRender: false }, 3.95);
+      tl.set('#play', { opacity: 0 }, 0);
+      cut(['#play', '#c1', '#c2'], 4.0);
+
+      // ---------- act II
+      tl.fromTo('#scrimT', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.0);
+      tl.to('#scrimT', { opacity: 0, duration: 0.3 }, 7.85);
+      reveal('#c3', 4.15, { stagger: 0.12, dur: 0.8 }); hide('#c3', 5.8);
+      reveal('#c4', 6.12, { stagger: 0.08, dur: 0.6 }); hide('#c4', 7.95, 0.12);
+      reveal('#c5', 8.4, { stagger: 0.1 }); reveal('#c6', 9.25, { stagger: 0.1 });
+      hide(['#c5', '#c6'], 11.3, 0.2);
+      reveal('#c7', 12.02, { y: 0, scale: 1.12, blur: 24, stagger: 0.14, dur: 0.6, ease: 'power4.out' });
+      reveal('#c7l', 12.5, { dur: 0.6 });
+      cut(['#c7', '#c7l'], 14.0);
+
+      // ---------- act III: slam words
+      [0, 1, 2, 3].forEach((i) => {
+        const T = 14 + i * 2, el = '#w' + i;
+        tl.fromTo(el, { opacity: 0, scale: 1.6, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.14, ease: 'power4.out' }, T);
+        tl.to(el, { scale: 1.07, duration: 0.36, ease: 'none' }, T + 0.14);
+        tl.fromTo(`${el} b`, { textShadow: '9px 0 rgba(255,40,70,.85), -9px 0 rgba(40,210,255,.85)' }, { textShadow: '0px 0 rgba(255,40,70,0), 0px 0 rgba(40,210,255,0)', duration: 0.26, immediateRender: false }, T);
+        cut(el, T + 0.5);
+      });
+      tl.fromTo('#scrimT', { opacity: 0 }, { opacity: 0.9, duration: 0.2, immediateRender: false }, 22.0);
+      tl.set('#scrimT', { opacity: 0 }, 23.0);
+      reveal('#c8', 22.06, { stagger: 0.06, dur: 0.45, y: 18, blur: 10 });
+      cut('#c8', 23.0);
+      tl.fromTo('#c9', { opacity: 0, scale: 1.5, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 23.0);
+      tl.to('#c9', { scale: 1.06, duration: 0.84, ease: 'none' }, 23.16);
+      cut('#c9', 24.0);
+
+      // ---------- act IV: the forge
+      tl.set('#forge', { opacity: 1 }, 24.0);
+      tl.fromTo('.gl', { attr: { 'stroke-dasharray': '12000', 'stroke-dashoffset': '12000' } }, { attr: { 'stroke-dashoffset': '0' }, duration: 1.2, ease: 'power2.inOut', stagger: 0.06 }, 24.0);
+      tl.fromTo('#markwrap .cold', { attr: { 'stroke-dasharray': '9000', 'stroke-dashoffset': '9000', 'fill-opacity': 0 } }, { attr: { 'stroke-dashoffset': '0', 'fill-opacity': 1 }, duration: 0.6, ease: 'power2.out', stagger: 0.06 }, 24.0);
+      const SH = { s1: [1500, -1100, 14, 1866, 560], s2: [-1900, 200, -10, 1213, 1572], s3: [-900, 1500, 16, 741, 2169] };
+      const pose = (k, f) => { const [x, y, r, cx, cy] = SH[k]; return `translate(${(x * f).toFixed(1)} ${(y * f).toFixed(1)}) rotate(${(r * f).toFixed(2)} ${cx} ${cy})`; };
+      ['s1', 's2', 's3'].forEach((k) => {
+        tl.fromTo('#' + k, { attr: { transform: pose(k, 1.25) } }, { attr: { transform: pose(k, 0.6) }, duration: 0.5, ease: 'power2.out' }, 24.0);
+        [[24.5, 0.36], [25.0, 0.17], [25.5, 0.06]].forEach(([t, f]) => tl.to('#' + k, { attr: { transform: pose(k, f) }, duration: 0.28, ease: 'expo.out' }, t));
+        tl.to('#' + k, { attr: { transform: pose(k, 0) }, duration: 0.2, ease: 'expo.in' }, 25.8);
+      });
+      [24.5, 25.0, 25.5].forEach((t) => tl.fromTo('#markwrap .wh', { opacity: 0.95 }, { opacity: 0, duration: 0.18, ease: 'power2.out', immediateRender: false }, t));
+      tl.set('#markwrap .hot', { attr: { opacity: 1 } }, 26.0);
+      tl.set('#markwrap .cold', { attr: { opacity: 0 } }, 26.0);
+      tl.set('#whole', { attr: { opacity: 1 } }, 26.04);
+      tl.fromTo('#whitehot', { attr: { opacity: 1 } }, { attr: { opacity: 0 }, duration: 1.3, ease: 'power2.out', immediateRender: false }, 26.0);
+      tl.fromTo('.seam', { attr: { opacity: 1 } }, { attr: { opacity: 0 }, duration: 0.7, immediateRender: false }, 26.0);
+      tl.fromTo('#mglow', { attr: { opacity: 1 } }, { attr: { opacity: 0.45 }, duration: 1.6, ease: 'power2.out', immediateRender: false }, 26.0);
+      tl.to('#grid', { attr: { 'stroke-opacity': 0.06 }, duration: 0.8 }, 26.0);
+      tl.fromTo('#markwrap', { scale: 1.12 }, { scale: 1, duration: 0.7, ease: 'expo.out', immediateRender: false }, 26.0);
+      tl.to('#markwrap', { y: -250, scale: 0.46, duration: 0.9, ease: 'power3.inOut' }, 26.75);
+      tl.fromTo('#e1 .w', { opacity: 0, y: 30, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' }, 27.05);
+      reveal('#e2', 27.4, { stagger: 0.07 });
+      tl.fromTo('#e3', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 27.75);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+      window.FORGE_RENDER(0);
+    </script>
+  </body>
+</html>
