@@ -10,7 +10,7 @@
     // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
     var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
     if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
-    if (season) root.classList.add('season');
+    if (season) root.classList.add('season', 'is-green', 'green-now');   // the season opens green on every page
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">

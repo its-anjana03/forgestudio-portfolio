@@ -121,11 +121,13 @@ back to gold by itself.
   25 December 2026. To end it early, or move the date, change `new Date(2026, 11, 25)` in `tools/shared/head.html`
   (and in `404.html`), then run `node tools/shared.js`.
 - **Preview:** add `?season=off` to any address to see the normal site, or `?season=on` to see the season after it ends.
-- **How it plays:** every page opens in the FORGE golds, then the heat colours drift to the greens over about seven
-  seconds (on the home page, once the mark has heated up). On the home page the stained-glass mark takes over from
-  the heat with light passing through it, the dot lattice turns green, and the title changes from
-  "Enter the world of FORGE." to "FORGE × DOOMSDAY.". Later pages of the same visit open green at once. The nav
-  mark and the browser tab icon change too.
+- **How it plays:** every page opens straight in the Doomsday greens. The home hero becomes the artwork
+   (Doom before the stained-glass mark), built from the PSD's layers into
+  : it opens in black, green lightning strikes twice behind the mark (each flash
+  shows the scene for a moment), the glass then lights from behind with Doom standing dark against it, and the world
+  comes up around him as the title FORGE × DOOMSDAY. lands. Afterwards the glass breathes, a veil of atmosphere
+  drifts and embers rise; all of it rests while the hero is off screen. The hero's heat and dot lattice do not run
+  in the season. The nav mark and the browser tab icon change too.
 - **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) at the end of `site.css`.
 - **Share picture:** the home page's share tags point at `assets/img/season/og-doomsday.jpg` for the season.
   **After the season, switch them back** to `assets/img/og/home.jpg` in `index.html` (two lines: `og:image` and

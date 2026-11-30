@@ -161,7 +161,8 @@ window.forgeTrack = (name, label) => {
   };
   let done = false;
   try { done = !!sessionStorage.getItem('forge-green'); } catch (e) {}
-  if (done || !root.classList.contains('has-motion')) { root.classList.add('green-now'); turn(); return; }
+  // since 2026-11-30 the season opens green on every page (the head script already set it); the slow turn below is kept for later seasons
+  if (done || !root.classList.contains('has-motion') || root.classList.contains('green-now')) { root.classList.add('green-now'); turn(); return; }
   const wait = +(root.dataset.greenDelay || 1400) * (root.classList.contains('intro-quick') ? 0.6 : 1);
   setTimeout(turn, wait);
 })();
