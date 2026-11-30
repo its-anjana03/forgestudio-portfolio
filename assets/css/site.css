@@ -291,12 +291,14 @@ html.viewer-open { overflow: hidden; }
 @keyframes pool-c { 0% { transform: translate3d(56vw, 14vh, 0) scale(1); } 50% { transform: translate3d(24vw, 84vh, 0) scale(1.2); } 100% { transform: translate3d(70vw, 90vh, 0) scale(.95); } }
 @media print { .plate { display: none; } }
 
-/* =============== The heat colours, and the Doomsday season ===============
+/* =============== The heat colours, and the seasons ===============
    Four tracked colours carry the site's heat: pale, gold, ember, deep. Normally they are the FORGE golds.
-   In the Doomsday season (html.season, until the end of 24 December; ?season=off / ?season=on to preview) the page
+   In a season (html.season plus html.theme-doom until the end of 24 December, or html.theme-xmas from 25 December to
+   the end of 1 January; ?season=doom / ?season=xmas / ?season=off to preview) they take that season's colours.
+   (History: in the Doomsday season the page first
    still opens in gold, then html.is-green is added and the four drift to the greens of the stained-glass mark.
    They change in 30 small steps over about seven seconds (not every frame), so a slow computer recalculates the
-   page 30 times, not 400. Later pages in the same visit open green straight away. */
+   page 30 times, not 400. Since 2026-11-30 every season opens in its colours straight away.) */
 @property --t-pale  { syntax: '<color>'; inherits: true; initial-value: #FFE7A6; }
 @property --t-gold  { syntax: '<color>'; inherits: true; initial-value: #FFC247; }
 @property --t-ember { syntax: '<color>'; inherits: true; initial-value: #FF8A00; }
@@ -304,7 +306,11 @@ html.viewer-open { overflow: hidden; }
 :root { --t-pale: #FFE7A6; --t-gold: #FFC247; --t-ember: #FF8A00; --t-deep: #C25A00; }
 html.season { --gold: var(--t-gold); --ember: var(--t-ember);
   transition: --t-pale 7s steps(30), --t-gold 7s steps(30), --t-ember 7s steps(30), --t-deep 7s steps(30); }
-html.season.is-green { --t-pale: #E3F5A6; --t-gold: #A6D94E; --t-ember: #5FA332; --t-deep: #2E6B1F; }
+/* each season's four colours ('is-green' just means "the season's colours are on"; the head script picks the theme) */
+html.season.theme-doom.is-green { --t-pale: #E3F5A6; --t-gold: #A6D94E; --t-ember: #5FA332; --t-deep: #2E6B1F; }
+/* Christmas (25 December to the end of 1 January): FORGE gold stays the gold; the heat beneath it burns crimson,
+   like the Nutcracker's coat and the ruby glass of the Christmas mark */
+html.season.theme-xmas.is-green { --t-pale: #FFF1E0; --t-gold: #FFC247; --t-ember: #E0353F; --t-deep: #8E1B22; }
 html.season.green-now { transition: none; }
 
 /* everything below follows the four colours while the season is on */

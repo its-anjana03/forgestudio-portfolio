@@ -39,7 +39,7 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 │   ├── img/                           Optimised WebP images, grouped by project
 │   │   ├── hero/                      The mark's heat map, prepared once so visitors' computers never do it
 │   │   ├── work/                      The six project cards on the home page
-│   │   ├── season/                    The Doomsday season: stained-glass mark, tab icon, share picture
+│   │   ├── season/                    The seasons (Doomsday, Christmas): scene layers, glass marks, tab icons, share pictures
 │   │   ├── og/                        1200x630 social share cards
 │   │   └── forge-mark.svg             The FORGE mark (also the favicon)
 │   └── video/thanthi-tv-vijayism.mp4  Thanthi TV broadcast clip
@@ -112,26 +112,38 @@ unless a page is named.
 Only `transform`, `opacity` and `clip-path` move, apart from the short heat pass on headings; anything tied to the
 scroll is run by the browser itself where it can (`animation-timeline`), so a slow computer only pays while things land.
 
-## The Doomsday season (until the end of 24 December 2026)
+## The seasons: Doomsday, then Christmas
 
-For Avengers: Doomsday (in cinemas 18 December) the site takes on the green of the stained-glass mark, then goes
-back to gold by itself.
+Two seasons take over the site in turn, each on the visitor's own clock, then it goes back to the FORGE golds by itself:
 
-- **When:** each page's `<head>` script adds `season` to the page while the visitor's own clock is before
-  25 December 2026. To end it early, or move the date, change `new Date(2026, 11, 25)` in `tools/shared/head.html`
-  (and in `404.html`), then run `node tools/shared.js`.
-- **Preview:** add `?season=off` to any address to see the normal site, or `?season=on` to see the season after it ends.
-- **How it plays:** every page opens straight in the Doomsday greens. The home hero becomes the artwork
-  `FORGE X DOOMSDAY` (Doom before the stained-glass mark), built from the PSD's layers into
-  `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice behind the mark (each flash
-  shows the scene for a moment), the glass then lights from behind with Doom standing dark against it, and the world
-  comes up around him as the title FORGE × DOOMSDAY. lands. Afterwards the glass breathes, a veil of atmosphere
-  drifts and embers rise; all of it rests while the hero is off screen. The hero's heat and dot lattice do not run
-  in the season. The nav mark and the browser tab icon change too.
-- **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) at the end of `site.css`.
-- **Share picture:** the home page's share tags point at `assets/img/season/og-doomsday.jpg` for the season.
-  **After the season, switch them back** to `assets/img/og/home.jpg` in `index.html` (two lines: `og:image` and
-  `twitter:image`); share pictures cannot change by date on their own.
+| Season | On | Look |
+|---|---|---|
+| **Doomsday** (Avengers: Doomsday, in cinemas 18 December) | until the end of 24 December 2026 | the green of the stained-glass mark |
+| **Christmas** (FORGE × XMAS: the Nutcracker, forged) | 25 December 2026 to the end of 1 January 2027 | FORGE gold over crimson heat, the ruby-glass mark |
+
+- **When:** each page's `<head>` script adds `season` plus `theme-doom` or `theme-xmas` to the page. To move a date,
+  change `new Date(2026, 11, 25)` (Christmas starts) or `new Date(2027, 0, 2)` (Christmas ends) in
+  `tools/shared/head.html` and in `404.html`, then run `node tools/shared.js`.
+- **Preview:** add `?season=doom`, `?season=xmas` or `?season=off` to any address (`?season=on` = Doomsday).
+- **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) in `site.css`, one set per
+  theme; everything that glows follows them. The nav mark and the browser tab icon change to the season's glass mark.
+- **Doomsday on the home page:** the hero becomes the artwork `FORGE X DOOMSDAY` (Doom before the stained-glass mark),
+  built from the PSD's layers into `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice
+  behind the mark, the glass lights from behind with Doom standing dark against it, and the world comes up as the
+  title FORGE × DOOMSDAY. lands. The storm then carries on below the hero, in the page's dots.
+- **Christmas on the home page:** the hero becomes the artwork `FORGE x XMAS` (a steel-and-gold Nutcracker before the
+  ruby stained-glass mark in a snowy forge yard), built from the two PSDs (`D:FORGE x XMAS.psd` 1440 x 900 and
+  `FORGE x XMAS 2.psd` 1024 x 1536 for tall phone screens) into `assets/img/season/xmas-*.webp`. It opens in the dark;
+  a hammer strikes three times, each strike a flash that shows the Nutcracker as a dark shape against the glass, which
+  heats more each time; on the third he is forged: he glows hot and cools to steel while the strike's sparks cool from
+  gold to white and fall as snow, and FORGE × CHRISTMAS. lands. Afterwards the glass breathes, fog drifts and snow falls;
+  below the hero the storm in the dots becomes snow. The sparks are started from the script with their distances in
+  pixels, so they run off the main thread (as stylesheet animations sized from the scene they slowed a slow computer
+  to about 10 frames a second).
+- In both seasons the hero's heat mark and dot lattice do not run, and everything rests while the hero is off screen.
+- **Share picture:** share pictures cannot change by date on their own. The home page's share tags point at
+  `assets/img/season/og-doomsday.jpg`; on 25 December switch them to `assets/img/season/og-xmas.jpg`, and after
+  1 January back to `assets/img/og/home.jpg` (two lines in `index.html`: `og:image` and `twitter:image`).
 
 ## The Foundry (`/foundry/`)
 
@@ -275,7 +287,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261130b`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261130c`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");
