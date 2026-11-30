@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>30 Years of Vijayism, tribute portrait · FORGE Studio</title>
 <meta name="description" content="Case study: a tribute poster built as a room of memory, featured on Thanthi TV in 2022. Concept, compositing and room build by Thinura Anjana, FORGE Studio.">
@@ -16,314 +16,396 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/vijayism.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
-<!-- shared:head-styles work -->
-<link rel="stylesheet" href="assets/css/forge.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-fx.css?v=20261115a">
+<!-- shared:head work -->
 <script>
-  // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false;
-  try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
-  if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
-  if (!calm || forced) {
-    document.documentElement.classList.add('has-motion');
-    try { if (sessionStorage.getItem('forge-pt')) { sessionStorage.removeItem('forge-pt'); document.documentElement.classList.add('pt-in'); } } catch (e) {}
-    var off = function () { if (!window.__forgeReady) document.documentElement.classList.remove('has-motion', 'pt-in'); };
-    document.addEventListener('DOMContentLoaded', off);
-    setTimeout(off, 15000);
-  }
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
 </script>
-<!-- /shared:head-styles -->
+<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"VisualArtwork","name":"30 Years of Vijayism, tribute portrait","description":"Case study: a tribute poster built as a room of memory, featured on Thanthi TV in 2022. Concept, compositing and room build by Thinura Anjana, FORGE Studio.","genre":"Poster design","url":"https://forgestudio.web.lk/vijayism-piece.html","image":"https://forgestudio.web.lk/assets/img/og/vijayism.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","url":"https://forgestudio.web.lk/"},"isPartOf":{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FORGE Studio","item":"https://forgestudio.web.lk/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://forgestudio.web.lk/#work"},{"@type":"ListItem","position":3,"name":"30 Years of Vijayism, tribute portrait","item":"https://forgestudio.web.lk/vijayism-piece.html"}]}]}
 </script>
-<!-- shared:head-theme work -->
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
-<script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
-</script>
-<!-- /shared:head-theme -->
+<style>
+/* 30 Years of Vijayism case study, on the new look. Shared parts come from assets/css/site.css. */
+
+/* ---------- Hero: the words on the left, the poster held up in glass on the right ---------- */
+.cs-hero { position: relative; isolation: isolate; padding: 110px 0 clamp(60px, 9vh, 110px); overflow: hidden; }
+.cs-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 55% at 76% 50%, rgba(255, 138, 0, .16), transparent 70%), radial-gradient(30% 30% at 62% 86%, rgba(40, 90, 60, .16), transparent 70%); }
+.cs-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: clamp(36px, 5vw, 80px); }
+.cs-hero .lede { max-width: 32em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; padding: 0; list-style: none; }
+.chips > * { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+.chips > :not(.glass-gold) { color: var(--cream); background: rgba(237, 230, 216, .05); box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .14); }
+.chips > .glass-gold { font-weight: 600; }
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
+.meta .pane { padding: 14px 14px 15px; gap: 2px; }
+.meta .pane .kicker { margin: 0 0 2px; font-size: 10.5px; }
+.meta .pane b { font-weight: 600; font-size: 14px; line-height: 1.3; }
+
+.poster { position: relative; max-width: min(100%, calc((100svh - 160px) * .667)); margin-left: auto; }
+.poster .gm { aspect-ratio: 2 / 3; }
+.poster .gm img { height: 100%; object-fit: cover; }
+.poster .seal { top: 20px; left: 20px; }
+/* a glass tag that hangs off the poster's lower edge */
+.tag-float { position: absolute; left: -28px; bottom: 34px; z-index: 3; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; font-size: 13px; color: var(--dim);
+  /* nearly opaque, so no live blur behind it: a blur over the poster was the costliest thing on this page while scrolling */
+  background: linear-gradient(160deg, rgba(44, 37, 31, .95), rgba(16, 13, 11, .93)); box-shadow: inset 0 1px 0 rgba(255, 240, 215, .1), 0 0 0 1px rgba(237, 230, 216, .1), 0 20px 40px -18px rgba(0, 0, 0, .9); }
+.tag-float b { color: var(--gold); font-weight: 600; font-size: 14px; }
+
+/* ---------- Two-column sections ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.stack { display: grid; gap: clamp(12px, 1.4vw, 18px); }
+.pane .big { font-weight: 600; font-size: clamp(40px, 4vw, 60px); line-height: 1; letter-spacing: -.04em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.pane.row { flex-direction: row; align-items: baseline; gap: 18px; }
+.pane.row .kicker { flex: none; width: 4.6em; margin: 0; }
+.build { --cols: 3; }
+
+/* ---------- The hunt: five glowing points on the poster ---------- */
+.hunt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.hunt-stage { position: relative; }
+.hunt-stage .gm { aspect-ratio: 2 / 3; }
+.hunt-stage .gm img { height: 100%; object-fit: cover; }
+.hunt-spot { position: absolute; z-index: 2; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; }
+.hunt-spot::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(10, 9, 8, .35), 0 0 14px rgba(255, 160, 40, .8); transition: background .3s, transform .3s; }
+/* the pulse is a ring that grows and fades (transform and opacity only, so it costs nothing on a slow computer) */
+.hunt-spot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid rgba(255, 194, 71, .85); pointer-events: none; opacity: 0; }
+.has-motion .hunt.is-near .hunt-spot:not(.is-found)::after { animation: hunt-ring 2s cubic-bezier(.2, .7, .2, 1) infinite; animation-delay: calc(var(--d, 0) * .35s); }
+@keyframes hunt-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+.hunt-spot:hover::before, .hunt-spot:focus-visible::before { transform: scale(1.25); }
+.hunt-spot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hunt-spot.is-found::before { background: var(--cream); box-shadow: 0 0 0 4px rgba(255, 194, 71, .45); }
+.hunt-spot[aria-pressed="true"]::before { background: var(--ember); box-shadow: 0 0 0 6px rgba(255, 138, 0, .45), 0 0 18px rgba(255, 138, 0, .9); }
+.hunt-panel { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 18px; }
+.hunt-count { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--dim); }
+.hunt-count b { font-size: 60px; font-weight: 600; letter-spacing: -.04em; color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+.hunt-hint { color: var(--dim); }
+.hunt-card { padding: 8px; }
+.hunt-card .gm img { max-height: 280px; object-fit: cover; }
+.hunt-card .txt { display: flex; flex-direction: column; gap: 8px; padding: 16px 12px 12px; }
+.hunt-card h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.hunt-card p { color: var(--dim); }
+.hunt-card.is-new { animation: card-in .55s cubic-bezier(.2, .7, .2, 1); }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hunt-done { padding: 16px 20px; border-radius: 14px; font-weight: 600; color: #1C1004; }
+.hunt-done:not([hidden]) { animation: card-in .6s cubic-bezier(.2, .7, .2, 1); }
+
+/* ---------- On air: the broadcast clip, and the studio lamp that lights as you arrive ---------- */
+.clip .gm { aspect-ratio: 16 / 9; background: #000; }
+.clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; border: 0; padding: 0; background: rgba(10, 9, 8, .18); cursor: pointer; }
+.play span { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.play:hover span, .play:focus-visible span { transform: scale(1.07); }
+.play.is-hidden { display: none; }
+.onair { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 14px 8px 12px; border-radius: 8px;
+  border: 1px solid rgba(237, 230, 216, .14); background: #100F0D; color: rgba(237, 230, 216, .4);
+  font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; transition: color .3s, border-color .3s; }
+.onair i { width: 9px; height: 9px; border-radius: 50%; background: rgba(237, 230, 216, .3); transition: background-color .3s, box-shadow .6s; }
+/* its glow is a separate layer, so the slow hum only changes that layer's opacity */
+.onair::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 26px rgba(255, 110, 0, .3), inset 0 0 18px rgba(255, 110, 0, .14); }
+.onair.is-on { color: #FFB25C; border-color: rgba(255, 138, 0, .55); text-shadow: 0 0 14px rgba(255, 138, 0, .7); animation: onair-on 1.5s steps(1, end) both; }
+.onair.is-on i { background: #FF8A00; box-shadow: 0 0 12px #FF8A00, 0 0 26px rgba(255, 110, 0, .7); }
+.onair.is-on::after { opacity: 1; animation: onair-hum 3.4s ease-in-out 1.5s infinite; }
+@keyframes onair-on { 0% { opacity: .25; } 8% { opacity: 1; } 14% { opacity: .3; } 22% { opacity: 1; } 30% { opacity: .5; } 38% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes onair-hum { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+
+/* ---------- The lesson ---------- */
+.quote { margin-top: 24px; font-weight: 600; font-size: clamp(32px, 4.4vw, 70px); line-height: 1.02; letter-spacing: -.035em; max-width: 12em; }
+.quote .gold { color: var(--gold); }
+
+.next-sec { padding: clamp(40px, 7vh, 80px) 0 clamp(70px, 10vh, 110px); }
+
+@media (max-width: 1100px) { .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .cs-hero-grid, .split, .hunt { grid-template-columns: 1fr; }
+  .poster { max-width: 420px; margin: 0 auto; }
+  .tag-float { left: -10px; }
+  .build { --cols: 1; }
+  .hunt-panel { position: relative; top: 0; }
+}
+@media (max-width: 560px) { .cs-hero { padding-top: 96px; } .hunt-spot::before { width: 14px; height: 14px; } }
+</style>
 </head>
 <body>
-<!-- shared:top work -->
-<a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<!-- /shared:top -->
-
-<!-- shared:mark work -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    <symbol id="mark-solid" viewBox="0 0 2962 2488"><use href="#mark-path" fill="url(#heatG)"/></symbol>
-  </defs>
-</svg>
-<!-- /shared:mark -->
 
 <!-- shared:nav work -->
-<header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="FORGE Studio. Home">
-    <svg viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-solid"/></svg>
-    <span class="brand-word"><b>FORGE</b> <span>Studio.</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="index.html#work" class="is-active">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="resume.html">Resume</a>
-  </nav>
-  <div class="nav-right">
-  <span class="nav-sound" data-sound-slot></span>
-  <button class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode">
-    <span class="ts-knob" aria-hidden="true"></span>
-    <svg class="ts-ico ts-flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 1.2c.4 2.6 3.5 4 3.5 7.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.1 1.1.6 1.8 1.3 2.1-.2-2.3.2-4.3 1.2-6.1Z"/></svg>
-    <svg class="ts-ico ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.3v1.9M8 12.8v1.9M1.3 8h1.9M12.8 8h1.9M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M3.300 12.7l1.3-1.3M11.4 4.600l1.3-1.3"/></svg>
-  </button>
-  <a class="nav-status" href="index.html#contact"><span class="pulse" aria-hidden="true"></span>Start a project</a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-spark" aria-hidden="true"></span></button>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="index.html#work" aria-current="true">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="resume.html">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
   </div>
 </header>
 <!-- /shared:nav -->
 
 <!-- shared:menu work -->
-<div class="menu" id="menu">
-  <div class="menu-heat" aria-hidden="true"></div>
-  <div class="menu-panel">
-    <svg class="menu-mark" viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-path"/></svg>
-    <ul>
-      <li><a href="index.html"><span>01</span><b>Home</b></a></li>
-      <li><a href="index.html#work"><span>02</span><b>Work</b></a></li>
-      <li><a href="index.html#archive"><span>03</span><b>Archive</b></a></li>
-      <li><a href="resume.html"><span>04</span><b>Resume</b></a></li>
-      <li><a href="index.html#contact"><span>05</span><b>Contact</b></a></li>
-    </ul>
-    <div class="menu-foot">
-      <a data-mail data-mail-text href="#contact">Email</a>
-      <span><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a> · <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a> · <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a></span>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="index.html#work" style="--i:0">Work</a>
+    <a href="index.html#archive" style="--i:1">Archive</a>
+    <a href="index.html#about" style="--i:2">About</a>
+    <a href="#contact" style="--i:3">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
     </div>
   </div>
 </div>
 <!-- /shared:menu -->
 
-<div class="heat-meter" aria-hidden="true">
-  <span class="bar"><i></i></span>
-  <span class="temp tnum">1,300°C</span>
-  <span class="chap">Case study</span>
-</div>
-
 <main id="main">
-<section class="cs-hero" data-chapter="Brief">
-  <div class="wrap cs-hero-grid">
-    <div>
-      <span class="label" data-reveal><b>Case 02</b> / Conceptual tribute / 2022</span>
-      <h1 data-lines>30 Years of<br><span class="gold">Vijayism.</span></h1>
-      <div class="cs-badges" data-reveal><span class="cs-badge hot">Aired on Thanthi TV</span><span class="cs-badge">Photo-composite</span><span class="cs-badge">Scratch-built scene</span></div>
-      <p class="lede" data-reveal>A celebration poster built as a room of memory: a framed legacy above, a grounded present below, and career artefacts hidden across the wall, floor, furniture and light.</p>
-      <div class="cs-meta" data-reveal-group>
-        <div data-reveal-item><span class="label">Designed</span><b>End of 2022</b></div>
-        <div data-reveal-item><span class="label">Purpose</span><b>30-year celebration</b></div>
-        <div data-reveal-item><span class="label">Role</span><b>Concept, compositing</b></div>
-        <div data-reveal-item><span class="label">Built</span><b>Layer by layer</b></div>
-      </div>
-    </div>
-    <div class="cs-hero-visual is-poster">
-      <figure data-reveal data-zoom data-title="30 Years of Vijayism · final poster"><img src="assets/img/vijayism/main-poster.webp" width="1201" height="1800" alt="30 Years of Vijayism final tribute poster" data-parallax></figure>
-      <span class="tag-float" data-reveal><b>Broadcast 2022</b>Thanthi TV anniversary coverage</span>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Idea">
-  <div class="wrap cs-split">
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>01</b> The idea</span>
-      <h2 class="h2" data-lines>A career compressed into one cinematic room.</h2>
-      <p data-reveal>The poster is not just a portrait. It is a <strong>room full of evidence</strong>. The larger framed figure creates legacy and scale, while the seated figure makes the tribute feel close, grounded and human.</p>
-      <p data-reveal>Around them, objects work like clues: films, awards, magazine memories, fan moments and small symbols from different points of the journey.</p>
-      <ul class="tags" data-reveal style="margin-top:8px"><li>Legacy</li><li>Memory</li><li>Objects</li><li>Room design</li></ul>
-    </div>
-    <div class="cs-cards" style="--cols:1" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="big tnum">30</span><p>Years celebrated in one frame.</p></div>
-      <div class="cs-card" data-reveal-item><span class="big tnum">2022</span><p>Designed at the end of the year.</p></div>
-      <div class="cs-card" data-reveal-item><span class="big tnum">01×</span><p>Indian television recognition, on Thanthi TV.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Build">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>02</b> Built from scratch</span><h2 class="h2" data-lines>Wall, floor, light and props, shaped by hand.</h2></div>
-      <p data-reveal>The final image reads as one room, but it was designed piece by piece: Photoshop layers, textures, lighting passes, masking, shadows, colour grading and depth.</p>
-    </div>
-    <div class="cs-steps" style="--cols:3" data-reveal-group>
-      <span class="tl-fill-x" aria-hidden="true"></span>
-      <div class="cs-step" data-reveal-item><span class="k">Layer 01</span><h3>Architecture first</h3><p>Wall, wooden furniture, floor pattern, frame, shelves and room boundaries came first, so the poster had a believable physical space.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Layer 02</span><h3>Objects as storytelling</h3><p>Awards, magazine, autograph, books, newspaper, phone and gloves guide the viewer through the thirty-year celebration.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Layer 03</span><h3>Lighting to unify</h3><p>Warm gold from the frame and lamp balanced against deep green shadows, for a vintage, celebratory and cinematic mood.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Reference">
-  <div class="wrap cs-split">
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>03</b> Reference direction</span>
-      <h2 class="h2" data-lines>Inspired by a first look. Rebuilt as a tribute.</h2>
-      <p data-reveal>The spark came from the first-look poster of the Tamil film <em>Japan</em>, released in 2022 ahead of the film in 2023. The influence is the idea of a character-centred staged room, not a copy of the image.</p>
-    </div>
-    <div class="cs-list" data-reveal-group>
-      <div data-reveal-item><span class="n">In</span><div><h3>Inspired by</h3><p>A staged-room composition with a strong central figure and cinematic object placement.</p></div></div>
-      <div data-reveal-item><span class="n">Out</span><div><h3>Reinterpreted as</h3><p>A career tribute where every prop supports the celebration, not just the aesthetic.</p></div></div>
-      <div data-reveal-item><span class="n">How</span><div><h3>Designed from scratch</h3><p>Wall, floor, frame, props, shadows, highlights and colour mood, manually built through layered compositing.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Details">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>04</b> Hidden details</span><h2 class="h2" data-lines>Find the five hidden details.</h2></div>
-      <p data-reveal>The objects are small scenes inside the scene. Tap the glowing points on the poster to uncover each one and the story behind it.</p>
-    </div>
-    <div class="hunt">
-      <div class="hunt-stage" data-reveal>
-        <img src="assets/img/vijayism/main-poster.webp" width="1201" height="1800" alt="30 Years of Vijayism poster with five hidden details to find" loading="lazy">
-        <button class="hunt-spot" type="button" style="left:40%;top:46%" aria-pressed="false" aria-label="Hidden detail: behind the title"
-          data-img="assets/img/vijayism/detail-filmography-title.webp" data-title="Film titles behind the main title"
-          data-text="The title area hides a career timeline in its texture. It reads as decoration first, then as meaning when you look closer."></button>
-        <button class="hunt-spot" type="button" style="left:12.5%;top:41%" aria-pressed="false" aria-label="Hidden detail: beside the lamp"
-          data-img="assets/img/vijayism/detail-autograph.webp" data-title="Autograph, books and memory"
-          data-text="A quiet corner with the lamp, books and a handwritten note makes the poster feel personal instead of only grand."></button>
-        <button class="hunt-spot" type="button" style="left:94.5%;top:28%" aria-pressed="false" aria-label="Hidden detail: on the right wall"
-          data-img="assets/img/vijayism/detail-first-film-magazine.webp" data-title="The beginning on the wall"
-          data-text="A magazine-style object references an early screen memory and balances the poster's left-right storytelling."></button>
-        <button class="hunt-spot" type="button" style="left:79%;top:74%" aria-pressed="false" aria-label="Hidden detail: on the floor beside the chair"
-          data-img="assets/img/vijayism/detail-awards-cat.webp" data-title="Awards beside the unexpected"
-          data-text="The awards say recognition. The cat beside them adds a surprising, memorable beat to the room."></button>
-        <button class="hunt-spot" type="button" style="left:73%;top:91%" aria-pressed="false" aria-label="Hidden detail: on the tiled floor"
-          data-img="assets/img/vijayism/detail-varisu-response.webp" data-title="The floor carries the fan world"
-          data-text="The phone, newspaper, tea and gloves make the bottom of the poster feel lived-in and connected to audience reaction."></button>
-      </div>
-      <div class="hunt-panel">
-        <div class="hunt-count" aria-live="polite"><b class="hunt-found tnum">0</b><span>of 5 details found</span></div>
-        <p class="hunt-hint">Start anywhere. Each point opens a close-up crop.</p>
-        <div class="hunt-card" hidden>
-          <img alt="" width="1243" height="484">
-          <div><span class="k"></span><h3></h3><p></p></div>
+  <section class="cs-hero" aria-labelledby="vj-h">
+    <div class="wrap cs-hero-grid">
+      <div>
+        <span class="kicker" data-rise>Case 02 <b>/</b> Conceptual tribute <b>/</b> 2022</span>
+        <h1 class="h1" id="vj-h" data-heat>30 Years of<br><span class="gold">Vijayism.</span></h1>
+        <div class="chips" data-rise style="--i:1"><span class="glass-gold">Aired on Thanthi TV</span><span>Photo-composite</span><span>Scratch-built scene</span></div>
+        <p class="lede" data-rise style="--i:2">A celebration poster built as a room of memory: a framed legacy above, a grounded present below, and career artefacts hidden across the wall, floor, furniture and light.</p>
+        <div class="meta">
+          <div class="pane" data-rise style="--i:3"><span class="kicker">Designed</span><b>End of 2022</b></div>
+          <div class="pane" data-rise style="--i:4"><span class="kicker">Purpose</span><b>30-year celebration</b></div>
+          <div class="pane" data-rise style="--i:5"><span class="kicker">Role</span><b>Concept, compositing</b></div>
+          <div class="pane" data-rise style="--i:6"><span class="kicker">Built</span><b>Layer by layer</b></div>
         </div>
-        <p class="hunt-done" hidden>All five found. You read the room the way it was built: legacy above, presence below, memory everywhere.</p>
+      </div>
+      <figure class="gframe poster" data-in style="--i:1">
+        <span class="seal glass-gold">Aired on Thanthi TV</span>
+        <div class="gm" data-zoom data-title="30 Years of Vijayism · final poster"><img src="assets/img/vijayism/main-poster.webp" width="1201" height="1800" alt="30 Years of Vijayism final tribute poster" fetchpriority="high"></div>
+        <span class="tag-float"><b>Broadcast 2022</b>Thanthi TV anniversary coverage</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="id-h">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="kicker" data-rise>01 <b>/</b> The idea</span>
+        <h2 class="h2" id="id-h" data-heat>A career compressed into one cinematic room.</h2>
+        <p data-rise>The poster is not just a portrait. It is a <strong>room full of evidence</strong>. The larger framed figure creates legacy and scale, while the seated figure makes the tribute feel close, grounded and human.</p>
+        <p data-rise>Around them, objects work like clues: films, awards, magazine memories, fan moments and small symbols from different points of the journey.</p>
+        <ul class="chips" data-rise><li>Legacy</li><li>Memory</li><li>Objects</li><li>Room design</li></ul>
+      </div>
+      <div class="stack">
+        <div class="pane" data-rise style="--i:0"><span class="big">30</span><p>Years celebrated in one frame.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="big">2022</span><p>Designed at the end of the year.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="big">01×</span><p>Indian television recognition, on Thanthi TV.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="On air">
-  <div class="wrap cs-split">
-    <div class="proof-card" data-reveal>
-      <div class="proof-media">
-        <video preload="none" playsinline poster="assets/img/vijayism/indian-tv-recognition-cover.webp" width="1800" height="1013">
-          <source src="assets/video/thanthi-tv-vijayism.mp4" type="video/mp4">
-        </video>
-        <button class="play" type="button" aria-label="Play the Thanthi TV broadcast clip" data-cursor-label="Play">
-          <span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </button>
+  <section class="sec" aria-labelledby="bu-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>02 <b>/</b> Built from scratch</span><h2 class="h2" id="bu-h" data-heat>Wall, floor, light and props, shaped by hand.</h2></div>
+        <p data-rise>The final image reads as one room, but it was designed piece by piece: Photoshop layers, textures, lighting passes, masking, shadows, colour grading and depth.</p>
+      </div>
+      <div class="panes build">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Layer <b>01</b></span><h3>Architecture first</h3><p>Wall, wooden furniture, floor pattern, frame, shelves and room boundaries came first, so the poster had a believable physical space.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Layer <b>02</b></span><h3>Objects as storytelling</h3><p>Awards, magazine, autograph, books, newspaper, phone and gloves guide the viewer through the thirty-year celebration.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Layer <b>03</b></span><h3>Lighting to unify</h3><p>Warm gold from the frame and lamp balanced against deep green shadows, for a vintage, celebratory and cinematic mood.</p></div>
       </div>
     </div>
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>05</b> Recognition</span>
-      <h2 class="h2" data-lines>From social tribute to television frame.</h2>
-      <p data-reveal>The clip shows the artwork appearing on <strong>Thanthi TV</strong> in the actor's anniversary coverage, proof that the composition travelled well beyond a personal design experiment.</p>
-      <div class="cs-list" data-reveal-group>
-        <div data-reveal-item><span class="n">Medium</span><div><p>Cinematic tribute poster</p></div></div>
-        <div data-reveal-item><span class="n">Role</span><div><p>Concept, compositing, room build, effects</p></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="re-h">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="kicker" data-rise>03 <b>/</b> Reference direction</span>
+        <h2 class="h2" id="re-h" data-heat>Inspired by a first look. Rebuilt as a tribute.</h2>
+        <p data-rise>The spark came from the first-look poster of the Tamil film <em>Japan</em>, released in 2022 ahead of the film in 2023. The influence is the idea of a character-centred staged room, not a copy of the image.</p>
+      </div>
+      <div class="stack">
+        <div class="pane row" data-rise style="--i:0"><span class="kicker"><b>In</b></span><div><h3>Inspired by</h3><p>A staged-room composition with a strong central figure and cinematic object placement.</p></div></div>
+        <div class="pane row" data-rise style="--i:1"><span class="kicker"><b>Out</b></span><div><h3>Reinterpreted as</h3><p>A career tribute where every prop supports the celebration, not just the aesthetic.</p></div></div>
+        <div class="pane row" data-rise style="--i:2"><span class="kicker"><b>How</b></span><div><h3>Designed from scratch</h3><p>Wall, floor, frame, props, shadows, highlights and colour mood, manually built through layered compositing.</p></div></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Lesson">
-  <div class="wrap cs-split">
-    <div>
-      <span class="label" data-reveal><b>06</b> What it taught me</span>
-      <p class="cs-quote" data-lines style="margin-top:24px">Hide details, but never hide the main idea.</p>
+  <section class="sec" aria-labelledby="hd-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>04 <b>/</b> Hidden details</span><h2 class="h2" id="hd-h" data-heat>Find the five hidden details.</h2></div>
+        <p data-rise>The objects are small scenes inside the scene. Tap the glowing points on the poster to uncover each one and the story behind it.</p>
+      </div>
+      <div class="hunt">
+        <div class="gframe hunt-stage" data-in>
+          <div class="gm"><img src="assets/img/vijayism/main-poster.webp" width="1201" height="1800" alt="30 Years of Vijayism poster with five hidden details to find" loading="lazy" decoding="async">
+          <button class="hunt-spot" type="button" style="left:40%;top:46%;--d:0" aria-pressed="false" aria-label="Hidden detail: behind the title"
+            data-img="assets/img/vijayism/detail-filmography-title.webp" data-title="Film titles behind the main title"
+            data-text="The title area hides a career timeline in its texture. It reads as decoration first, then as meaning when you look closer."></button>
+          <button class="hunt-spot" type="button" style="left:12.5%;top:41%;--d:1" aria-pressed="false" aria-label="Hidden detail: beside the lamp"
+            data-img="assets/img/vijayism/detail-autograph.webp" data-title="Autograph, books and memory"
+            data-text="A quiet corner with the lamp, books and a handwritten note makes the poster feel personal instead of only grand."></button>
+          <button class="hunt-spot" type="button" style="left:94.5%;top:28%;--d:2" aria-pressed="false" aria-label="Hidden detail: on the right wall"
+            data-img="assets/img/vijayism/detail-first-film-magazine.webp" data-title="The beginning on the wall"
+            data-text="A magazine-style object references an early screen memory and balances the poster's left-right storytelling."></button>
+          <button class="hunt-spot" type="button" style="left:79%;top:74%;--d:3" aria-pressed="false" aria-label="Hidden detail: on the floor beside the chair"
+            data-img="assets/img/vijayism/detail-awards-cat.webp" data-title="Awards beside the unexpected"
+            data-text="The awards say recognition. The cat beside them adds a surprising, memorable beat to the room."></button>
+          <button class="hunt-spot" type="button" style="left:73%;top:91%;--d:4" aria-pressed="false" aria-label="Hidden detail: on the tiled floor"
+            data-img="assets/img/vijayism/detail-varisu-response.webp" data-title="The floor carries the fan world"
+            data-text="The phone, newspaper, tea and gloves make the bottom of the poster feel lived-in and connected to audience reaction."></button>
+          </div>
+        </div>
+        <div class="hunt-panel">
+          <div class="hunt-count" aria-live="polite"><b class="hunt-found">0</b><span>of 5 details found</span></div>
+          <p class="hunt-hint">Start anywhere. Each point opens a close-up crop.</p>
+          <div class="gframe hunt-card" hidden>
+            <div class="gm"><img alt="" width="1243" height="484"></div>
+            <div class="txt"><span class="kicker"></span><h3></h3><p></p></div>
+          </div>
+          <p class="hunt-done glass-gold" hidden>All five found. You read the room the way it was built: legacy above, presence below, memory everywhere.</p>
+        </div>
+      </div>
     </div>
-    <div class="cs-cards" style="--cols:1" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">Balance</span><h3>Structure before detail</h3><p>The viewer must first read the emotional structure: legacy above, presence below, memory around them.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Composition</span><h3>A frame first</h3><p>Without a clear frame, strong hierarchy and a believable room, hidden details become clutter.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Craft</span><h3>Craft builds credibility</h3><p>Building the wall, floor, light and shadows by hand made it one controlled scene, not pasted elements.</p></div>
+  </section>
+
+  <section class="sec" aria-labelledby="oa-h">
+    <div class="wrap split">
+      <figure class="gframe clip" data-in>
+        <div class="gm">
+          <video preload="none" playsinline poster="assets/img/vijayism/indian-tv-recognition-cover.webp" width="1800" height="1013">
+            <source src="assets/video/thanthi-tv-vijayism.mp4" type="video/mp4">
+          </video>
+          <button class="play" type="button" aria-label="Play the Thanthi TV broadcast clip">
+            <span class="glass-gold"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+        </div>
+        <figcaption><b>Thanthi TV</b><span>Anniversary coverage, 2022</span></figcaption>
+      </figure>
+      <div class="prose">
+        <div class="onair" aria-hidden="true"><i></i><span>On air</span></div>
+        <span class="kicker" data-rise>05 <b>/</b> Recognition</span>
+        <h2 class="h2" id="oa-h" data-heat>From social tribute to television frame.</h2>
+        <p data-rise>The clip shows the artwork appearing on <strong>Thanthi TV</strong> in the actor's anniversary coverage, proof that the composition travelled well beyond a personal design experiment.</p>
+        <div class="stack" style="margin-top:24px">
+          <div class="pane row" data-rise style="--i:0"><span class="kicker"><b>Medium</b></span><p>Cinematic tribute poster</p></div>
+          <div class="pane row" data-rise style="--i:1"><span class="kicker"><b>Role</b></span><p>Concept, compositing, room build, effects</p></div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="sec" aria-labelledby="le-h">
+    <div class="wrap split">
+      <div>
+        <span class="kicker" data-rise>06 <b>/</b> What it taught me</span>
+        <p class="quote" id="le-h" data-heat>Hide details, but never hide <span class="gold">the main idea.</span></p>
+      </div>
+      <div class="stack">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Balance</span><h3>Structure before detail</h3><p>The viewer must first read the emotional structure: legacy above, presence below, memory around them.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Composition</span><h3>A frame first</h3><p>Without a clear frame, strong hierarchy and a believable room, hidden details become clutter.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Craft</span><h3>Craft builds credibility</h3><p>Building the wall, floor, light and shadows by hand made it one controlled scene, not pasted elements.</p></div>
+      </div>
+    </div>
+  </section>
 
-<a class="next-case wrap" href="seylune-frontend-case-study.html" data-cursor-label="Next">
-  <span class="label"><b>Next project</b></span>
-  <span class="t">Seylune<span>.</span></span>
-  <span class="sub">Luxury fashion store →</span>
-  <span class="peek"><img src="assets/img/seylune/seylune-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy"></span>
-</a>
-<div class="wrap back-row">
-  <a class="link-u" href="index.html#work">← All selected work</a>
-  <a class="link-u" href="index.html#archive">The poster archive</a>
-</div>
+  <section class="next-sec" aria-label="Next project">
+    <div class="wrap">
+      <a class="next" href="seylune-frontend-case-study.html" data-in>
+        <span><span class="kicker">Next project</span><span class="t">Seylune<span>.</span></span><span class="sub">Luxury fashion store →</span></span>
+        <span class="gm"><img src="assets/img/seylune/seylune-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async"></span>
+      </a>
+      <div class="back-row"><a href="joey-mobile-case-study.html">← Previous: Joey Clothing</a><a href="index.html#work">All selected work</a></div>
+    </div>
+  </section>
+
+<!-- shared:contact work -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#main">Back to the top ↑</a></div>
+    </div>
+  </footer>
+<!-- /shared:contact -->
 </main>
 
-<footer class="quench" id="contact">
-  <div class="wrap">
-<!-- shared:footer-cta work -->
-    <div class="quench-head">
-      <span class="label" data-reveal>Contact</span>
-      <h2 class="display" data-lines>Let's forge<br>something.</h2>
-      <div class="mail-row" data-reveal>
-        <a class="quench-mail" data-mail href="#contact" data-magnetic="0.12"><span data-mail-text>Email me</span> <span aria-hidden="true">↗</span></a>
-        <button class="copy-btn" type="button" data-copy-email>Copy email</button>
-        <a class="copy-btn" href="index.html#contact">Start a brief →</a>
-      </div>
-    </div>
-<!-- /shared:footer-cta -->
-<!-- shared:footer-links work -->
-    <div class="quench-cols">
-      <div><h3>FORGE Studio</h3><p>The design studio of Thinura Anjana. Cinematic posters, brand identity, campaigns and UI/UX, made in Sri Lanka.</p></div>
-      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#work">Selected work</a></li><li><a href="index.html#about">About</a></li><li><a href="resume.html">Resume</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X (Twitter) ↗</a></li><li><a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
-      <div><h3>Direct</h3><ul><li><a data-mail href="#contact">Email</a></li><li><a data-tel href="#contact">Phone on request</a></li><li>Sri Lanka</li></ul></div>
-    </div>
-<!-- /shared:footer-links -->
-  </div>
-<!-- shared:footer-end work -->
-  <div class="foot-mark" aria-hidden="true"><span class="foot-word wrap">FORGE</span></div>
-  <div class="wrap foot-bottom">
-    <span>© <span data-year>2026</span> FORGE Studio · Thinura Anjana</span>
-    <a href="#main" class="link-u">Back to top ↑</a>
-  </div>
-<!-- /shared:footer-end -->
-</footer>
-
-<!-- shared:lightbox work -->
-<dialog class="lightbox" aria-label="Image viewer">
-  <div class="lb-top"><span class="lb-count tnum"></span><button class="lb-btn lb-close" type="button" aria-label="Close viewer">✕</button></div>
-  <div class="lb-stage"><img alt=""></div>
-  <div class="lb-bottom">
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">←</button>
-    <span class="lb-title"></span>
-    <button class="lb-btn lb-next" type="button" aria-label="Next image">→</button>
-  </div>
-</dialog>
-<!-- /shared:lightbox -->
+<p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts work -->
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/forge-sound.js?v=20261115a" defer></script>
-<script src="assets/js/forge.js?v=20261115a" defer></script>
-<script src="assets/js/forge-fx.js?v=20261115a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261115a" defer></script>
+<script src="assets/js/site.js?v=20261130a"></script>
+<script src="assets/js/forge-motion.js?v=20261130a" defer></script>
 <!-- /shared:scripts -->
+<script>
+/* The hunt: each point opens its close-up and story; the count climbs to five */
+(() => {
+  const hunt = document.querySelector('.hunt');
+  if (!hunt) return;
+  const spots = [...hunt.querySelectorAll('.hunt-spot')];
+  const card = hunt.querySelector('.hunt-card'), img = card.querySelector('img'), k = card.querySelector('.kicker'), h = card.querySelector('h3'), p = card.querySelector('p');
+  const count = hunt.querySelector('.hunt-found'), done = hunt.querySelector('.hunt-done');
+  const seen = new Set();
+  // the points pulse only while the poster is on screen
+  if ('IntersectionObserver' in window) new IntersectionObserver((en) => hunt.classList.toggle('is-near', en[0].isIntersecting)).observe(hunt);
+  else hunt.classList.add('is-near');
+  spots.forEach((s, i) => s.addEventListener('click', () => {
+    spots.forEach((o) => o.setAttribute('aria-pressed', String(o === s)));
+    s.classList.add('is-found'); seen.add(s);
+    img.src = s.dataset.img; img.alt = s.dataset.title;
+    k.innerHTML = 'Detail <b>' + String(i + 1).padStart(2, '0') + '</b>';
+    h.textContent = s.dataset.title; p.textContent = s.dataset.text;
+    card.hidden = false; card.classList.remove('is-new'); void card.offsetWidth; card.classList.add('is-new');
+    count.textContent = String(seen.size);
+    if (seen.size === spots.length && done.hidden) { done.hidden = false; window.forgeTrack && window.forgeTrack('hunt-complete'); }
+    // on a phone the card sits under the poster: bring it into view so the tap shows something
+    if (matchMedia('(max-width: 900px)').matches) {
+      const r = card.getBoundingClientRect();
+      if (r.top > innerHeight - 120 || r.bottom < 0) card.scrollIntoView({ block: 'center', behavior: document.documentElement.classList.contains('has-motion') ? 'smooth' : 'auto' });
+    }
+  }));
+})();
+
+/* The broadcast clip plays only when asked (nothing of it loads before that) */
+(() => {
+  document.querySelectorAll('.clip .play').forEach((btn) => {
+    const v = btn.parentElement.querySelector('video');
+    btn.addEventListener('click', () => { v.controls = true; v.play(); btn.classList.add('is-hidden'); });
+  });
+})();
+
+/* The ON AIR lamp lights, with a flicker, when the section where the poster reached television arrives */
+(() => {
+  const lamp = document.querySelector('.onair');
+  if (!lamp) return;
+  if (!document.documentElement.classList.contains('has-motion') || !('IntersectionObserver' in window)) { lamp.classList.add('is-on'); return; }
+  new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { io.disconnect(); setTimeout(() => lamp.classList.add('is-on'), 600); } }, { rootMargin: '0px 0px -20% 0px' }).observe(lamp);
+})();
+</script>
 </body>
 </html>

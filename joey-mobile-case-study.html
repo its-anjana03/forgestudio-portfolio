@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joey Clothing, mobile UX redesign · FORGE Studio</title>
 <meta name="description" content="Case study: a mobile e-commerce redesign for Joey Clothing focused on trust, product clarity and a simpler checkout. Figma prototype by Thinura Anjana, FORGE Studio.">
@@ -16,304 +16,369 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/joey.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
-<!-- shared:head-styles work -->
-<link rel="stylesheet" href="assets/css/forge.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-fx.css?v=20261115a">
+<!-- shared:head work -->
 <script>
-  // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false;
-  try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
-  if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
-  if (!calm || forced) {
-    document.documentElement.classList.add('has-motion');
-    try { if (sessionStorage.getItem('forge-pt')) { sessionStorage.removeItem('forge-pt'); document.documentElement.classList.add('pt-in'); } } catch (e) {}
-    var off = function () { if (!window.__forgeReady) document.documentElement.classList.remove('has-motion', 'pt-in'); };
-    document.addEventListener('DOMContentLoaded', off);
-    setTimeout(off, 15000);
-  }
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
 </script>
-<!-- /shared:head-styles -->
+<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Joey Clothing, mobile UX redesign","description":"Case study: a mobile e-commerce redesign for Joey Clothing focused on trust, product clarity and a simpler checkout. Figma prototype by Thinura Anjana, FORGE Studio.","genre":"Mobile UX design","url":"https://forgestudio.web.lk/joey-mobile-case-study.html","image":"https://forgestudio.web.lk/assets/img/og/joey.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","url":"https://forgestudio.web.lk/"},"isPartOf":{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FORGE Studio","item":"https://forgestudio.web.lk/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://forgestudio.web.lk/#work"},{"@type":"ListItem","position":3,"name":"Joey Clothing, mobile UX redesign","item":"https://forgestudio.web.lk/joey-mobile-case-study.html"}]}]}
 </script>
-<!-- shared:head-theme work -->
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
-<script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
-</script>
-<!-- /shared:head-theme -->
+<style>
+/* Joey Clothing case study, on the new look. Shared parts come from assets/css/site.css. */
+
+/* ---------- Hero: the words on the left, three of the screens held up in glass on the right ---------- */
+.cs-hero { position: relative; isolation: isolate; padding: 120px 0 clamp(60px, 9vh, 110px); overflow: hidden; }
+.cs-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(42% 50% at 78% 52%, rgba(255, 138, 0, .17), transparent 70%), radial-gradient(30% 34% at 64% 78%, rgba(194, 90, 0, .14), transparent 70%); }
+.cs-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(36px, 5vw, 80px); }
+.cs-hero .lede { max-width: 32em; }
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 34px; }
+.meta .pane { padding: 14px 14px 15px; gap: 2px; }
+.meta .pane .kicker { margin: 0 0 2px; font-size: 10.5px; }
+.meta .pane b { font-weight: 600; font-size: 14px; line-height: 1.3; }
+
+.phones { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(8px, 1.2vw, 18px); perspective: 1400px; }
+.phone { padding: 6px; border-radius: 26px; }
+.phone .gm { border-radius: 21px; aspect-ratio: 9 / 19.4; }
+.phone .gm img { height: 100%; object-fit: cover; object-position: top; }
+.phone:nth-child(1) { rotate: -5deg; translate: 8% 6%; }
+.phone:nth-child(2) { z-index: 1; scale: 1.1; }
+.phone:nth-child(3) { rotate: 5deg; translate: -8% 6%; }
+
+/* ---------- Overview ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.split .panes { --cols: 2; }
+
+/* ---------- Audit ---------- */
+.audit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+
+/* ---------- Strategy: five steps in a row ---------- */
+.steps { --cols: 5; }
+.steps .pane .kicker b { font-weight: 600; }
+.flow { margin-top: clamp(28px, 4vh, 44px); }
+
+/* ---------- Twelve screens on a rail you can drag ---------- */
+.rail-wrap { position: relative; }
+.rail { display: flex; gap: clamp(12px, 1.4vw, 20px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 6px clamp(18px, 3vw, 44px) 18px; scroll-padding-inline: clamp(18px, 3vw, 44px); cursor: grab; }
+.rail::-webkit-scrollbar { display: none; }
+.rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.rail.is-dragging * { pointer-events: none; }
+.screen { flex: none; width: clamp(200px, 19vw, 260px); scroll-snap-align: start; }
+.screen .gframe { padding: 6px; border-radius: 24px; }
+.screen .gm { border-radius: 19px; aspect-ratio: 9 / 19.4; }
+.screen .gm img { height: 100%; object-fit: cover; object-position: top; }
+.screen h3 { margin: 14px 4px 4px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.screen p { margin: 0 4px; font-size: 13px; color: var(--dim); }
+.screen .n { font-size: 11px; font-weight: 500; letter-spacing: .1em; color: var(--gold); margin-right: 8px; }
+.rail-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.rail-hint { font-size: 13px; color: var(--dim); }
+.rail-btns { display: flex; gap: 8px; }
+.rail-btns button { width: 44px; height: 44px; border-radius: 999px; font: inherit; color: var(--cream); cursor: pointer;
+  background: rgba(237, 230, 216, .04); border: 1px solid rgba(237, 230, 216, .2); transition: border-color .25s, color .25s; }
+.rail-btns button:hover { border-color: var(--gold); color: var(--gold); }
+/* the rail's progress: a slanted heat line along a steel hairline */
+.rail-track { position: relative; flex: 1; max-width: 320px; height: 2px; background: rgba(237, 230, 216, .12); overflow: hidden; }
+.rail-track i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--rp, .1));
+  background: linear-gradient(90deg, #C25A00, #FF8A00 40%, #FFC247 80%, #FFE7A6); }
+
+/* ---------- Outcome: one sentence that lights up word by word as you read down to it ---------- */
+.outcome .say { margin-top: 26px; max-width: 22em; font-weight: 600; font-size: clamp(28px, 4vw, 64px); line-height: 1.08; letter-spacing: -.03em; }
+.outcome .say .gold { color: var(--gold); }
+@supports (animation-timeline: view()) {
+  .has-motion .say .w { animation: word-lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+  @keyframes word-lit { from { opacity: .16; } to { opacity: 1; } }
+  /* the phones on the right drift apart a little as you leave the hero */
+  /* (the whole phone moves, bezel and screen together, as it passes out of view) */
+  .has-motion .phone:nth-child(1), .has-motion .phone:nth-child(3) { animation: phone-drift-a linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  .has-motion .phone:nth-child(3) { animation-name: phone-drift-b; }
+  @keyframes phone-drift-a { from { translate: 8% 6%; } to { translate: 8% -6%; } }
+  @keyframes phone-drift-b { from { translate: -8% 6%; } to { translate: -8% -14%; } }
+}
+
+.next-sec { padding: clamp(40px, 7vh, 80px) 0 clamp(70px, 10vh, 110px); }
+
+@media (max-width: 1100px) {
+  .steps { --cols: 3; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cs-hero-grid, .split { grid-template-columns: 1fr; }
+  .phones { max-width: 520px; margin: 0 auto; }
+  .audit { grid-template-columns: 1fr; }
+  .panes { --cols: 2; }
+}
+@media (max-width: 560px) {
+  .panes, .split .panes, .steps { --cols: 1; }
+  .cs-hero { padding-top: 96px; }
+}
+</style>
 </head>
 <body>
-<!-- shared:top work -->
-<a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<!-- /shared:top -->
-
-<!-- shared:mark work -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    <symbol id="mark-solid" viewBox="0 0 2962 2488"><use href="#mark-path" fill="url(#heatG)"/></symbol>
-  </defs>
-</svg>
-<!-- /shared:mark -->
 
 <!-- shared:nav work -->
-<header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="FORGE Studio. Home">
-    <svg viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-solid"/></svg>
-    <span class="brand-word"><b>FORGE</b> <span>Studio.</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="index.html#work" class="is-active">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="resume.html">Resume</a>
-  </nav>
-  <div class="nav-right">
-  <span class="nav-sound" data-sound-slot></span>
-  <button class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode">
-    <span class="ts-knob" aria-hidden="true"></span>
-    <svg class="ts-ico ts-flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 1.2c.4 2.6 3.5 4 3.5 7.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.1 1.1.6 1.8 1.3 2.1-.2-2.3.2-4.3 1.2-6.1Z"/></svg>
-    <svg class="ts-ico ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.3v1.9M8 12.8v1.9M1.3 8h1.9M12.8 8h1.9M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M3.300 12.7l1.3-1.3M11.4 4.600l1.3-1.3"/></svg>
-  </button>
-  <a class="nav-status" href="index.html#contact"><span class="pulse" aria-hidden="true"></span>Start a project</a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-spark" aria-hidden="true"></span></button>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="index.html#work" aria-current="true">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="resume.html">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
   </div>
 </header>
 <!-- /shared:nav -->
 
 <!-- shared:menu work -->
-<div class="menu" id="menu">
-  <div class="menu-heat" aria-hidden="true"></div>
-  <div class="menu-panel">
-    <svg class="menu-mark" viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-path"/></svg>
-    <ul>
-      <li><a href="index.html"><span>01</span><b>Home</b></a></li>
-      <li><a href="index.html#work"><span>02</span><b>Work</b></a></li>
-      <li><a href="index.html#archive"><span>03</span><b>Archive</b></a></li>
-      <li><a href="resume.html"><span>04</span><b>Resume</b></a></li>
-      <li><a href="index.html#contact"><span>05</span><b>Contact</b></a></li>
-    </ul>
-    <div class="menu-foot">
-      <a data-mail data-mail-text href="#contact">Email</a>
-      <span><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a> · <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a> · <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a></span>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="index.html#work" style="--i:0">Work</a>
+    <a href="index.html#archive" style="--i:1">Archive</a>
+    <a href="index.html#about" style="--i:2">About</a>
+    <a href="#contact" style="--i:3">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
     </div>
   </div>
 </div>
 <!-- /shared:menu -->
 
-<div class="heat-meter" aria-hidden="true">
-  <span class="bar"><i></i></span>
-  <span class="temp tnum">1,300°C</span>
-  <span class="chap">Case study</span>
-</div>
-
 <main id="main">
-<section class="cs-hero" data-chapter="Brief">
-  <div class="wrap cs-hero-grid">
-    <div>
-      <span class="label" data-reveal><b>Case 01</b> / UX case study / 2026</span>
-      <h1 data-lines>Joey Clothing,<br><span class="gold">redesigned for trust.</span></h1>
-      <p class="lede" data-reveal>A high-fidelity mobile e-commerce prototype that fixes trust issues, simplifies the checkout journey and makes product discovery clearer for fashion customers.</p>
-      <div class="ignite-actions" data-reveal style="margin-top:28px">
-        <a class="btn" href="https://www.figma.com/community/file/1633711188390540196" target="_blank" rel="noopener" data-magnetic>View the Figma prototype <span class="arr" aria-hidden="true">↗</span></a>
+  <section class="cs-hero" aria-labelledby="joey-h">
+    <div class="wrap cs-hero-grid">
+      <div>
+        <span class="kicker" data-rise>Case 01 <b>/</b> UX case study <b>/</b> 2026</span>
+        <h1 class="h1" id="joey-h" data-heat>Joey Clothing,<br><span class="gold">redesigned for trust.</span></h1>
+        <p class="lede" data-rise style="--i:1">A high-fidelity mobile e-commerce prototype that fixes trust issues, simplifies the checkout journey and makes product discovery clearer for fashion customers.</p>
+        <div class="acts" data-rise style="--i:2">
+          <a class="btn primary glass-gold" href="https://www.figma.com/community/file/1633711188390540196" target="_blank" rel="noopener">View the Figma prototype <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="meta">
+          <div class="pane" data-rise style="--i:3"><span class="kicker">Type</span><b>UI/UX redesign</b></div>
+          <div class="pane" data-rise style="--i:4"><span class="kicker">Platform</span><b>Mobile e-commerce</b></div>
+          <div class="pane" data-rise style="--i:5"><span class="kicker">Model</span><b>B2C, brick and click</b></div>
+          <div class="pane" data-rise style="--i:6"><span class="kicker">Output</span><b>Figma prototype</b></div>
+        </div>
       </div>
-      <div class="cs-meta" data-reveal-group>
-        <div data-reveal-item><span class="label">Type</span><b>UI/UX redesign</b></div>
-        <div data-reveal-item><span class="label">Platform</span><b>Mobile e-commerce</b></div>
-        <div data-reveal-item><span class="label">Model</span><b>B2C, brick and click</b></div>
-        <div data-reveal-item><span class="label">Output</span><b>Figma prototype</b></div>
+      <div class="phones">
+        <figure class="gframe phone" data-in style="--i:1"><div class="gm" data-zoom data-title="Home screen"><img src="assets/img/joey-mobile/screen-home.webp" width="448" height="879" alt="Joey Clothing redesigned mobile home screen" fetchpriority="high"></div></figure>
+        <figure class="gframe phone" data-in style="--i:0"><div class="gm" data-zoom data-title="Product detail"><img src="assets/img/joey-mobile/screen-product-detail.webp" width="383" height="869" alt="Joey Clothing product detail screen" fetchpriority="high"></div></figure>
+        <figure class="gframe phone" data-in style="--i:2"><div class="gm" data-zoom data-title="Card payment"><img src="assets/img/joey-mobile/screen-payment.webp" width="390" height="846" alt="Joey Clothing card payment screen"></div></figure>
       </div>
     </div>
-    <div class="cs-hero-visual">
-      <div class="cs-phones" data-reveal>
-        <figure data-zoom data-title="Home screen"><img src="assets/img/joey-mobile/screen-home.webp" width="448" height="879" alt="Joey Clothing redesigned mobile home screen"></figure>
-        <figure data-zoom data-title="Product detail"><img src="assets/img/joey-mobile/screen-product-detail.webp" width="383" height="869" alt="Joey Clothing product detail screen"></figure>
-        <figure data-zoom data-title="Card payment"><img src="assets/img/joey-mobile/screen-payment.webp" width="390" height="846" alt="Joey Clothing card payment screen"></figure>
+  </section>
+
+  <section class="sec" aria-labelledby="ov-h">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="kicker" data-rise>01 <b>/</b> Overview</span>
+        <h2 class="h2" id="ov-h" data-heat>Why this redesign was worth solving.</h2>
+        <p data-rise>Joey Clothing already had the base of an online store: product listings, cart, policies, checkout and customer accounts. That made it a realistic university redesign, because the goal was not to invent a new business but to improve an existing shopping journey.</p>
+        <p data-rise>The main challenge was <strong>trust</strong>. Customers need to understand products, shipping, payment, order status and support before they feel safe enough to buy on mobile.</p>
+      </div>
+      <div class="panes">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Focus <b>01</b></span><h3>Trust signals</h3><p>Shipping, exchange, secure checkout and policy information moved into visible places.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Focus <b>02</b></span><h3>Mobile speed</h3><p>Bottom navigation, category shortcuts and direct cart actions shorten the path.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Focus <b>03</b></span><h3>Product clarity</h3><p>Price, rating, availability, colour, size, care and returns, all on the product page.</p></div>
+        <div class="pane" data-rise style="--i:3"><span class="kicker">Focus <b>04</b></span><h3>After-sale support</h3><p>Order tracking and a chatbot help users after payment, not only before it.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Overview">
-  <div class="wrap cs-split">
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>01</b> Overview</span>
-      <h2 class="h2" data-lines>Why this redesign was worth solving.</h2>
-      <p data-reveal>Joey Clothing already had the base of an online store: product listings, cart, policies, checkout and customer accounts. That made it a realistic university redesign, because the goal was not to invent a new business but to improve an existing shopping journey.</p>
-      <p data-reveal>The main challenge was <strong>trust</strong>. Customers need to understand products, shipping, payment, order status and support before they feel safe enough to buy on mobile.</p>
+  <section class="sec" aria-labelledby="au-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>02 <b>/</b> Current site audit</span><h2 class="h2" id="au-h" data-heat>Four issues that weakened the journey.</h2></div>
+        <p data-rise>The official site was reviewed first. The biggest problems were not only visual. They hit confidence at decision points: account creation, policy reading, product details and the cart.</p>
+      </div>
+      <div class="audit">
+        <figure class="gframe" data-in style="--i:0"><span class="seal glass-gold">Issue 01</span><div class="gm" data-zoom data-title="Issue 01 · Product popup confusion"><img src="assets/img/joey-mobile/issue-1.webp" width="1400" height="748" alt="Current site product overlay with placeholder description" loading="lazy" decoding="async"></div><figcaption><b>Product popup confusion</b><span>Placeholder-style text makes details feel unfinished</span></figcaption></figure>
+        <figure class="gframe" data-in style="--i:1"><span class="seal glass-gold">Issue 02</span><div class="gm" data-zoom data-title="Issue 02 · Registration friction"><img src="assets/img/joey-mobile/issue-2.webp" width="1400" height="748" alt="Current site registration error screen" loading="lazy" decoding="async"></div><figcaption><b>Registration friction</b><span>Errors appear after the form is filled</span></figcaption></figure>
+        <figure class="gframe" data-in style="--i:0"><span class="seal glass-gold">Issue 03</span><div class="gm" data-zoom data-title="Issue 03 · Weak shipping policy page"><img src="assets/img/joey-mobile/issue-3.webp" width="1400" height="748" alt="Current site shipping policy page with missing content" loading="lazy" decoding="async"></div><figcaption><b>Weak shipping policy</b><span>Delivery, charges and refunds left unexplained</span></figcaption></figure>
+        <figure class="gframe" data-in style="--i:1"><span class="seal glass-gold">Issue 04</span><div class="gm" data-zoom data-title="Issue 04 · Broken cart trust link"><img src="assets/img/joey-mobile/issue-4.webp" width="1400" height="748" alt="Current site terms link broken in cart flow" loading="lazy" decoding="async"></div><figcaption><b>Broken cart trust link</b><span>A terms link breaks right before checkout</span></figcaption></figure>
+      </div>
     </div>
-    <div class="cs-cards" style="--cols:2" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">Focus 01</span><h3>Trust signals</h3><p>Shipping, exchange, secure checkout and policy information moved into visible places.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Focus 02</span><h3>Mobile speed</h3><p>Bottom navigation, category shortcuts and direct cart actions shorten the path.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Focus 03</span><h3>Product clarity</h3><p>Price, rating, availability, colour, size, care and returns, all on the product page.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Focus 04</span><h3>After-sale support</h3><p>Order tracking and a chatbot help users after payment, not only before it.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Audit">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>02</b> Current site audit</span><h2 class="h2" data-lines>Four issues that weakened the journey.</h2></div>
-      <p data-reveal>The official site was reviewed first. The biggest problems were not only visual. They hit confidence at decision points: account creation, policy reading, product details and the cart.</p>
+  <section class="sec" aria-labelledby="st-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>03 <b>/</b> Redesign strategy</span><h2 class="h2" id="st-h" data-heat>Every step guided, safe and clear.</h2></div>
+        <p data-rise>The redesign keeps Joey's fashion identity but fixes the shopping logic, bringing key decisions closer to the user instead of hiding them.</p>
+      </div>
+      <div class="panes steps">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Step <b>01</b></span><h3>Discover</h3><p>Hero image, trust strip, category shortcuts and bottom navigation.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Step <b>02</b></span><h3>Compare</h3><p>Two-column grid with filters, sorting, prices and wishlist.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Step <b>03</b></span><h3>Decide</h3><p>Images, colours, reviews, stock, care, delivery and return notes.</p></div>
+        <div class="pane" data-rise style="--i:3"><span class="kicker">Step <b>04</b></span><h3>Pay</h3><p>One card payment flow with a clear amount and OTP confirmation.</p></div>
+        <div class="pane" data-rise style="--i:4"><span class="kicker">Step <b>05</b></span><h3>Track</h3><p>Confirm the order, track delivery or ask the Jenny chatbot.</p></div>
+      </div>
+      <figure class="gframe flow" data-in><div class="gm" data-zoom data-title="Core mobile flow"><img src="assets/img/joey-mobile/screen-flow-strip.webp" width="1500" height="515" alt="Joey Clothing mobile prototype key screen flow" loading="lazy" decoding="async"></div><figcaption><b>Core mobile flow</b><span>Home, product, checkout, tracking, support</span></figcaption></figure>
     </div>
-    <div class="cs-gallery" style="--cols:2">
-      <figure class="cs-figure" data-reveal><div class="frame" data-zoom data-title="Issue 01 · Product popup confusion"><img src="assets/img/joey-mobile/issue-1.webp" width="1400" height="748" alt="Current site product overlay with placeholder description" loading="lazy"></div><figcaption><b>01 · Product popup confusion</b><span>Placeholder-style text makes details feel unfinished</span></figcaption></figure>
-      <figure class="cs-figure" data-reveal><div class="frame" data-zoom data-title="Issue 02 · Registration friction"><img src="assets/img/joey-mobile/issue-2.webp" width="1400" height="748" alt="Current site registration error screen" loading="lazy"></div><figcaption><b>02 · Registration friction</b><span>Errors appear after the form is filled</span></figcaption></figure>
-      <figure class="cs-figure" data-reveal><div class="frame" data-zoom data-title="Issue 03 · Weak shipping policy page"><img src="assets/img/joey-mobile/issue-3.webp" width="1400" height="748" alt="Current site shipping policy page with missing content" loading="lazy"></div><figcaption><b>03 · Weak shipping policy</b><span>Delivery, charges and refunds left unexplained</span></figcaption></figure>
-      <figure class="cs-figure" data-reveal><div class="frame" data-zoom data-title="Issue 04 · Broken cart trust link"><img src="assets/img/joey-mobile/issue-4.webp" width="1400" height="748" alt="Current site terms link broken in cart flow" loading="lazy"></div><figcaption><b>04 · Broken cart trust link</b><span>A terms link breaks right before checkout</span></figcaption></figure>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Strategy">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>03</b> Redesign strategy</span><h2 class="h2" data-lines>Every step guided, safe and clear.</h2></div>
-      <p data-reveal>The redesign keeps Joey's fashion identity but fixes the shopping logic, bringing key decisions closer to the user instead of hiding them.</p>
+  <section class="sec" aria-labelledby="sc-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>04 <b>/</b> Major screens</span><h2 class="h2" id="sc-h" data-heat>Twelve screens, in shopping order.</h2></div>
+        <p data-rise>Enter the store, browse, inspect a product, pay, confirm, track and get support. Drag or swipe through the prototype.</p>
+      </div>
     </div>
-    <div class="cs-steps" style="--cols:5" data-reveal-group>
-      <span class="tl-fill-x" aria-hidden="true"></span>
-      <div class="cs-step" data-reveal-item><span class="k">Step 01</span><h3>Discover</h3><p>Hero image, trust strip, category shortcuts and bottom navigation.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Step 02</span><h3>Compare</h3><p>Two-column grid with filters, sorting, prices and wishlist.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Step 03</span><h3>Decide</h3><p>Images, colours, reviews, stock, care, delivery and return notes.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Step 04</span><h3>Pay</h3><p>One card payment flow with a clear amount and OTP confirmation.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Step 05</span><h3>Track</h3><p>Confirm the order, track delivery or ask the Jenny chatbot.</p></div>
+    <div class="rail-wrap" data-rise>
+      <div class="rail" tabindex="0" aria-label="Twelve screens of the prototype">
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Home"><img src="assets/img/joey-mobile/screen-home.webp" width="448" height="879" alt="Home screen" loading="lazy" decoding="async"></div></div><h3><span class="n">01</span>Home</h3><p>Hero, trust strip, shortcuts, bottom nav and chatbot entry.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Product list"><img src="assets/img/joey-mobile/screen-product-list.webp" width="388" height="877" alt="Product listing screen" loading="lazy" decoding="async"></div></div><h3><span class="n">02</span>Product list</h3><p>Two-column grid with filter, sort, cart, wishlist and pricing.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Product detail"><img src="assets/img/joey-mobile/screen-product-detail.webp" width="383" height="869" alt="Product detail screen" loading="lazy" decoding="async"></div></div><h3><span class="n">03</span>Product detail</h3><p>Images, rating, size, colour, stock, care, delivery and returns.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Card payment"><img src="assets/img/joey-mobile/screen-payment.webp" width="390" height="846" alt="Card payment screen" loading="lazy" decoding="async"></div></div><h3><span class="n">04</span>Card payment</h3><p>One direct card flow with amount, card details and pay action.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Track search"><img src="assets/img/joey-mobile/screen-order-search.webp" width="390" height="844" alt="Order tracking search screen" loading="lazy" decoding="async"></div></div><h3><span class="n">05</span>Track search</h3><p>Order number with email or phone before viewing status.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Order timeline"><img src="assets/img/joey-mobile/screen-order-track.webp" width="390" height="846" alt="Order tracking status screen" loading="lazy" decoding="async"></div></div><h3><span class="n">06</span>Order timeline</h3><p>Order ID, status timeline, courier, estimate and address.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Jenny chatbot"><img src="assets/img/joey-mobile/screen-chatbot.webp" width="390" height="844" alt="Jenny chatbot screen" loading="lazy" decoding="async"></div></div><h3><span class="n">07</span>Jenny chatbot</h3><p>FAQs for sizing, order status, contact and cancellations.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Message UI"><img src="assets/img/joey-mobile/screen-message-ui.webp" width="390" height="844" alt="Message UI screen" loading="lazy" decoding="async"></div></div><h3><span class="n">08</span>Message UI</h3><p>SMS-style confirmations and courier updates.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Shipping policy"><img src="assets/img/joey-mobile/screen-shipping-policy.webp" width="390" height="844" alt="Shipping policy screen" loading="lazy" decoding="async"></div></div><h3><span class="n">09</span>Shipping policy</h3><p>Destinations, timing, charges, duties, returns and refunds.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Size guide"><img src="assets/img/joey-mobile/screen-size-guide.webp" width="390" height="844" alt="Size guide screen" loading="lazy" decoding="async"></div></div><h3><span class="n">10</span>Size guide</h3><p>Measurement tables that reduce size confusion.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="Login"><img src="assets/img/joey-mobile/screen-login.webp" width="390" height="844" alt="Login screen" loading="lazy" decoding="async"></div></div><h3><span class="n">11</span>Login</h3><p>One clean route into the account, with fewer distractions.</p></div>
+        <div class="screen"><div class="gframe"><div class="gm" data-zoom data-title="About"><img src="assets/img/joey-mobile/screen-about.webp" width="390" height="844" alt="About us screen" loading="lazy" decoding="async"></div></div><h3><span class="n">12</span>About</h3><p>A brand story page that gives the business a human face.</p></div>
+      </div>
+      <div class="wrap rail-bar">
+        <span class="rail-hint">Drag, swipe or use the arrows</span>
+        <span class="rail-track" aria-hidden="true"><i></i></span>
+        <div class="rail-btns"><button type="button" data-rail="-1" aria-label="Previous screens">←</button><button type="button" data-rail="1" aria-label="Next screens">→</button></div>
+      </div>
     </div>
-    <figure class="cs-figure" style="margin-top:var(--s-16)"><div class="frame" data-img-reveal data-zoom data-title="Core mobile flow"><img src="assets/img/joey-mobile/screen-flow-strip.webp" width="1500" height="515" alt="Joey Clothing mobile prototype key screen flow" loading="lazy"></div><figcaption><b>Core mobile flow</b><span>Home, product, checkout, tracking, support</span></figcaption></figure>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Screens">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>04</b> Major screens</span><h2 class="h2" data-lines>Twelve screens, in shopping order.</h2></div>
-      <p data-reveal>Enter the store, browse, inspect a product, pay, confirm, track and get support. Drag or swipe through the prototype.</p>
+  <section class="sec" aria-labelledby="de-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>05 <b>/</b> Key UI decisions</span><h2 class="h2" id="de-h" data-heat>Small decisions that reduce friction.</h2></div>
+        <p data-rise>Each change answers a business problem: trust before payment, clarity before choosing, support after the order.</p>
+      </div>
+      <div class="panes">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Decision <b>01</b></span><h3>Trust strip</h3><p>Free shipping, easy exchange and secure checkout appear early on the home screen.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Decision <b>02</b></span><h3>Bottom nav</h3><p>Home, wishlist, search, cart and account stay within thumb reach.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Decision <b>03</b></span><h3>Product cards</h3><p>Name, price, instalment note, colour, rating, wishlist and add to cart.</p></div>
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Decision <b>04</b></span><h3>Policy clarity</h3><p>Shipping and terms are separated and written clearly, with no broken links.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Decision <b>05</b></span><h3>Payment focus</h3><p>Unneeded alternatives removed so the card process stays direct.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Decision <b>06</b></span><h3>Support layer</h3><p>The chatbot and order tracking carry the user after purchase.</p></div>
+      </div>
     </div>
-    <div class="rail-hint"><i></i>Drag to explore</div>
-  </div>
-  <div class="rail" data-reveal>
-    <div class="screen"><div class="ph" data-zoom data-title="Home"><img src="assets/img/joey-mobile/screen-home.webp" width="448" height="879" alt="Home screen" loading="lazy"></div><h3>Home</h3><p>Hero, trust strip, shortcuts, bottom nav and chatbot entry.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Product list"><img src="assets/img/joey-mobile/screen-product-list.webp" width="388" height="877" alt="Product listing screen" loading="lazy"></div><h3>Product list</h3><p>Two-column grid with filter, sort, cart, wishlist and pricing.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Product detail"><img src="assets/img/joey-mobile/screen-product-detail.webp" width="383" height="869" alt="Product detail screen" loading="lazy"></div><h3>Product detail</h3><p>Images, rating, size, colour, stock, care, delivery and returns.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Card payment"><img src="assets/img/joey-mobile/screen-payment.webp" width="390" height="846" alt="Card payment screen" loading="lazy"></div><h3>Card payment</h3><p>One direct card flow with amount, card details and pay action.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Track search"><img src="assets/img/joey-mobile/screen-order-search.webp" width="390" height="844" alt="Order tracking search screen" loading="lazy"></div><h3>Track search</h3><p>Order number with email or phone before viewing status.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Order timeline"><img src="assets/img/joey-mobile/screen-order-track.webp" width="390" height="846" alt="Order tracking status screen" loading="lazy"></div><h3>Order timeline</h3><p>Order ID, status timeline, courier, estimate and address.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Jenny chatbot"><img src="assets/img/joey-mobile/screen-chatbot.webp" width="390" height="844" alt="Jenny chatbot screen" loading="lazy"></div><h3>Jenny chatbot</h3><p>FAQs for sizing, order status, contact and cancellations.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Message UI"><img src="assets/img/joey-mobile/screen-message-ui.webp" width="390" height="844" alt="Message UI screen" loading="lazy"></div><h3>Message UI</h3><p>SMS-style confirmations and courier updates.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Shipping policy"><img src="assets/img/joey-mobile/screen-shipping-policy.webp" width="390" height="844" alt="Shipping policy screen" loading="lazy"></div><h3>Shipping policy</h3><p>Destinations, timing, charges, duties, returns and refunds.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Size guide"><img src="assets/img/joey-mobile/screen-size-guide.webp" width="390" height="844" alt="Size guide screen" loading="lazy"></div><h3>Size guide</h3><p>Measurement tables that reduce size confusion.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="Login"><img src="assets/img/joey-mobile/screen-login.webp" width="390" height="844" alt="Login screen" loading="lazy"></div><h3>Login</h3><p>One clean route into the account, with fewer distractions.</p></div>
-    <div class="screen"><div class="ph" data-zoom data-title="About"><img src="assets/img/joey-mobile/screen-about.webp" width="390" height="844" alt="About us screen" loading="lazy"></div><h3>About</h3><p>A brand story page that gives the business a human face.</p></div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Decisions">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>05</b> Key UI decisions</span><h2 class="h2" data-lines>Small decisions that reduce friction.</h2></div>
-      <p data-reveal>Each change answers a business problem: trust before payment, clarity before choosing, support after the order.</p>
+  <section class="sec" aria-labelledby="pr-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>06 <b>/</b> Full prototype</span><h2 class="h2" id="pr-h" data-heat>One complete mobile flow board.</h2></div>
+        <p data-rise>The high-fidelity board connects every screen: discovery, purchase, confirmation, delivery tracking and support.</p>
+      </div>
+      <figure class="gframe light" data-in><div class="gm" data-zoom data-title="Full high-fidelity board"><img src="assets/img/joey-mobile/full-hi-fi-board.webp" width="1800" height="1345" alt="Full high fidelity Joey Clothing mobile redesign board" loading="lazy" decoding="async"></div><figcaption><b>High-fidelity board</b><span>Full mobile prototype export</span></figcaption></figure>
     </div>
-    <div class="cs-cards" style="--cols:3" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">Decision 01</span><h3>Trust strip</h3><p>Free shipping, easy exchange and secure checkout appear early on the home screen.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Decision 02</span><h3>Bottom nav</h3><p>Home, wishlist, search, cart and account stay within thumb reach.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Decision 03</span><h3>Product cards</h3><p>Name, price, instalment note, colour, rating, wishlist and add to cart.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Decision 04</span><h3>Policy clarity</h3><p>Shipping and terms are separated and written clearly, with no broken links.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Decision 05</span><h3>Payment focus</h3><p>Unneeded alternatives removed so the card process stays direct.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Decision 06</span><h3>Support layer</h3><p>The chatbot and order tracking carry the user after purchase.</p></div>
+  </section>
+
+  <section class="sec outcome" aria-label="Outcome">
+    <div class="wrap">
+      <span class="kicker" data-rise>07 <b>/</b> Outcome</span>
+      <p class="say" data-words>The redesign turns Joey's mobile store into a clearer shopping system: easier to browse, safer to trust, smoother to pay, and <span class="gold">stronger after the order is placed.</span></p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Prototype">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>06</b> Full prototype</span><h2 class="h2" data-lines>One complete mobile flow board.</h2></div>
-      <p data-reveal>The high-fidelity board connects every screen: discovery, purchase, confirmation, delivery tracking and support.</p>
+  <section class="next-sec" aria-label="Next project">
+    <div class="wrap">
+      <a class="next" href="vijayism-piece.html" data-in>
+        <span><span class="kicker">Next project</span><span class="t">30 Years of Vijayism<span>.</span></span><span class="sub">A career in one room →</span></span>
+        <span class="gm"><img src="assets/img/vijayism-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async"></span>
+      </a>
+      <div class="back-row"><a href="index.html#work">← All selected work</a><a href="index.html#archive">The poster archive</a></div>
     </div>
-    <figure class="cs-figure"><div class="frame light" data-img-reveal data-zoom data-title="Full high-fidelity board"><img src="assets/img/joey-mobile/full-hi-fi-board.webp" width="1800" height="1345" alt="Full high fidelity Joey Clothing mobile redesign board" loading="lazy"></div><figcaption><b>High-fidelity board</b><span>Full mobile prototype export</span></figcaption></figure>
-  </div>
-</section>
+  </section>
 
-<section class="cs-statement" data-chapter="Outcome">
-  <div class="wrap">
-    <span class="label" data-reveal><b>07</b> Outcome</span>
-    <p class="manifesto" data-scrub-words style="margin-top:28px">The redesign turns Joey's mobile store into a clearer shopping system: easier to browse, safer to trust, smoother to pay, and <span data-gold>stronger after the order is placed.</span></p>
-  </div>
-</section>
-
-
-<a class="next-case wrap" href="vijayism-piece.html" data-cursor-label="Next">
-  <span class="label"><b>Next project</b></span>
-  <span class="t">30 Years of Vijayism<span>.</span></span>
-  <span class="sub">A career in one room →</span>
-  <span class="peek"><img src="assets/img/vijayism-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy"></span>
-</a>
-<div class="wrap back-row">
-  <a class="link-u" href="index.html#work">← All selected work</a>
-  <a class="link-u" href="index.html#archive">The poster archive</a>
-</div>
+<!-- shared:contact work -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#main">Back to the top ↑</a></div>
+    </div>
+  </footer>
+<!-- /shared:contact -->
 </main>
 
-<footer class="quench" id="contact">
-  <div class="wrap">
-<!-- shared:footer-cta work -->
-    <div class="quench-head">
-      <span class="label" data-reveal>Contact</span>
-      <h2 class="display" data-lines>Let's forge<br>something.</h2>
-      <div class="mail-row" data-reveal>
-        <a class="quench-mail" data-mail href="#contact" data-magnetic="0.12"><span data-mail-text>Email me</span> <span aria-hidden="true">↗</span></a>
-        <button class="copy-btn" type="button" data-copy-email>Copy email</button>
-        <a class="copy-btn" href="index.html#contact">Start a brief →</a>
-      </div>
-    </div>
-<!-- /shared:footer-cta -->
-<!-- shared:footer-links work -->
-    <div class="quench-cols">
-      <div><h3>FORGE Studio</h3><p>The design studio of Thinura Anjana. Cinematic posters, brand identity, campaigns and UI/UX, made in Sri Lanka.</p></div>
-      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#work">Selected work</a></li><li><a href="index.html#about">About</a></li><li><a href="resume.html">Resume</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X (Twitter) ↗</a></li><li><a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
-      <div><h3>Direct</h3><ul><li><a data-mail href="#contact">Email</a></li><li><a data-tel href="#contact">Phone on request</a></li><li>Sri Lanka</li></ul></div>
-    </div>
-<!-- /shared:footer-links -->
-  </div>
-<!-- shared:footer-end work -->
-  <div class="foot-mark" aria-hidden="true"><span class="foot-word wrap">FORGE</span></div>
-  <div class="wrap foot-bottom">
-    <span>© <span data-year>2026</span> FORGE Studio · Thinura Anjana</span>
-    <a href="#main" class="link-u">Back to top ↑</a>
-  </div>
-<!-- /shared:footer-end -->
-</footer>
-
-<!-- shared:lightbox work -->
-<dialog class="lightbox" aria-label="Image viewer">
-  <div class="lb-top"><span class="lb-count tnum"></span><button class="lb-btn lb-close" type="button" aria-label="Close viewer">✕</button></div>
-  <div class="lb-stage"><img alt=""></div>
-  <div class="lb-bottom">
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">←</button>
-    <span class="lb-title"></span>
-    <button class="lb-btn lb-next" type="button" aria-label="Next image">→</button>
-  </div>
-</dialog>
-<!-- /shared:lightbox -->
+<p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts work -->
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/forge-sound.js?v=20261115a" defer></script>
-<script src="assets/js/forge.js?v=20261115a" defer></script>
-<script src="assets/js/forge-fx.js?v=20261115a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261115a" defer></script>
+<script src="assets/js/site.js?v=20261130a"></script>
+<script src="assets/js/forge-motion.js?v=20261130a" defer></script>
 <!-- /shared:scripts -->
+<script>
+/* The outcome sentence: each word lights as it is read (tied to the scroll where the browser can; otherwise it simply shows) */
+(() => {
+  const say = document.querySelector('[data-words]');
+  if (!say) return;
+  const wrap = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) wrap(n);
+    });
+  };
+  wrap(say);
+})();
+
+/* The rail of screens: drag it with the mouse, step it with the arrows; the heat line shows how far along you are */
+(() => {
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  const fill = document.querySelector('.rail-track i');
+  const step = () => (rail.querySelector('.screen')?.offsetWidth || 240) * 2 + 40;
+  document.querySelectorAll('[data-rail]').forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: step() * +b.dataset.rail, behavior: 'smooth' })));
+  let q = false;
+  const show = () => { q = false; const m = rail.scrollWidth - rail.clientWidth; fill.style.setProperty('--rp', m > 0 ? Math.max(.06, rail.scrollLeft / m).toFixed(3) : 1); };
+  rail.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(show); } }, { passive: true });
+  show();
+  // mouse drag (touch and trackpads scroll it natively)
+  let down = false, x0 = 0, s0 = 0, moved = 0;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; x0 = e.clientX; s0 = rail.scrollLeft; });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) { rail.classList.add('is-dragging'); rail.scrollLeft = s0 - dx; }
+  });
+  addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => rail.classList.remove('is-dragging'), 0); });
+})();
+</script>
 </body>
 </html>

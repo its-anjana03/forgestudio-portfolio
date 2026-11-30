@@ -1,48 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cooled down · FORGE Studio</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0908">
-<link rel="icon" type="image/svg+xml" href="/assets/img/forge-mark.svg">
-<link rel="stylesheet" href="/assets/css/forge.css?v=20261115a">
-<style>
-  .nf { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 48px var(--pad); text-align: center; position: relative; overflow: hidden; }
-  .nf::before { content: ''; position: absolute; width: 80vmax; height: 80vmax; left: 50%; top: 40%; transform: translate(-50%, -50%); border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 138, 0, .14), transparent 62%); pointer-events: none; }
-  .nf-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 640px; }
-  .nf-mark { width: min(46vw, 240px); height: auto; filter: grayscale(1) brightness(.55); transition: filter 1.2s var(--ease-out); }
-  .nf:hover .nf-mark, .nf-mark:focus { filter: none; }
-  .nf .num { font-size: clamp(88px, 18vw, 200px); font-weight: 600; letter-spacing: -0.06em; line-height: .85; color: var(--steel-2); }
-  .nf h1 { font-size: clamp(30px, 4.4vw, 56px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-  .nf p { color: var(--dim); font-size: 17px; }
-  .nf .ignite-actions { justify-content: center; }
-</style>
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
 <script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
 </script>
+<link rel="icon" type="image/svg+xml" href="/assets/img/forge-mark.svg">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261130a">
+<!-- (paths start at / so this page works at any address that does not exist) -->
+<style>
+.nf { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 48px clamp(18px, 3vw, 44px); text-align: center; position: relative; overflow: hidden; }
+.nf::before { content: ''; position: absolute; width: 80vmax; height: 80vmax; left: 50%; top: 40%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--t-ember) 14%, transparent), transparent 62%); }
+.nf-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 640px; }
+/* the mark has gone cold: grey steel, until the pointer warms it */
+.nf-mark { width: min(46vw, 220px); height: auto; filter: grayscale(1) brightness(.55); transition: filter 1.2s cubic-bezier(.2, .7, .2, 1); }
+.nf:hover .nf-mark { filter: none; }
+.nf .num { font-size: clamp(88px, 18vw, 200px); font-weight: 600; letter-spacing: -.06em; line-height: .85; color: rgba(237, 230, 216, .16); }
+.nf h1 { font-size: clamp(30px, 4.4vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.nf p { color: var(--dim); font-size: 17px; }
+.nf .acts { justify-content: center; margin-top: 6px; }
+</style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 <main class="nf">
   <div class="nf-inner">
-    <svg class="nf-mark" viewBox="0 0 2962 2488" aria-hidden="true">
-      <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420"><stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/></linearGradient></defs>
-      <path fill="url(#g)" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    </svg>
-    <span class="num">404</span>
+    <img class="nf-mark" src="/assets/img/forge-mark.svg" alt="" width="220" height="185">
+    <span class="num" aria-hidden="true">404</span>
     <h1>This page cooled down.</h1>
     <p>Whatever was forged here has gone cold, or the link was mistyped. Hover the mark to heat it back up, then head back to the studio.</p>
-    <div class="ignite-actions">
-      <a class="btn" href="/">Back to the studio <span class="arr" aria-hidden="true">→</span></a>
+    <div class="acts">
+      <a class="btn primary glass-gold" href="/">Back to the studio <span aria-hidden="true">→</span></a>
       <a class="btn ghost" href="/#archive">See the posters</a>
     </div>
   </div>
 </main>
-<script src="/assets/js/forge-sound.js?v=20261115a" defer></script>
+<p class="toast" role="status" aria-live="polite"></p>
+<script src="/assets/js/site.js?v=20261130a"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avengers: Doomsday, poster process · FORGE Studio</title>
 <meta name="description" content="Case study: two versions of an Avengers: Doomsday poster, from a crowded 27-character layout to a controlled cinematic hierarchy. By Thinura Anjana, FORGE Studio.">
@@ -16,278 +16,365 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/avengers.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
-<!-- shared:head-styles work -->
-<link rel="stylesheet" href="assets/css/forge.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-fx.css?v=20261115a">
+<!-- shared:head work -->
 <script>
-  // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false;
-  try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
-  if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
-  if (!calm || forced) {
-    document.documentElement.classList.add('has-motion');
-    try { if (sessionStorage.getItem('forge-pt')) { sessionStorage.removeItem('forge-pt'); document.documentElement.classList.add('pt-in'); } } catch (e) {}
-    var off = function () { if (!window.__forgeReady) document.documentElement.classList.remove('has-motion', 'pt-in'); };
-    document.addEventListener('DOMContentLoaded', off);
-    setTimeout(off, 15000);
-  }
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
 </script>
-<!-- /shared:head-styles -->
+<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"VisualArtwork","name":"Avengers: Doomsday, poster process","description":"Case study: two versions of an Avengers: Doomsday poster, from a crowded 27-character layout to a controlled cinematic hierarchy. By Thinura Anjana, FORGE Studio.","genre":"Poster design","url":"https://forgestudio.web.lk/avengers-process.html","image":"https://forgestudio.web.lk/assets/img/og/avengers.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","url":"https://forgestudio.web.lk/"},"isPartOf":{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FORGE Studio","item":"https://forgestudio.web.lk/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://forgestudio.web.lk/#work"},{"@type":"ListItem","position":3,"name":"Avengers: Doomsday, poster process","item":"https://forgestudio.web.lk/avengers-process.html"}]}]}
 </script>
-<!-- shared:head-theme work -->
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
-<script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
-</script>
-<!-- /shared:head-theme -->
+<style>
+/* Avengers: Doomsday case study, on the new look. Shared parts come from assets/css/site.css. */
+
+/* ---------- Hero: the words on the left, the final poster in glass on the right ---------- */
+.cs-hero { position: relative; isolation: isolate; padding: 110px 0 clamp(60px, 9vh, 110px); overflow: hidden; }
+.cs-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 55% at 76% 50%, rgba(120, 200, 90, .12), transparent 70%), radial-gradient(32% 36% at 66% 80%, rgba(130, 70, 170, .16), transparent 70%), radial-gradient(30% 30% at 86% 30%, rgba(255, 138, 0, .1), transparent 70%); }
+.cs-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: clamp(36px, 5vw, 80px); }
+.cs-hero .lede { max-width: 32em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.chips > * { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--cream); background: rgba(237, 230, 216, .05); box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .14); }
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
+.meta .pane { padding: 14px 14px 15px; gap: 2px; }
+.meta .pane .kicker { margin: 0 0 2px; font-size: 10.5px; }
+.meta .pane b { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.poster { position: relative; max-width: min(100%, calc((100svh - 160px) * .667)); margin-left: auto; }
+.poster .gm, .tall .gm { aspect-ratio: 2 / 3; }
+.poster .gm img, .tall .gm img { height: 100%; object-fit: cover; }
+.tall.sketch .gm { aspect-ratio: 1300 / 1787; }
+.tag-float { position: absolute; left: -28px; bottom: 34px; z-index: 3; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; font-size: 13px; color: var(--dim);
+  background: linear-gradient(160deg, rgba(44, 37, 31, .95), rgba(16, 13, 11, .93)); box-shadow: inset 0 1px 0 rgba(255, 240, 215, .1), 0 0 0 1px rgba(237, 230, 216, .1), 0 20px 40px -18px rgba(0, 0, 0, .9); }
+.tag-float b { color: var(--gold); font-weight: 600; font-size: 14px; }
+
+/* ---------- Two-column sections ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.split.flip > :first-child { order: 2; }
+.split .tall { max-width: 520px; }
+.split.flip .tall { margin-left: auto; }
+.quote { margin-top: 24px; font-weight: 600; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.025em; max-width: 20em; color: var(--cream); }
+.quote .gold { color: var(--gold); }
+.panes.two { --cols: 2; } .panes.three { --cols: 3; } .panes.four { --cols: 4; }
+
+/* ---------- Avengers' own details: the counts ---------- */
+.n27 { font-variant-numeric: tabular-nums; color: var(--gold); }
+.cut { display: flex; align-items: center; gap: 18px; margin-top: 26px; }
+.cut-n { font-size: clamp(56px, 6vw, 96px); font-weight: 600; letter-spacing: -.05em; line-height: .9; color: var(--gold); font-variant-numeric: tabular-nums; min-width: 1.2em; }
+.cut-cap { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--dim); }
+.cut-cap b { color: var(--cream); font-weight: 500; font-size: 16px; }
+
+/* ---------- The comparison: drag the handle between version one and version two ---------- */
+.compare-frame { max-width: min(760px, calc((100svh - 130px) * .667)); margin: 0 auto; }   /* whole posters on screen while dragging */
+.compare { position: relative; aspect-ratio: 2 / 3; border-radius: 11px; overflow: hidden; --pos: 50%; background: #15120F; user-select: none; touch-action: pan-y; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.compare .after { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--gold); transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 20px rgba(255, 138, 0, .6); }
+.compare .handle::after { content: '⟷'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 22px; font-weight: 600; color: #1C1004;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .1) 46%, rgba(255, 255, 255, 0) 52%), linear-gradient(180deg, #FFD983 0%, #FFC247 48%, #E89A1C 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 0 0 1px rgba(255, 231, 166, .55), 0 10px 28px -8px rgba(255, 138, 0, .7); }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.compare input:focus-visible ~ .handle::after { outline: 2px solid var(--cream); outline-offset: 3px; }
+.compare .tag { position: absolute; top: 16px; z-index: 2; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; pointer-events: none;
+  background: rgba(16, 13, 11, .82); box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .14); }
+.compare .tag.l { left: 16px; } .compare .tag.r { right: 16px; }
+
+/* ---------- The lesson: one sentence that lights up word by word ---------- */
+.say { margin-top: 26px; max-width: 22em; font-weight: 600; font-size: clamp(28px, 4vw, 64px); line-height: 1.08; letter-spacing: -.03em; }
+.say .gold { color: var(--gold); }
+@supports (animation-timeline: view()) {
+  .has-motion .say .w { animation: word-lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+  @keyframes word-lit { from { opacity: .16; } to { opacity: 1; } }
+}
+
+.next-sec { padding: clamp(40px, 7vh, 80px) 0 clamp(70px, 10vh, 110px); }
+
+@media (max-width: 1100px) { .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panes.four { --cols: 2; } }
+@media (max-width: 900px) {
+  .cs-hero-grid, .split { grid-template-columns: 1fr; }
+  .split.flip > :first-child { order: 0; }
+  .poster, .split .tall { max-width: 420px; margin: 0 auto; }
+  .tag-float { left: -10px; }
+  .panes.three { --cols: 1; }
+}
+@media (max-width: 560px) {
+  .cs-hero { padding-top: 96px; }
+  .panes.two, .panes.four { --cols: 1; }
+  .compare .handle::after { width: 46px; height: 46px; font-size: 19px; }
+}
+
+/* Doomsday season (colours follow the drifting heat colours in forge2.css) */
+html.season .compare .handle { background: var(--t-gold); box-shadow: 0 0 20px color-mix(in srgb, var(--t-ember) 60%, transparent); }
+html.season .compare .handle::after { color: #0A0805; background: linear-gradient(180deg, rgba(255, 255, 255, .4) 0%, rgba(255, 255, 255, .08) 46%, rgba(255, 255, 255, 0) 52%), linear-gradient(180deg, color-mix(in srgb, var(--t-pale) 55%, var(--t-gold)) 0%, var(--t-gold) 48%, var(--t-ember) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px color-mix(in srgb, var(--t-pale) 55%, transparent), 0 10px 28px -8px color-mix(in srgb, var(--t-ember) 70%, transparent); }
+</style>
 </head>
 <body>
-<!-- shared:top work -->
-<a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<!-- /shared:top -->
-
-<!-- shared:mark work -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    <symbol id="mark-solid" viewBox="0 0 2962 2488"><use href="#mark-path" fill="url(#heatG)"/></symbol>
-  </defs>
-</svg>
-<!-- /shared:mark -->
 
 <!-- shared:nav work -->
-<header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="FORGE Studio. Home">
-    <svg viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-solid"/></svg>
-    <span class="brand-word"><b>FORGE</b> <span>Studio.</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="index.html#work" class="is-active">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="resume.html">Resume</a>
-  </nav>
-  <div class="nav-right">
-  <span class="nav-sound" data-sound-slot></span>
-  <button class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode">
-    <span class="ts-knob" aria-hidden="true"></span>
-    <svg class="ts-ico ts-flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 1.2c.4 2.6 3.5 4 3.5 7.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.1 1.1.6 1.8 1.3 2.1-.2-2.3.2-4.3 1.2-6.1Z"/></svg>
-    <svg class="ts-ico ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.3v1.9M8 12.8v1.9M1.3 8h1.9M12.8 8h1.9M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M3.300 12.7l1.3-1.3M11.4 4.600l1.3-1.3"/></svg>
-  </button>
-  <a class="nav-status" href="index.html#contact"><span class="pulse" aria-hidden="true"></span>Start a project</a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-spark" aria-hidden="true"></span></button>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="index.html#work" aria-current="true">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="resume.html">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
   </div>
 </header>
 <!-- /shared:nav -->
 
 <!-- shared:menu work -->
-<div class="menu" id="menu">
-  <div class="menu-heat" aria-hidden="true"></div>
-  <div class="menu-panel">
-    <svg class="menu-mark" viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-path"/></svg>
-    <ul>
-      <li><a href="index.html"><span>01</span><b>Home</b></a></li>
-      <li><a href="index.html#work"><span>02</span><b>Work</b></a></li>
-      <li><a href="index.html#archive"><span>03</span><b>Archive</b></a></li>
-      <li><a href="resume.html"><span>04</span><b>Resume</b></a></li>
-      <li><a href="index.html#contact"><span>05</span><b>Contact</b></a></li>
-    </ul>
-    <div class="menu-foot">
-      <a data-mail data-mail-text href="#contact">Email</a>
-      <span><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a> · <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a> · <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a></span>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="index.html#work" style="--i:0">Work</a>
+    <a href="index.html#archive" style="--i:1">Archive</a>
+    <a href="index.html#about" style="--i:2">About</a>
+    <a href="#contact" style="--i:3">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
     </div>
   </div>
 </div>
 <!-- /shared:menu -->
 
-<div class="heat-meter" aria-hidden="true">
-  <span class="bar"><i></i></span>
-  <span class="temp tnum">1,300°C</span>
-  <span class="chap">Case study</span>
-</div>
-
 <main id="main">
-<section class="cs-hero" data-chapter="Brief">
-  <div class="wrap cs-hero-grid">
-    <div>
-      <span class="label" data-reveal><b>Case 04</b> / Cinematic composition / 2025</span>
-      <h1 data-lines>Avengers:<br><span class="gold">Doomsday.</span></h1>
-      <p class="lede" data-reveal>Two versions, one lesson. A self-directed poster study that began as an overcrowded all-green composition and ended as a controlled, cinematic hierarchy.</p>
-      <ul class="tags" data-reveal style="margin-top:22px"><li>Photo-composite</li><li>Cinematic poster</li><li>Process study</li><li>Personal project</li></ul>
-      <div class="cs-meta" data-reveal-group>
-        <div data-reveal-item><span class="label">Project</span><b>Poster process</b></div>
-        <div data-reveal-item><span class="label">Focus</span><b>Hierarchy</b></div>
-        <div data-reveal-item><span class="label">Versions</span><b>Two</b></div>
-        <div data-reveal-item><span class="label">Lesson</span><b>Less, but stronger</b></div>
+  <section class="cs-hero" aria-labelledby="av-h">
+    <div class="wrap cs-hero-grid">
+      <div>
+        <span class="kicker" data-rise>Case 04 <b>/</b> Cinematic composition <b>/</b> 2025</span>
+        <h1 class="h1" id="av-h" data-heat>Avengers:<br><span class="gold">Doomsday.</span></h1>
+        <p class="lede" data-rise style="--i:1">Two versions, one lesson. A self-directed poster study that began as an overcrowded all-green composition and ended as a controlled, cinematic hierarchy.</p>
+        <ul class="chips" data-rise style="--i:2"><li>Photo-composite</li><li>Cinematic poster</li><li>Process study</li><li>Personal project</li></ul>
+        <div class="meta">
+          <div class="pane" data-rise style="--i:3"><span class="kicker">Project</span><b>Poster process</b></div>
+          <div class="pane" data-rise style="--i:4"><span class="kicker">Focus</span><b>Hierarchy</b></div>
+          <div class="pane" data-rise style="--i:5"><span class="kicker">Versions</span><b>Two</b></div>
+          <div class="pane" data-rise style="--i:6"><span class="kicker">Lesson</span><b>Less, but stronger</b></div>
+        </div>
+      </div>
+      <figure class="gframe poster" data-in style="--i:1">
+        <div class="gm" data-zoom data-title="Version 02 · final direction"><img src="assets/img/avengers-doomsday/avengers-doomsday-v2.webp" width="1200" height="1800" alt="Avengers: Doomsday final poster, version two" fetchpriority="high"></div>
+        <span class="tag-float"><b>Version 02</b>Final direction</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ss-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>01 <b>/</b> The short story</span><h2 class="h2" id="ss-h" data-heat>From crowded scale to controlled clarity.</h2></div>
+        <p data-rise>Three moves took the poster from ambition to something that finally read as Doomsday.</p>
+      </div>
+      <div class="panes three">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Step <b>01</b></span><h3>Sketch the ambition</h3><p>An Avengers-level scale with a huge cast, energy fractures and a tall pyramid composition.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Step <b>02</b></span><h3>Find the failure</h3><p>The all-green palette unified the image but flattened depth, and too many characters fought for weight.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Step <b>03</b></span><h3>Rebuild the threat</h3><p>A smaller roster, a sharper Doom, and green, purple and warm light for stronger rhythm.</p></div>
       </div>
     </div>
-    <div class="cs-hero-visual is-poster">
-      <figure data-reveal data-zoom data-title="Version 02 · final direction"><img src="assets/img/avengers-doomsday/avengers-doomsday-v2.webp" width="1200" height="1800" alt="Avengers: Doomsday final poster, version two" data-parallax></figure>
-      <span class="tag-float" data-reveal><b>Version 02</b>Final direction</span>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Story">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>01</b> The short story</span><h2 class="h2" data-lines>From crowded scale to controlled clarity.</h2></div>
-      <p data-reveal>Three moves took the poster from ambition to something that finally read as Doomsday.</p>
+  <section class="sec" aria-labelledby="p1-h">
+    <div class="wrap split">
+      <figure class="gframe tall sketch" data-in><div class="gm" data-zoom data-title="Initial sketch"><img src="assets/img/avengers-doomsday/avengers-doomsday-sketch.webp" width="1300" height="1787" alt="Initial sketch for the Avengers: Doomsday poster" loading="lazy" decoding="async"></div><figcaption><b>Initial sketch</b><span>27 characters, one pyramid</span></figcaption></figure>
+      <div class="prose">
+        <span class="kicker" data-rise>02 <b>/</b> Process, part one</span>
+        <h2 class="h2" id="p1-h" data-heat>The first layout had too much weight.</h2>
+        <p data-rise>It started as a <strong><span class="n27" data-count-to="27">27</span>-character layout</strong>. The intention was big and cinematic, but the hierarchy was wrong and the frame became overcrowded.</p>
+        <p data-rise>The colour plan collapsed too. The <strong>all-green palette</strong> buried the depth, and the character weight did not match the story's tone. So the design was scrapped, studied again, and rebuilt from zero.</p>
+        <p class="quote" data-rise>Sometimes the first attempt fails only to show you <span class="gold">the right direction.</span></p>
+      </div>
     </div>
-    <div class="cs-steps" style="--cols:3" data-reveal-group>
-      <span class="tl-fill-x" aria-hidden="true"></span>
-      <div class="cs-step" data-reveal-item><span class="k">Step 01</span><h3>Sketch the ambition</h3><p>An Avengers-level scale with a huge cast, energy fractures and a tall pyramid composition.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Step 02</span><h3>Find the failure</h3><p>The all-green palette unified the image but flattened depth, and too many characters fought for weight.</p></div>
-      <div class="cs-step" data-reveal-item><span class="k">Step 03</span><h3>Rebuild the threat</h3><p>A smaller roster, a sharper Doom, and green, purple and warm light for stronger rhythm.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Part I">
-  <div class="wrap cs-split">
-    <figure class="cs-figure"><div class="frame" data-img-reveal data-zoom data-title="Initial sketch"><img src="assets/img/avengers-doomsday/avengers-doomsday-sketch.webp" width="1300" height="1787" alt="Initial sketch for the Avengers: Doomsday poster" loading="lazy"></div><figcaption><b>Initial sketch</b><span>27 characters, one pyramid</span></figcaption></figure>
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>02</b> Process, part one</span>
-      <h2 class="h2" data-lines>The first layout had too much weight.</h2>
-      <p data-reveal>It started as a <strong>27-character layout</strong>. The intention was big and cinematic, but the hierarchy was wrong and the frame became overcrowded.</p>
-      <p data-reveal>The colour plan collapsed too. The <strong>all-green palette</strong> buried the depth, and the character weight did not match the story's tone. So the design was scrapped, studied again, and rebuilt from zero.</p>
-      <p class="cs-quote" data-reveal style="font-size:clamp(24px,2.4vw,36px);margin-top:12px">Sometimes the first attempt fails only to show you the right direction.</p>
+  <section class="sec" aria-labelledby="v1-h">
+    <div class="wrap split flip">
+      <figure class="gframe tall" data-in><div class="gm" data-zoom data-title="Version 01 · green identity"><img src="assets/img/avengers-doomsday/avengers-doomsday-v1.webp" width="1200" height="1800" alt="Avengers: Doomsday poster, version one, all-green direction" loading="lazy" decoding="async"></div><figcaption><b>Version 01</b><span>Green identity</span></figcaption></figure>
+      <div class="prose">
+        <span class="kicker" data-rise>03 <b>/</b> Version one</span>
+        <h2 class="h2" id="v1-h" data-heat>The green version built the world.</h2>
+        <p data-rise>Version one carries a strong, unified green identity. It set the original visual language: cosmic, ominous and Doom-centred.</p>
+        <p data-rise>The scale matched an Avengers-level threat, but the single-tone palette limited depth, and the cast pushed the layout close to saturation.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Version 01">
-  <div class="wrap cs-split flip">
-    <figure class="cs-figure"><div class="frame" data-img-reveal data-zoom data-title="Version 01 · green identity"><img src="assets/img/avengers-doomsday/avengers-doomsday-v1.webp" width="1200" height="1800" alt="Avengers: Doomsday poster, version one, all-green direction" loading="lazy"></div><figcaption><b>Version 01</b><span>Green identity</span></figcaption></figure>
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>03</b> Version one</span>
-      <h2 class="h2" data-lines>The green version built the world.</h2>
-      <p data-reveal>Version one carries a strong, unified green identity. It set the original visual language: cosmic, ominous and Doom-centred.</p>
-      <p data-reveal>The scale matched an Avengers-level threat, but the single-tone palette limited depth, and the cast pushed the layout close to saturation.</p>
+  <section class="sec" aria-labelledby="p2-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>04 <b>/</b> Process, part two</span><h2 class="h2" id="p2-h" data-heat>The rebuild made the frame breathe.</h2></div>
+        <div>
+          <p data-rise style="color:var(--dim);max-width:30em">Instead of adding more, the final direction removes noise, balances colour temperature and gives each major character a clear role. This is the poster I saw in my head.</p>
+          <div class="cut" data-rise>
+            <span class="cut-n" data-count-from="27" data-count-to="12">12</span>
+            <span class="cut-cap"><b>characters in the final poster</b>cut down from 27 in the first layout</span>
+          </div>
+        </div>
+      </div>
+      <div class="panes three">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Threat</span><h3>Dual Doom</h3><p>Doom appears with and without the mask, a layered villain presence instead of one background face.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Colour</span><h3>Balance</h3><p>Purple and warm highlights break the green and guide the eye through the main cast.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">World</span><h3>Built softly</h3><p>The FF vehicle, lens work, cracks and cosmic textures add scale while staying secondary.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Part II">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>04</b> Process, part two</span><h2 class="h2" data-lines>The rebuild made the frame breathe.</h2></div>
-      <p data-reveal>Instead of adding more, the final direction removes noise, balances colour temperature and gives each major character a clear role. This is the poster I saw in my head.</p>
+  <section class="sec" aria-labelledby="cm-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>05 <b>/</b> Version comparison</span><h2 class="h2" id="cm-h" data-heat>Scale versus clarity.</h2></div>
+        <p data-rise>Drag the handle to compare. Version one explores scale. Version two refines the same idea into a cleaner cinematic system.</p>
+      </div>
+      <div class="gframe compare-frame" data-in>
+        <div class="compare">
+          <img src="assets/img/avengers-doomsday/avengers-doomsday-v1.webp" width="1200" height="1800" alt="Avengers: Doomsday version one" loading="lazy" decoding="async">
+          <img class="after" src="assets/img/avengers-doomsday/avengers-doomsday-v2.webp" width="1200" height="1800" alt="Avengers: Doomsday version two" loading="lazy" decoding="async">
+          <span class="tag l">V2 · clarity</span><span class="tag r">V1 · scale</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare version one and version two">
+          <span class="handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="panes two" style="margin-top:clamp(18px, 3vh, 32px)">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Version 01 <b>/</b> scale</span><h3>What worked, what struggled</h3><p>A strong green identity, an ominous cosmic mood and a Doom-centred direction. But one tone reduced depth, and the cast pushed toward saturation.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Version 02 <b>/</b> clarity</span><h3>What improved</h3><p>A smaller roster gave stronger hierarchy and cleaner silhouettes. Green, purple, warm highlights, dual Doom masks, the FF vehicle and a new logo structure gave it a studio finish.</p></div>
+      </div>
     </div>
-    <div class="cs-cards" style="--cols:3" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">Threat</span><h3>Dual Doom</h3><p>Doom appears with and without the mask, a layered villain presence instead of one background face.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Colour</span><h3>Balance</h3><p>Purple and warm highlights break the green and guide the eye through the main cast.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">World</span><h3>Built softly</h3><p>The FF vehicle, lens work, cracks and cosmic textures add scale while staying secondary.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Compare">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>05</b> Version comparison</span><h2 class="h2" data-lines>Scale versus clarity.</h2></div>
-      <p data-reveal>Drag the handle to compare. Version one explores scale. Version two refines the same idea into a cleaner cinematic system.</p>
+  <section class="sec" aria-label="One lesson">
+    <div class="wrap">
+      <span class="kicker" data-rise>06 <b>/</b> One lesson</span>
+      <p class="say" data-words>More characters do not always mean more cinema. A strong frame needs hierarchy first: <span class="gold">where to look, what to feel, and why each element exists.</span></p>
+      <div class="panes four" style="margin-top:clamp(32px, 5vh, 56px)">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">N° <b>01</b></span><h3>Hierarchy first</h3><p>Read the threat, the heroes and the support in a controlled order.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">N° <b>02</b></span><h3>Colour needs depth</h3><p>One colour creates identity; temperature and contrast create movement.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">N° <b>03</b></span><h3>Remove noise</h3><p>A smaller cast felt more premium, not less epic.</p></div>
+        <div class="pane" data-rise style="--i:3"><span class="kicker">N° <b>04</b></span><h3>Build the world softly</h3><p>Vehicles, fractures and textures support the story, never compete.</p></div>
+      </div>
     </div>
-    <div class="compare" data-reveal>
-      <img src="assets/img/avengers-doomsday/avengers-doomsday-v1.webp" width="1200" height="1800" alt="Avengers: Doomsday version one" loading="lazy">
-      <img class="after" src="assets/img/avengers-doomsday/avengers-doomsday-v2.webp" width="1200" height="1800" alt="Avengers: Doomsday version two" loading="lazy">
-      <span class="tag l">V2 · clarity</span><span class="tag r">V1 · scale</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Compare version one and version two">
-      <span class="handle" aria-hidden="true"></span>
-    </div>
-    <div class="cs-cards" style="--cols:2;margin-top:var(--s-12)" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">Version 01 · scale</span><h3>What worked, what struggled</h3><p>A strong green identity, an ominous cosmic mood and a Doom-centred direction. But one tone reduced depth, and the cast pushed toward saturation.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Version 02 · clarity</span><h3>What improved</h3><p>A smaller roster gave stronger hierarchy and cleaner silhouettes. Green, purple, warm highlights, dual Doom masks, the FF vehicle and a new logo structure gave it a studio finish.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-statement" data-chapter="Lesson">
-  <div class="wrap">
-    <span class="label" data-reveal><b>06</b> One lesson</span>
-    <p class="manifesto" data-scrub-words style="margin-top:28px">More characters do not always mean more cinema. A strong frame needs hierarchy first: <span data-gold>where to look, what to feel, and why each element exists.</span></p>
-    <div class="cs-cards" style="--cols:4;margin-top:var(--s-16)" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">N°01</span><h3>Hierarchy first</h3><p>Read the threat, the heroes and the support in a controlled order.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">N°02</span><h3>Colour needs depth</h3><p>One colour creates identity; temperature and contrast create movement.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">N°03</span><h3>Remove noise</h3><p>A smaller cast felt more premium, not less epic.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">N°04</span><h3>Build the world softly</h3><p>Vehicles, fractures and textures support the story, never compete.</p></div>
+  <section class="next-sec" aria-label="Next project">
+    <div class="wrap">
+      <a class="next" href="rolex-design.html" data-in>
+        <span><span class="kicker">Next project</span><span class="t">Rolex Day-Date 40<span>.</span></span><span class="sub">First place of 200 →</span></span>
+        <span class="gm"><img src="assets/img/rolex-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async"></span>
+      </a>
+      <div class="back-row"><a href="seylune-frontend-case-study.html">← Previous: Seylune</a><a href="index.html#work">All selected work</a></div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<a class="next-case wrap" href="rolex-design.html" data-cursor-label="Next">
-  <span class="label"><b>Next project</b></span>
-  <span class="t">Rolex Day-Date 40<span>.</span></span>
-  <span class="sub">First place of 200 →</span>
-  <span class="peek"><img src="assets/img/rolex-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy"></span>
-</a>
-<div class="wrap back-row">
-  <a class="link-u" href="index.html#work">← All selected work</a>
-  <a class="link-u" href="index.html#archive">The poster archive</a>
-</div>
+<!-- shared:contact work -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#main">Back to the top ↑</a></div>
+    </div>
+  </footer>
+<!-- /shared:contact -->
 </main>
 
-<footer class="quench" id="contact">
-  <div class="wrap">
-<!-- shared:footer-cta work -->
-    <div class="quench-head">
-      <span class="label" data-reveal>Contact</span>
-      <h2 class="display" data-lines>Let's forge<br>something.</h2>
-      <div class="mail-row" data-reveal>
-        <a class="quench-mail" data-mail href="#contact" data-magnetic="0.12"><span data-mail-text>Email me</span> <span aria-hidden="true">↗</span></a>
-        <button class="copy-btn" type="button" data-copy-email>Copy email</button>
-        <a class="copy-btn" href="index.html#contact">Start a brief →</a>
-      </div>
-    </div>
-<!-- /shared:footer-cta -->
-<!-- shared:footer-links work -->
-    <div class="quench-cols">
-      <div><h3>FORGE Studio</h3><p>The design studio of Thinura Anjana. Cinematic posters, brand identity, campaigns and UI/UX, made in Sri Lanka.</p></div>
-      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#work">Selected work</a></li><li><a href="index.html#about">About</a></li><li><a href="resume.html">Resume</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X (Twitter) ↗</a></li><li><a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
-      <div><h3>Direct</h3><ul><li><a data-mail href="#contact">Email</a></li><li><a data-tel href="#contact">Phone on request</a></li><li>Sri Lanka</li></ul></div>
-    </div>
-<!-- /shared:footer-links -->
-  </div>
-<!-- shared:footer-end work -->
-  <div class="foot-mark" aria-hidden="true"><span class="foot-word wrap">FORGE</span></div>
-  <div class="wrap foot-bottom">
-    <span>© <span data-year>2026</span> FORGE Studio · Thinura Anjana</span>
-    <a href="#main" class="link-u">Back to top ↑</a>
-  </div>
-<!-- /shared:footer-end -->
-</footer>
-
-<!-- shared:lightbox work -->
-<dialog class="lightbox" aria-label="Image viewer">
-  <div class="lb-top"><span class="lb-count tnum"></span><button class="lb-btn lb-close" type="button" aria-label="Close viewer">✕</button></div>
-  <div class="lb-stage"><img alt=""></div>
-  <div class="lb-bottom">
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">←</button>
-    <span class="lb-title"></span>
-    <button class="lb-btn lb-next" type="button" aria-label="Next image">→</button>
-  </div>
-</dialog>
-<!-- /shared:lightbox -->
+<p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts work -->
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/forge-sound.js?v=20261115a" defer></script>
-<script src="assets/js/forge.js?v=20261115a" defer></script>
-<script src="assets/js/forge-fx.js?v=20261115a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261115a" defer></script>
+<script src="assets/js/site.js?v=20261130a"></script>
+<script src="assets/js/forge-motion.js?v=20261130a" defer></script>
 <!-- /shared:scripts -->
+<script>
+const MOTION = document.documentElement.classList.contains('has-motion') && 'IntersectionObserver' in window;
+const arrive = (el, fn, margin = '0px 0px -16% 0px') => {
+  if (!MOTION) return;
+  new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin, threshold: 0.3 }).observe(el);
+};
+const tween = (from, to, ms, each, done) => {
+  const t0 = performance.now(), ease = (k) => 1 - Math.pow(1 - k, 2);
+  const step = (now) => { const k = Math.min(1, (now - t0) / ms); each(from + (to - from) * ease(k)); if (k < 1) requestAnimationFrame(step); else if (done) done(); };
+  requestAnimationFrame(step);
+};
+
+/* The counts: "27-character layout" counts up from 00; the final cast ticks down from 27 to 12, one character at a time,
+   slowing as the cast settles. Without motion both simply show their number. */
+document.querySelectorAll('[data-count-to]').forEach((n) => {
+  const to = +n.dataset.countTo, from = +(n.dataset.countFrom || 0), pad = n.classList.contains('n27') ? 2 : 0;
+  const show = (v) => { n.textContent = String(Math.round(v)).padStart(pad, '0'); };
+  if (!MOTION) return;
+  show(from);
+  arrive(n, () => setTimeout(() => tween(from, to, from > to ? 2400 : 1600, show), 500));
+});
+
+/* The comparison: the range input moves the handle; once it arrives it shows itself off, unless someone touches it first */
+document.querySelectorAll('.compare').forEach((c) => {
+  const r = c.querySelector('input');
+  const set = () => c.style.setProperty('--pos', r.value + '%');
+  r.addEventListener('input', set); set();
+  let touched = false;
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => c.addEventListener(ev, () => { touched = true; }, { passive: true }));
+  arrive(c, () => {
+    const legs = [[50, 22, 1100], [22, 78, 1500], [78, 50, 1100]];
+    const ease = (k) => (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+    const run = (i) => {
+      if (touched || i >= legs.length) return;
+      const [a, b, ms] = legs[i], t0 = performance.now();
+      const step = (now) => {
+        if (touched) return;
+        const k = Math.min(1, (now - t0) / ms);
+        r.value = a + (b - a) * ease(k); set();
+        if (k < 1) requestAnimationFrame(step); else run(i + 1);
+      };
+      requestAnimationFrame(step);
+    };
+    setTimeout(() => run(0), 1000);
+  }, '0px 0px -20% 0px');
+});
+
+/* The lesson sentence: each word lights as it is read (tied to the scroll where the browser can) */
+(() => {
+  const say = document.querySelector('[data-words]');
+  if (!say) return;
+  const wrap = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) wrap(n);
+    });
+  };
+  wrap(say);
+})();
+</script>
 </body>
 </html>

@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FORGE Studio, brand identity · FORGE Studio</title>
 <meta name="description" content="Case study: the FORGE Studio identity, a lightning mark with a hidden F, its grid, lockups, colour and type system. By Thinura Anjana.">
@@ -16,302 +16,384 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/forge.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
-<!-- shared:head-styles work -->
-<link rel="stylesheet" href="assets/css/forge.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-fx.css?v=20261115a">
+<!-- shared:head work -->
 <script>
-  // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false;
-  try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
-  if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
-  if (!calm || forced) {
-    document.documentElement.classList.add('has-motion');
-    try { if (sessionStorage.getItem('forge-pt')) { sessionStorage.removeItem('forge-pt'); document.documentElement.classList.add('pt-in'); } } catch (e) {}
-    var off = function () { if (!window.__forgeReady) document.documentElement.classList.remove('has-motion', 'pt-in'); };
-    document.addEventListener('DOMContentLoaded', off);
-    setTimeout(off, 15000);
-  }
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
 </script>
-<!-- /shared:head-styles -->
+<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"FORGE Studio, brand identity","description":"Case study: the FORGE Studio identity, a lightning mark with a hidden F, its grid, lockups, colour and type system. By Thinura Anjana.","genre":"Brand identity","url":"https://forgestudio.web.lk/forge-identity.html","image":"https://forgestudio.web.lk/assets/img/og/forge.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","url":"https://forgestudio.web.lk/"},"isPartOf":{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FORGE Studio","item":"https://forgestudio.web.lk/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://forgestudio.web.lk/#work"},{"@type":"ListItem","position":3,"name":"FORGE Studio, brand identity","item":"https://forgestudio.web.lk/forge-identity.html"}]}]}
 </script>
-<!-- shared:head-theme work -->
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
-<script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
-</script>
-<!-- /shared:head-theme -->
+<style>
+/* FORGE Studio identity case study, on the new look. Shared parts come from assets/css/site.css. */
+@font-face { font-family: 'General Sans'; src: url('assets/fonts/general-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* ---------- Hero: the words on the left, the mark on its construction guides on the right ---------- */
+.cs-hero { position: relative; isolation: isolate; padding: 110px 0 clamp(60px, 9vh, 110px); overflow: hidden; }
+.cs-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 55% at 74% 50%, rgba(255, 138, 0, .17), transparent 70%), radial-gradient(28% 30% at 64% 80%, rgba(255, 194, 71, .1), transparent 70%); }
+.cs-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(36px, 5vw, 80px); }
+.cs-hero .lede { max-width: 32em; }
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
+.meta .pane { padding: 14px 14px 15px; gap: 2px; }
+.meta .pane .kicker { margin: 0 0 2px; font-size: 10.5px; }
+.meta .pane b { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.mark-art { position: relative; aspect-ratio: 1 / 1; max-width: 560px; margin-left: auto; width: 100%; }
+.mark-art svg { width: 100%; height: 100%; overflow: visible; }
+.mark-art .grid line { stroke: rgba(244, 239, 230, .14); stroke-width: 6; stroke-dasharray: 18 22; }
+.mark-art .mk-s { stroke: url(#heatG); stroke-width: 8; stroke-linejoin: round; }
+/* the three pieces of the mark come together along its own 30-degree slant, one after another */
+.has-motion .mark-art .mk-s { animation: piece-in 1.3s cubic-bezier(.2, .8, .2, 1) both; }
+.has-motion .mark-art .mk-s:nth-child(1) { --dx: 520px; --dy: -300px; animation-delay: .35s; }
+.has-motion .mark-art .mk-s:nth-child(2) { --dx: -520px; --dy: 300px; animation-delay: .5s; }
+.has-motion .mark-art .mk-s:nth-child(3) { --dx: -400px; --dy: 600px; animation-delay: .65s; }
+@keyframes piece-in { from { opacity: 0; transform: translate(var(--dx), var(--dy)); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.has-motion .mark-art .grid { animation: grid-in 1.6s ease both .1s; }
+@keyframes grid-in { from { opacity: 0; } to { opacity: 1; } }
+.intro-quick .mark-art .mk-s { animation-duration: .8s; }
+.intro-quick .mark-art .mk-s:nth-child(1) { animation-delay: .05s; }
+.intro-quick .mark-art .mk-s:nth-child(2) { animation-delay: .12s; }
+.intro-quick .mark-art .mk-s:nth-child(3) { animation-delay: .19s; }
+
+/* ---------- Text sections ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.split.top { align-items: start; }
+.col { display: grid; gap: clamp(12px, 1.4vw, 18px); }
+.pane.row { flex-direction: row; align-items: baseline; gap: 18px; }
+.pane.row > .kicker { flex: none; width: 3em; margin: 0; font-size: 13px; }
+.panes.two { --cols: 2; } .panes.three { --cols: 3; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.gallery .wide { grid-column: 1 / -1; }
+
+/* ---------- FORGE's own detail: the mark is constructed on its grid ----------
+   The six guides draw in, the outline is traced along them in gold, then the metal fills in. */
+.construct { margin-top: 26px; max-width: 420px; }
+.construct svg { display: block; width: 100%; height: auto; }
+.construct .guides line { stroke: rgba(255, 194, 71, .38); stroke-width: 5; fill: none; }
+.construct .trace { fill: none; stroke: #FFE7A6; stroke-width: 16; stroke-linejoin: round; }
+/* the trace's glow is a second, wider stroke that only fades in and out (cheaper than a live blur on every frame) */
+.construct .halo { fill: none; stroke: rgba(255, 170, 60, .16); stroke-width: 48; stroke-linejoin: round; opacity: 0; transition: opacity 1s ease; }
+.construct .fill { opacity: 1; }
+.construct-cap { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.reveal-on .construct .fill { opacity: 0; transition: opacity 1.2s ease; }
+.reveal-on .construct-cap { opacity: 0; transition: opacity .8s ease; }
+.construct.is-drawn .fill, .construct.is-drawn .construct-cap { opacity: 1; }
+.construct.is-drawn .trace { opacity: .35; transition: opacity 1s ease; }
+
+/* ---------- Colour and type ---------- */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.swatch { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 170px; padding: 16px; border-radius: 14px; font-weight: 600; font-size: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px rgba(237, 230, 216, .08); }
+.swatch span { font-weight: 500; font-size: 12px; opacity: .72; letter-spacing: .04em; }
+.specimen { font-weight: 600; font-size: clamp(120px, 18vw, 280px); line-height: .9; letter-spacing: -.05em; }
+
+.say { max-width: 22em; font-weight: 600; font-size: clamp(28px, 4vw, 64px); line-height: 1.08; letter-spacing: -.03em; }
+.say .gold { color: var(--gold); }
+@supports (animation-timeline: view()) {
+  .has-motion .say .w { animation: word-lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
+  @keyframes word-lit { from { opacity: .16; } to { opacity: 1; } }
+}
+
+.next-sec { padding: clamp(40px, 7vh, 80px) 0 clamp(70px, 10vh, 110px); }
+
+@media (max-width: 1100px) { .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .cs-hero-grid, .split { grid-template-columns: 1fr; }
+  .mark-art { max-width: 420px; margin: 0 auto; }
+  .panes.three { --cols: 1; }
+}
+@media (max-width: 560px) {
+  .cs-hero { padding-top: 96px; }
+  .panes.two, .gallery { --cols: 1; grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: 1fr; } .swatch { min-height: 96px; }
+}
+</style>
 </head>
 <body>
-<!-- shared:top work -->
-<a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<!-- /shared:top -->
 
-<!-- shared:mark work -->
+<!-- the mark's heat gradient, used by the hero mark and the construction drawing -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
       <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
     </linearGradient>
-    <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    <symbol id="mark-solid" viewBox="0 0 2962 2488"><use href="#mark-path" fill="url(#heatG)"/></symbol>
   </defs>
 </svg>
-<!-- /shared:mark -->
 
 <!-- shared:nav work -->
-<header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="FORGE Studio. Home">
-    <svg viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-solid"/></svg>
-    <span class="brand-word"><b>FORGE</b> <span>Studio.</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="index.html#work" class="is-active">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="resume.html">Resume</a>
-  </nav>
-  <div class="nav-right">
-  <span class="nav-sound" data-sound-slot></span>
-  <button class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode">
-    <span class="ts-knob" aria-hidden="true"></span>
-    <svg class="ts-ico ts-flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 1.2c.4 2.6 3.5 4 3.5 7.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.1 1.1.6 1.8 1.3 2.1-.2-2.3.2-4.3 1.2-6.1Z"/></svg>
-    <svg class="ts-ico ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.3v1.9M8 12.8v1.9M1.3 8h1.9M12.8 8h1.9M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M3.300 12.7l1.3-1.3M11.4 4.600l1.3-1.3"/></svg>
-  </button>
-  <a class="nav-status" href="index.html#contact"><span class="pulse" aria-hidden="true"></span>Start a project</a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-spark" aria-hidden="true"></span></button>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="index.html#work" aria-current="true">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="resume.html">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
   </div>
 </header>
 <!-- /shared:nav -->
 
 <!-- shared:menu work -->
-<div class="menu" id="menu">
-  <div class="menu-heat" aria-hidden="true"></div>
-  <div class="menu-panel">
-    <svg class="menu-mark" viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-path"/></svg>
-    <ul>
-      <li><a href="index.html"><span>01</span><b>Home</b></a></li>
-      <li><a href="index.html#work"><span>02</span><b>Work</b></a></li>
-      <li><a href="index.html#archive"><span>03</span><b>Archive</b></a></li>
-      <li><a href="resume.html"><span>04</span><b>Resume</b></a></li>
-      <li><a href="index.html#contact"><span>05</span><b>Contact</b></a></li>
-    </ul>
-    <div class="menu-foot">
-      <a data-mail data-mail-text href="#contact">Email</a>
-      <span><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a> · <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a> · <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a></span>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="index.html#work" style="--i:0">Work</a>
+    <a href="index.html#archive" style="--i:1">Archive</a>
+    <a href="index.html#about" style="--i:2">About</a>
+    <a href="#contact" style="--i:3">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
     </div>
   </div>
 </div>
 <!-- /shared:menu -->
 
-<div class="heat-meter" aria-hidden="true">
-  <span class="bar"><i></i></span>
-  <span class="temp tnum">1,300°C</span>
-  <span class="chap">Case study</span>
-</div>
-
 <main id="main">
-<section class="cs-hero" data-chapter="Brief">
-  <div class="wrap cs-hero-grid">
-    <div>
-      <span class="label" data-reveal><b>Case 06</b> / Brand identity / 2025 to now</span>
-      <h1 data-lines>FORGE Studio,<br><span class="gold">built to move.</span></h1>
-      <p class="lede" data-reveal>A personal studio identity shaped around energy, speed and creative momentum: a sharp lightning mark carrying a hidden letter F.</p>
-      <div class="cs-meta" data-reveal-group>
-        <div data-reveal-item><span class="label">Discipline</span><b>Brand identity</b></div>
-        <div data-reveal-item><span class="label">Year</span><b>2025 to now</b></div>
-        <div data-reveal-item><span class="label">Output</span><b>Logo system</b></div>
-        <div data-reveal-item><span class="label">Role</span><b>Concept, design, system</b></div>
+  <section class="cs-hero" aria-labelledby="fi-h">
+    <div class="wrap cs-hero-grid">
+      <div>
+        <span class="kicker" data-rise>Case 06 <b>/</b> Brand identity <b>/</b> 2025 to now</span>
+        <h1 class="h1" id="fi-h" data-heat>FORGE Studio,<br><span class="gold">built to move.</span></h1>
+        <p class="lede" data-rise style="--i:1">A personal studio identity shaped around energy, speed and creative momentum: a sharp lightning mark carrying a hidden letter F.</p>
+        <div class="meta">
+          <div class="pane" data-rise style="--i:2"><span class="kicker">Discipline</span><b>Brand identity</b></div>
+          <div class="pane" data-rise style="--i:3"><span class="kicker">Year</span><b>2025 to now</b></div>
+          <div class="pane" data-rise style="--i:4"><span class="kicker">Output</span><b>Logo system</b></div>
+          <div class="pane" data-rise style="--i:5"><span class="kicker">Role</span><b>Concept, design, system</b></div>
+        </div>
+      </div>
+      <div class="mark-art" aria-hidden="true">
+        <svg viewBox="-500 -500 3962 3488">
+          <g class="grid">
+            <line x1="-500" y1="2700" x2="3460" y2="414"/>
+            <line x1="-500" y1="1900" x2="3460" y2="-386"/>
+            <line x1="-500" y1="1100" x2="3000" y2="-920"/>
+            <line x1="300" y1="-500" x2="2300" y2="2964"/>
+            <line x1="-600" y1="900" x2="900" y2="3498"/>
+            <line x1="1500" y1="-500" x2="3450" y2="2878"/>
+          </g>
+          <g class="mk">
+            <path class="mk-s" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z" fill="url(#heatG)"/>
+            <path class="mk-s" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z" fill="url(#heatG)"/>
+            <path class="mk-s" d="M53,2220L516,2488L1162,2314L1430,1851Z" fill="url(#heatG)"/>
+          </g>
+        </svg>
       </div>
     </div>
-    <div class="mark-art" aria-hidden="true">
-      <svg viewBox="-500 -500 3962 3488">
-        <g class="grid">
-          <line x1="-500" y1="2700" x2="3460" y2="414"/>
-          <line x1="-500" y1="1900" x2="3460" y2="-386"/>
-          <line x1="-500" y1="1100" x2="3000" y2="-920"/>
-          <line x1="300" y1="-500" x2="2300" y2="2964"/>
-          <line x1="-600" y1="900" x2="900" y2="3498"/>
-          <line x1="1500" y1="-500" x2="3450" y2="2878"/>
-        </g>
-        <g class="mk">
-          <path class="mk-s" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z" fill="url(#heatG)"/>
-          <path class="mk-s" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z" fill="url(#heatG)"/>
-          <path class="mk-s" d="M53,2220L516,2488L1162,2314L1430,1851Z" fill="url(#heatG)"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-sec" data-chapter="Foundation">
-  <div class="wrap cs-split">
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>01</b> Foundation</span>
-      <h2 class="h2" data-lines>Fast, sharp and forged.</h2>
-      <p data-reveal>The mark combines a lightning direction with a hidden <strong>F</strong>. It feels energetic without becoming decorative.</p>
-      <p data-reveal>The identity is lean on purpose: a bold mark, a clear wordmark, a warm gold and orange palette, and strict layout rules that keep it clean across print, digital and app use. It began as <strong>Master Creations</strong> in 2019 and became FORGE Studio in 2025.</p>
-    </div>
-    <div class="cs-cards" style="--cols:2" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">N°01</span><h3>Energy first</h3><p>The lightning form gives instant motion and an active, memorable personality.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">N°02</span><h3>Hidden F</h3><p>The structure quietly forms an F, tying the symbol to the FORGE name.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">N°03</span><h3>Angular logic</h3><p>Sharp cuts and controlled angles say strength, precision and craft.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">N°04</span><h3>Flexible use</h3><p>No extra detail, so it stays clear in thumbnails, headers, signage and mockups.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Mark">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>02</b> Primary mark</span><h2 class="h2" data-lines>A brand mark and an app icon.</h2></div>
-      <p data-reveal>The symbol stands alone where space is tight, or pairs with the wordmark when the name must be clear. Its gradient lives only inside the symbol, never across body text.</p>
-    </div>
-    <figure class="cs-figure"><div class="frame" data-img-reveal data-zoom data-title="Primary symbol"><img src="assets/img/forge-identity/forge-symbol.webp" width="1800" height="598" alt="FORGE Studio lightning F symbol" loading="lazy"></div><figcaption><b>Primary symbol</b><span>Lightning movement and a hidden F</span></figcaption></figure>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Grid">
-  <div class="wrap cs-split">
-    <figure class="cs-figure"><div class="frame" data-img-reveal data-zoom data-title="Logo grid system"><img src="assets/img/forge-identity/logo-grid-system.webp" width="1800" height="1125" alt="FORGE Studio logo grid with diagonal guide lines" loading="lazy"></div><figcaption><b>Construction board</b><span>Angular and scalable</span></figcaption></figure>
-    <div class="cs-prose">
-      <span class="label" data-reveal><b>03</b> Logo concept</span>
-      <h2 class="h2" data-lines>A grid that makes it intentional.</h2>
-      <p data-reveal>The mark is built from <strong>diagonal guides</strong> inspired by the direction of lightning. They set the primary angles, proportions and intersections, so the form stays balanced and consistent.</p>
-      <p data-reveal>The grid keeps the logo stable, scalable and coherent from large displays down to tiny app icons.</p>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Lockups">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>04</b> Lockups and rules</span><h2 class="h2" data-lines>Approved versions only.</h2></div>
-      <p data-reveal>Primary, stacked, icon-only and monochrome lockups, with minimum size and clear-space rules that keep the mark readable in tight layouts.</p>
-    </div>
-    <div class="cs-gallery" style="--cols:2">
-      <figure class="cs-figure" data-reveal><div class="frame light" data-zoom data-title="Logo lockups"><img src="assets/img/forge-identity/logo-lockups.webp" width="1800" height="1125" alt="FORGE Studio logo lockup variations" loading="lazy"></div><figcaption><b>Lockups</b><span>Primary, stacked, icon, mono</span></figcaption></figure>
-      <figure class="cs-figure" data-reveal><div class="frame light" data-zoom data-title="Clear space and minimum size"><img src="assets/img/forge-identity/clear-space-minimum-size.webp" width="1800" height="1125" alt="FORGE Studio clear space and minimum size guide" loading="lazy"></div><figcaption><b>Clear space</b><span>Minimum size rules</span></figcaption></figure>
-    </div>
-    <div class="cs-cards" style="--cols:3;margin-top:14px" data-reveal-group>
-      <div class="cs-card" data-reveal-item><span class="k">Rule 01</span><h3>Keep clear space</h3><p>Space equal to the upper height of the symbol stays empty around the logo.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Rule 02</span><h3>Respect size</h3><p>Below the minimum, use the symbol-only version for legibility.</p></div>
-      <div class="cs-card" data-reveal-item><span class="k">Rule 03</span><h3>Approved lockups</h3><p>Only primary, stacked, icon-only and monochrome versions.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="System">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>05</b> Visual system</span><h2 class="h2" data-lines>Three colours. One typeface.</h2></div>
-      <p data-reveal>Heated Gold, Ember Orange and Forged Steel. General Sans stays clean and neutral so layouts breathe while the mark carries the energy. This website runs on the same system.</p>
-    </div>
-    <div class="cs-swatches" style="--cols:3" data-reveal-group>
-      <div data-reveal-item style="background:#FFC247;color:#0A0908">Heated Gold<span>#FFC247</span></div>
-      <div data-reveal-item style="background:#FF8A00;color:#0A0908">Ember Orange<span>#FF8A00</span></div>
-      <div data-reveal-item style="background:#2B2B2B;color:#F4EFE6">Forged Steel<span>#2B2B2B</span></div>
-    </div>
-    <div class="cs-split" style="margin-top:var(--s-12)">
-      <p class="display" data-lines style="font-size:clamp(120px,18vw,280px)">Aa</p>
-      <div class="cs-list" data-reveal-group>
-        <div data-reveal-item><span class="n">400</span><div><h3 style="font-weight:400">Regular</h3><p>Explanations, captions and longer reading.</p></div></div>
-        <div data-reveal-item><span class="n">600</span><div><h3>Semibold</h3><p>Important phrases, labels and small hierarchy shifts.</p></div></div>
-        <div data-reveal-item><span class="n">700</span><div><h3 style="font-weight:700">Bold</h3><p>When the identity needs a strong, direct voice.</p></div></div>
+  <section class="sec" aria-labelledby="fd-h">
+    <div class="wrap split top">
+      <div class="prose">
+        <span class="kicker" data-rise>01 <b>/</b> Foundation</span>
+        <h2 class="h2" id="fd-h" data-heat>Fast, sharp and forged.</h2>
+        <p data-rise>The mark combines a lightning direction with a hidden <strong>F</strong>. It feels energetic without becoming decorative.</p>
+        <p data-rise>The identity is lean on purpose: a bold mark, a clear wordmark, a warm gold and orange palette, and strict layout rules that keep it clean across print, digital and app use. It began as <strong>Master Creations</strong> in 2019 and became FORGE Studio in 2025.</p>
+      </div>
+      <div class="panes two">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">N° <b>01</b></span><h3>Energy first</h3><p>The lightning form gives instant motion and an active, memorable personality.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">N° <b>02</b></span><h3>Hidden F</h3><p>The structure quietly forms an F, tying the symbol to the FORGE name.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">N° <b>03</b></span><h3>Angular logic</h3><p>Sharp cuts and controlled angles say strength, precision and craft.</p></div>
+        <div class="pane" data-rise style="--i:3"><span class="kicker">N° <b>04</b></span><h3>Flexible use</h3><p>No extra detail, so it stays clear in thumbnails, headers, signage and mockups.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="cs-statement" data-chapter="Statement">
-  <div class="wrap">
-    <p class="manifesto" data-scrub-words>The identity is not decoration. It is <span data-gold>a working mark:</span> simple enough to scale, sharp enough to remember, flexible enough to live across the whole studio.</p>
-  </div>
-</section>
-
-<section class="cs-sec" data-chapter="Applications">
-  <div class="wrap">
-    <div class="cs-head">
-      <div><span class="label" data-reveal><b>06</b> Applications</span><h2 class="h2" data-lines>From phone icon to foil.</h2></div>
-      <p data-reveal>Tested across app icons, screen thumbnails, watch faces, signage, print and premium foil, so it stays recognisable even cropped, small or busy.</p>
+  <section class="sec" aria-labelledby="pm-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>02 <b>/</b> Primary mark</span><h2 class="h2" id="pm-h" data-heat>A brand mark and an app icon.</h2></div>
+        <p data-rise>The symbol stands alone where space is tight, or pairs with the wordmark when the name must be clear. Its gradient lives only inside the symbol, never across body text.</p>
+      </div>
+      <figure class="gframe" data-in><div class="gm" data-zoom data-title="Primary symbol"><img src="assets/img/forge-identity/forge-symbol.webp" width="1800" height="598" alt="FORGE Studio lightning F symbol" loading="lazy" decoding="async"></div><figcaption><b>Primary symbol</b><span>Lightning movement and a hidden F</span></figcaption></figure>
     </div>
-    <div class="cs-gallery" style="--cols:2">
-      <figure class="cs-figure wide"><div class="frame" data-img-reveal data-zoom data-title="Application collage"><img src="assets/img/forge-identity/applications-collage.webp" width="1672" height="956" alt="FORGE Studio applications: watch, signage, print and web" loading="lazy"></div><figcaption><b>Application collage</b><span>Print, watch, signage, website</span></figcaption></figure>
-      <figure class="cs-figure" data-reveal><div class="frame" data-zoom data-title="Mobile app icon"><img src="assets/img/forge-identity/mobile-app-icon.webp" width="1800" height="1125" alt="FORGE Studio mobile app icon mockup" loading="lazy"></div><figcaption><b>App icon</b><span>Small-size recognition</span></figcaption></figure>
-      <figure class="cs-figure" data-reveal><div class="frame" data-zoom data-title="Gold foil"><img src="assets/img/forge-identity/cover-foil-logo.webp" width="1800" height="1125" alt="FORGE Studio gold foil logo on black" loading="lazy"></div><figcaption><b>Foil surface</b><span>Premium brand mood</span></figcaption></figure>
+  </section>
+
+  <section class="sec" aria-labelledby="gr-h">
+    <div class="wrap split">
+      <figure class="gframe" data-in><div class="gm" data-zoom data-title="Logo grid system"><img src="assets/img/forge-identity/logo-grid-system.webp" width="1800" height="1125" alt="FORGE Studio logo grid with diagonal guide lines" loading="lazy" decoding="async"></div><figcaption><b>Construction board</b><span>Angular and scalable</span></figcaption></figure>
+      <div class="prose">
+        <span class="kicker" data-rise>03 <b>/</b> Logo concept</span>
+        <h2 class="h2" id="gr-h" data-heat>A grid that makes it intentional.</h2>
+        <p data-rise>The mark is built from <strong>diagonal guides</strong> inspired by the direction of lightning. They set the primary angles, proportions and intersections, so the form stays balanced and consistent.</p>
+        <p data-rise>The grid keeps the logo stable, scalable and coherent from large displays down to tiny app icons.</p>
+        <div class="construct" data-construct>
+          <svg viewBox="-500 -500 3962 3488" role="img" aria-label="The FORGE mark drawn on its construction grid">
+            <g class="guides">
+              <line x1="-500" y1="2700" x2="3460" y2="414"/><line x1="-500" y1="1900" x2="3460" y2="-386"/><line x1="-500" y1="1100" x2="3000" y2="-920"/>
+              <line x1="300" y1="-500" x2="2300" y2="2964"/><line x1="-600" y1="900" x2="900" y2="3498"/><line x1="1500" y1="-500" x2="3450" y2="2878"/>
+            </g>
+            <path class="fill" fill="url(#heatG)" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
+            <path class="halo" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
+            <path class="trace" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
+          </svg>
+          <span class="construct-cap">Six guides, three angles, one mark</span>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="sec" aria-labelledby="lk-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>04 <b>/</b> Lockups and rules</span><h2 class="h2" id="lk-h" data-heat>Approved versions only.</h2></div>
+        <p data-rise>Primary, stacked, icon-only and monochrome lockups, with minimum size and clear-space rules that keep the mark readable in tight layouts.</p>
+      </div>
+      <div class="gallery">
+        <figure class="gframe light" data-in style="--i:0"><div class="gm" data-zoom data-title="Logo lockups"><img src="assets/img/forge-identity/logo-lockups.webp" width="1800" height="1125" alt="FORGE Studio logo lockup variations" loading="lazy" decoding="async"></div><figcaption><b>Lockups</b><span>Primary, stacked, icon, mono</span></figcaption></figure>
+        <figure class="gframe light" data-in style="--i:1"><div class="gm" data-zoom data-title="Clear space and minimum size"><img src="assets/img/forge-identity/clear-space-minimum-size.webp" width="1800" height="1125" alt="FORGE Studio clear space and minimum size guide" loading="lazy" decoding="async"></div><figcaption><b>Clear space</b><span>Minimum size rules</span></figcaption></figure>
+      </div>
+      <div class="panes three" style="margin-top:14px">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">Rule <b>01</b></span><h3>Keep clear space</h3><p>Space equal to the upper height of the symbol stays empty around the logo.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Rule <b>02</b></span><h3>Respect size</h3><p>Below the minimum, use the symbol-only version for legibility.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">Rule <b>03</b></span><h3>Approved lockups</h3><p>Only primary, stacked, icon-only and monochrome versions.</p></div>
+      </div>
+    </div>
+  </section>
 
-<a class="next-case wrap" href="joey-mobile-case-study.html" data-cursor-label="Next">
-  <span class="label"><b>Next project</b></span>
-  <span class="t">Joey Clothing<span>.</span></span>
-  <span class="sub">A redesign in trust →</span>
-  <span class="peek"><img src="assets/img/joey-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy"></span>
-</a>
-<div class="wrap back-row">
-  <a class="link-u" href="index.html#work">← All selected work</a>
-  <a class="link-u" href="index.html#archive">The poster archive</a>
-</div>
+  <section class="sec" aria-labelledby="vs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>05 <b>/</b> Visual system</span><h2 class="h2" id="vs-h" data-heat>Three colours. One typeface.</h2></div>
+        <p data-rise>Heated Gold, Ember Orange and Forged Steel. General Sans stays clean and neutral so layouts breathe while the mark carries the energy. This website runs on the same system.</p>
+      </div>
+      <div class="swatches">
+        <div class="swatch" data-rise style="--i:0;background:#FFC247;color:#0A0908">Heated Gold<span>#FFC247</span></div>
+        <div class="swatch" data-rise style="--i:1;background:#FF8A00;color:#0A0908">Ember Orange<span>#FF8A00</span></div>
+        <div class="swatch" data-rise style="--i:2;background:#2B2B2B;color:#F4EFE6">Forged Steel<span>#2B2B2B</span></div>
+      </div>
+      <div class="split" style="margin-top:clamp(36px, 6vh, 64px)">
+        <p class="specimen" data-heat aria-label="General Sans specimen">Aa</p>
+        <div class="col">
+          <div class="pane row" data-rise style="--i:0"><span class="kicker"><b>400</b></span><div><h3 style="font-weight:400">Regular</h3><p>Explanations, captions and longer reading.</p></div></div>
+          <div class="pane row" data-rise style="--i:1"><span class="kicker"><b>600</b></span><div><h3>Semibold</h3><p>Important phrases, labels and small hierarchy shifts.</p></div></div>
+          <div class="pane row" data-rise style="--i:2"><span class="kicker"><b>700</b></span><div><h3 style="font-weight:700">Bold</h3><p>When the identity needs a strong, direct voice.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Statement">
+    <div class="wrap">
+      <p class="say" data-words>The identity is not decoration. It is <span class="gold">a working mark:</span> simple enough to scale, sharp enough to remember, flexible enough to live across the whole studio.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ap-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kicker" data-rise>06 <b>/</b> Applications</span><h2 class="h2" id="ap-h" data-heat>From phone icon to foil.</h2></div>
+        <p data-rise>Tested across app icons, screen thumbnails, watch faces, signage, print and premium foil, so it stays recognisable even cropped, small or busy.</p>
+      </div>
+      <div class="gallery">
+        <figure class="gframe wide" data-in><div class="gm" data-zoom data-title="Application collage"><img src="assets/img/forge-identity/applications-collage.webp" width="1672" height="956" alt="FORGE Studio applications: watch, signage, print and web" loading="lazy" decoding="async"></div><figcaption><b>Application collage</b><span>Print, watch, signage, website</span></figcaption></figure>
+        <figure class="gframe" data-in style="--i:0"><div class="gm" data-zoom data-title="Mobile app icon"><img src="assets/img/forge-identity/mobile-app-icon.webp" width="1800" height="1125" alt="FORGE Studio mobile app icon mockup" loading="lazy" decoding="async"></div><figcaption><b>App icon</b><span>Small-size recognition</span></figcaption></figure>
+        <figure class="gframe" data-in style="--i:1"><div class="gm" data-zoom data-title="Gold foil"><img src="assets/img/forge-identity/cover-foil-logo.webp" width="1800" height="1125" alt="FORGE Studio gold foil logo on black" loading="lazy" decoding="async"></div><figcaption><b>Foil surface</b><span>Premium brand mood</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-sec" aria-label="Next project">
+    <div class="wrap">
+      <a class="next" href="joey-mobile-case-study.html" data-in>
+        <span><span class="kicker">Next project</span><span class="t">Joey Clothing<span>.</span></span><span class="sub">A redesign in trust →</span></span>
+        <span class="gm"><img src="assets/img/joey-thumbnail.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async"></span>
+      </a>
+      <div class="back-row"><a href="rolex-design.html">← Previous: Rolex Day-Date 40</a><a href="index.html#work">All selected work</a></div>
+    </div>
+  </section>
+
+<!-- shared:contact work -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#main">Back to the top ↑</a></div>
+    </div>
+  </footer>
+<!-- /shared:contact -->
 </main>
 
-<footer class="quench" id="contact">
-  <div class="wrap">
-<!-- shared:footer-cta work -->
-    <div class="quench-head">
-      <span class="label" data-reveal>Contact</span>
-      <h2 class="display" data-lines>Let's forge<br>something.</h2>
-      <div class="mail-row" data-reveal>
-        <a class="quench-mail" data-mail href="#contact" data-magnetic="0.12"><span data-mail-text>Email me</span> <span aria-hidden="true">↗</span></a>
-        <button class="copy-btn" type="button" data-copy-email>Copy email</button>
-        <a class="copy-btn" href="index.html#contact">Start a brief →</a>
-      </div>
-    </div>
-<!-- /shared:footer-cta -->
-<!-- shared:footer-links work -->
-    <div class="quench-cols">
-      <div><h3>FORGE Studio</h3><p>The design studio of Thinura Anjana. Cinematic posters, brand identity, campaigns and UI/UX, made in Sri Lanka.</p></div>
-      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#work">Selected work</a></li><li><a href="index.html#about">About</a></li><li><a href="resume.html">Resume</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X (Twitter) ↗</a></li><li><a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
-      <div><h3>Direct</h3><ul><li><a data-mail href="#contact">Email</a></li><li><a data-tel href="#contact">Phone on request</a></li><li>Sri Lanka</li></ul></div>
-    </div>
-<!-- /shared:footer-links -->
-  </div>
-<!-- shared:footer-end work -->
-  <div class="foot-mark" aria-hidden="true"><span class="foot-word wrap">FORGE</span></div>
-  <div class="wrap foot-bottom">
-    <span>© <span data-year>2026</span> FORGE Studio · Thinura Anjana</span>
-    <a href="#main" class="link-u">Back to top ↑</a>
-  </div>
-<!-- /shared:footer-end -->
-</footer>
-
-<!-- shared:lightbox work -->
-<dialog class="lightbox" aria-label="Image viewer">
-  <div class="lb-top"><span class="lb-count tnum"></span><button class="lb-btn lb-close" type="button" aria-label="Close viewer">✕</button></div>
-  <div class="lb-stage"><img alt=""></div>
-  <div class="lb-bottom">
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">←</button>
-    <span class="lb-title"></span>
-    <button class="lb-btn lb-next" type="button" aria-label="Next image">→</button>
-  </div>
-</dialog>
-<!-- /shared:lightbox -->
+<p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts work -->
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/forge-sound.js?v=20261115a" defer></script>
-<script src="assets/js/forge.js?v=20261115a" defer></script>
-<script src="assets/js/forge-fx.js?v=20261115a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261115a" defer></script>
+<script src="assets/js/site.js?v=20261130a"></script>
+<script src="assets/js/forge-motion.js?v=20261130a" defer></script>
 <!-- /shared:scripts -->
+<script>
+/* The construction drawing: the guides draw in one after another, the outline is traced along them in gold,
+   then the metal fills in and the trace cools to a faint line. The lengths are worked out once, up front. */
+(() => {
+  const box = document.querySelector('[data-construct]');
+  if (!box || !document.documentElement.classList.contains('has-motion') || !('IntersectionObserver' in window)) { box && box.classList.add('is-drawn'); return; }
+  const lines = [...box.querySelectorAll('.guides line')], trace = box.querySelector('.trace'), halo = box.querySelector('.halo');
+  const lens = lines.map((l) => l.getTotalLength()), tl = trace.getTotalLength();
+  lines.forEach((l, i) => { l.style.strokeDasharray = lens[i]; l.style.strokeDashoffset = lens[i]; });
+  trace.style.strokeDasharray = tl; trace.style.strokeDashoffset = tl;
+  const ease = (k) => (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+  const run = (ms, each) => new Promise((done) => { const t0 = performance.now(); const step = (now) => { const k = Math.min(1, (now - t0) / ms); each(ease(k)); if (k < 1) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); });
+  const draw = async () => {
+    await new Promise((r) => setTimeout(r, 300));
+    // the guides, each starting a moment after the last (1.1 s each, 0.14 s apart)
+    const all = 1100 + 140 * (lines.length - 1);
+    await run(all, (k) => {
+      const t = k * all;
+      lines.forEach((l, i) => { const own = Math.min(1, Math.max(0, (t - 140 * i) / 1100)); l.style.strokeDashoffset = lens[i] * (1 - ease(own)); });
+    });
+    halo.style.opacity = 1;
+    await run(2400, (k) => { trace.style.strokeDashoffset = tl * (1 - k); });
+    halo.style.opacity = 0;
+    box.classList.add('is-drawn');
+  };
+  new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { io.disconnect(); draw(); } }, { rootMargin: '0px 0px -22% 0px', threshold: 0.4 }).observe(box);
+})();
+
+/* The statement: each word lights as it is read (tied to the scroll where the browser can) */
+(() => {
+  const say = document.querySelector('[data-words]');
+  if (!say) return;
+  const wrap = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) wrap(n);
+    });
+  };
+  wrap(say);
+})();
+</script>
 </body>
 </html>

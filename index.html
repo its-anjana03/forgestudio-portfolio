@@ -1,7 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-green-delay="4200">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FORGE Studio · Thinura Anjana, Designer</title>
 <meta name="description" content="Enter the world of FORGE, the design studio of Thinura Anjana: cinematic posters, brand identity, campaign design and UI/UX. Featured on Thanthi TV, first of 200 at the Academy of Graphics.">
@@ -9,689 +9,702 @@
 <link rel="canonical" href="https://forgestudio.web.lk/">
 <meta property="og:title" content="Enter the world of FORGE · Thinura Anjana">
 <meta property="og:description" content="Cinematic posters, brand identity, campaign design and UI/UX, forged by hand since 2019.">
-<meta property="og:image" content="https://forgestudio.web.lk/assets/img/og/home.jpg">
+<meta property="og:image" content="https://forgestudio.web.lk/assets/img/season/og-doomsday.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://forgestudio.web.lk/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/home.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
-<link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
-<!-- shared:head-styles home -->
-<link rel="stylesheet" href="assets/css/forge.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-fx.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-strike.css?v=20261115a">
+<meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/season/og-doomsday.jpg">
+<!-- shared:head home -->
 <script>
-  // Motion is opt-in: only hide-then-reveal content when JS runs and the visitor allows motion.
-  // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false;
-  try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
-  if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
-  if (!calm || forced) {
-    document.documentElement.classList.add('has-motion');
-    try { if (sessionStorage.getItem('forge-pt')) { sessionStorage.removeItem('forge-pt'); document.documentElement.classList.add('pt-in'); } } catch (e) {}
-    // Safety net: if the motion script fails to load, show the static page. Deferred scripts always run before
-    // DOMContentLoaded, so a slow first visit only waits for them; the 15s timer is the last resort.
-    var off = function () { if (!window.__forgeReady) document.documentElement.classList.remove('has-motion', 'pt-in'); };
-    document.addEventListener('DOMContentLoaded', off);
-    setTimeout(off, 15000);
-  }
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
 </script>
-<!-- /shared:head-styles -->
+<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
+<!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","jobTitle":"Marketing Executive & Creative Designer","description":"Designer behind FORGE Studio: cinematic posters, brand identity, campaign design and UI/UX.","worksFor":{"@type":"Organization","name":"Jeewa Education"},"url":"https://forgestudio.web.lk/","image":"https://forgestudio.web.lk/assets/img/og/home.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"SLIIT"},"knowsAbout":["Poster design","Brand identity","Campaign design","UI/UX design","Graphic design"],"award":["Featured on Thanthi TV, 2022","First place of 200, Best Watch Design, Academy of Graphics, 2022"],"sameAs":["https://www.behance.net/thinuraanjana3","https://www.linkedin.com/in/thinura-anjana-7a4060306"]},{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/","inLanguage":"en","author":{"@id":"https://forgestudio.web.lk/#thinura"}},{"@type":"Organization","@id":"https://forgestudio.web.lk/#studio","name":"FORGE Studio","alternateName":"Master Creations","url":"https://forgestudio.web.lk/","logo":"https://forgestudio.web.lk/assets/img/forge-mark.svg","foundingDate":"2020","founder":{"@id":"https://forgestudio.web.lk/#thinura"},"sameAs":["https://www.instagram.com/forgestudio_lk/","https://www.facebook.com/profile.php?id=100092078202061","https://x.com/forgestudio_lk"]}]}
 </script>
-<!-- shared:head-theme home -->
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
-<script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
-</script>
-<!-- /shared:head-theme -->
+<link rel="modulepreload" href="assets/vendor/paper-shaders/shader-mount.js">
+<style>
+/* The home page. The hero: the FORGE mark with heat running through it.
+   Effect: Paper Shaders "Heatmap" (Apache-2.0), self-hosted in assets/vendor/paper-shaders, only the files it needs.
+   The mark's heat map is prepared once, offline (assets/img/hero/forge-mark-heat-1200.webp), so visitors' computers never do that work. */
+
+/* the hero keeps its own live dot grid, so it covers the page-wide one, fading at the foot where the two hand over */
+.hero { background: linear-gradient(180deg, var(--ink) 72%, rgba(10, 9, 8, 0)); }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  padding: 96px clamp(18px, 3vw, 44px) 40px; overflow: hidden; isolation: isolate; }
+
+/* The plate: a faint dot grid on the same 30-degree lattice the FORGE mark is drawn on. Heat from the mark spreads through it. */
+.lattice { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+.lattice canvas { opacity: 0; transition: opacity 1.4s ease; }
+.lattice.is-live canvas { opacity: 1; }
+
+/* The heat box has the same shape as the prepared heat map; the mark sits inside it with room for its glow. */
+.heat { position: relative; z-index: 1; grid-column: 2; grid-row: 1; width: min(66vw, calc(96svh * 1.1013), 1120px); aspect-ratio: 2450 / 2225;
+  margin: -6svh calc(min(66vw, calc(96svh * 1.1013), 1120px) * -0.1) -6svh 0; } /* the outer glow may run past the screen edge; the mark never does */
+.heat .layer { position: absolute; left: 21.43%; top: 23.6%; width: 57.14%; height: 52.86%; }
+.heat .steel { z-index: -2; }   /* the forged body of the mark: it hides the dot grid when the mark cools */
+.heat .still { z-index: 1; transition: opacity 1.6s ease; } /* the brand mark as it is, shown at once; it gives way to the heat */
+.heat.is-live .still { opacity: 0; }
+/* only the outer 8% of the box fades, far from the mark, so the box never shows and no tip of the mark is cut */
+.heat canvas { opacity: 0; transition: opacity 1.2s ease;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); mask-composite: intersect; }
+.heat.is-live canvas { opacity: 1; }
+
+.copy { grid-column: 1; grid-row: 1; position: relative; z-index: 2; max-width: 620px; }
+h1 { font-weight: 600; font-size: clamp(40px, 5.8vw, 100px); line-height: .96; letter-spacing: -.035em; }
+h1 .gold { color: var(--gold); }
+.proof { margin-top: 18px; font-size: 13px; color: var(--dim); }
+.proof span { color: var(--cream); }
+
+/* ---------- Selected work: panes of the same smoked glass as the bar ----------
+   Behind the glass sit a few soft embers (still gradients), so the panes read as glass without any live blur:
+   the background is already soft, which keeps scrolling cheap on slow computers. */
+.work { position: relative; isolation: isolate; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px) clamp(80px, 12vh, 140px); }
+.work::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 18% 32%, rgba(255, 138, 0, .16), transparent 70%),
+    radial-gradient(34% 28% at 82% 58%, rgba(255, 194, 71, .11), transparent 70%),
+    radial-gradient(40% 30% at 45% 92%, rgba(194, 90, 0, .14), transparent 70%); }
+.work-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(32px, 5vh, 56px); }
+.work-head h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 76px); line-height: .98; letter-spacing: -.035em; }
+.work-head h2 .gold { color: var(--gold); }
+.work-head p { color: var(--dim); max-width: 30em; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+
+.card { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(48, 40, 33, .5) 0%, rgba(20, 17, 14, .46) 55%, rgba(14, 12, 10, .6) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 215, .1), 0 30px 60px -30px rgba(0, 0, 0, .85);
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1), box-shadow .6s ease; }
+/* the rim: light on the upper-left edge like real glass; it heats to gold on hover */
+.card::before, .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; transition: opacity .5s ease; }
+.card::before { background: linear-gradient(150deg, rgba(255, 245, 225, .32), rgba(255, 245, 225, .05) 35%, rgba(255, 245, 225, .02) 65%, rgba(255, 194, 71, .14)); }
+.card::after { opacity: 0; background: linear-gradient(150deg, #FFE7A6, rgba(255, 194, 71, .5) 30%, rgba(255, 138, 0, .15) 60%, #FF8A00); }
+.card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255, 240, 215, .14), 0 36px 70px -30px rgba(0, 0, 0, .9), 0 0 60px -24px rgba(255, 138, 0, .45); }
+.card:hover::after { opacity: 1; }
+
+.card-media { position: relative; overflow: hidden; border-radius: 11px; aspect-ratio: 4 / 3; background: #15120F; }
+.card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .card-media img { transform: scale(1.045); }
+/* a gloss across the top of the glass, over the picture */
+.card-media::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(170deg, rgba(255, 250, 235, .1) 0%, rgba(255, 250, 235, 0) 32%), linear-gradient(0deg, rgba(10, 9, 8, .35), transparent 40%); }
+.stamp { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+
+.card-body { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 16px 8px 8px; }
+.card-n { grid-row: span 2; font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--gold); padding-top: 5px; }
+.card h3 { font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.card h3 span { color: var(--dim); font-weight: 400; }
+.card-meta { font-size: 13px; color: var(--dim); }
+.card a.cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.card a.cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+.replay { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 9px 14px; border-radius: 999px; font: 500 13px 'General Sans', sans-serif;
+  background: rgba(10, 9, 8, .8); color: var(--cream); border: 1px dashed rgba(255, 194, 71, .6); cursor: pointer; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; padding-top: 64px; }
+  .heat { grid-column: 1; grid-row: 1; justify-self: center; margin: 0; width: min(112vw, calc((100svh - 380px) * 1.1013)); }
+  .copy { grid-column: 1; grid-row: 2; margin: calc(min(112vw, calc((100svh - 380px) * 1.1013)) * -0.16) auto 0; }
+  .lede { margin-left: auto; margin-right: auto; } .acts { justify-content: center; }
+}
+
+
+/* =============== The archive: posters drifting past, the door to the Foundry =============== */
+.archive { position: relative; padding: clamp(72px, 11vh, 130px) 0; overflow: hidden; }
+.archive-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px;
+  padding: 0 clamp(18px, 3vw, 44px); margin-bottom: clamp(32px, 5vh, 56px); }
+.archive-head h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 76px); line-height: .98; letter-spacing: -.035em; }
+.archive-head h2 .gold { color: var(--gold); }
+.archive-head p { color: var(--dim); max-width: 30em; }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 13px; color: var(--dim); }
+.counts b { color: var(--cream); font-weight: 600; }
+.rows { display: grid; gap: clamp(12px, 1.4vw, 20px); }
+.row { display: flex; width: max-content; gap: clamp(12px, 1.4vw, 20px); }
+.has-motion .row { animation: drift 90s linear infinite; }
+.has-motion .row.rev { animation-direction: reverse; }
+.rows:hover .row { animation-play-state: paused; }
+@keyframes drift { to { transform: translate3d(-50%, 0, 0); } }
+.poster { position: relative; flex: none; width: clamp(140px, 15vw, 230px); aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #15120F;
+  box-shadow: 0 0 0 1px rgba(237, 230, 216, .07), 0 24px 40px -24px rgba(0, 0, 0, .9); transition: transform .6s cubic-bezier(.2, .7, .2, 1), box-shadow .6s ease; }
+.poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(255, 194, 71, .6), 0 30px 50px -24px rgba(0, 0, 0, .9), 0 0 40px -14px rgba(255, 138, 0, .55); }
+.archive-door { display: flex; justify-content: center; margin-top: clamp(36px, 6vh, 64px); }
+
+/* =============== About =============== */
+.about { position: relative; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: start; max-width: 1320px; margin: 0 auto; }
+.portrait { position: sticky; top: 96px; margin: 0; }
+.portrait-frame { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 5; background: #15120F;
+  box-shadow: 0 0 0 1px rgba(237, 230, 216, .08), 0 40px 70px -36px rgba(0, 0, 0, .9); }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait figcaption { margin-top: 12px; font-size: 13px; color: var(--dim); }
+.about h2 { font-weight: 600; font-size: clamp(30px, 3.4vw, 54px); line-height: 1.04; letter-spacing: -.03em; }
+.about-copy > p { margin-top: 20px; color: var(--dim); font-size: clamp(15px, 1.15vw, 18px); max-width: 38em; }
+.about-copy > p strong { color: var(--cream); font-weight: 500; }
+.sig { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); margin: 36px 0 12px; }
+.sig-mark { flex: none; width: clamp(132px, 15vw, 196px); height: auto; overflow: visible; transition: filter 2.2s var(--ease-out); }
+.sig-stroke { fill: none; stroke: #fff; stroke-width: 66; stroke-linecap: round; stroke-linejoin: round; }
+.sig-ink { fill: var(--bone); transition: fill 2.2s var(--ease-out); }
+.sig-tip { fill: #FFF4D6; opacity: 0; filter: drop-shadow(0 0 18px #FFC247) drop-shadow(0 0 44px #FF8A00); }
+.sig.is-hot .sig-ink { fill: var(--gold); transition: none; }
+.sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px rgba(255, 150, 40, .7)); transition: none; }
+.sig-cap { display: flex; flex-direction: column; gap: 4px; padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid var(--line); transition: opacity 1s ease, transform 1s var(--ease-out); }
+.sig-cap .kicker { margin: 0; }
+.sig-cap b { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.sig-cap span:last-child { color: var(--dim); font-size: 14px; }
+.sig.is-waiting .sig-cap { opacity: 0; transform: translateX(-12px); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.fact { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(48, 40, 33, .45), rgba(16, 13, 11, .4)); box-shadow: inset 0 1px 0 rgba(255, 240, 215, .08), 0 0 0 1px rgba(237, 230, 216, .06); }
+.fact .kicker { margin: 0 0 4px; font-size: 11px; }
+.fact b { font-weight: 600; }
+.fact span:last-child { font-size: 13px; color: var(--dim); }
+.about-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+
+
+/* Cards come out of the forge and are quenched: each one tips up from lying back, its picture glowing
+   orange-hot and slightly swollen, then it cools to its true colour and size while the rim's heat fades. */
+.reveal-on .cards { perspective: 1400px; }
+.reveal-on .card { opacity: 0; transform: translateY(70px) rotateX(18deg); transform-origin: 50% 100%;
+  transition: opacity .8s ease, transform 1.3s cubic-bezier(.2, .75, .2, 1), box-shadow .6s ease; transition-delay: calc(var(--i, 0) * .13s); }
+.reveal-on .card.is-in { opacity: 1; transform: none; }
+.reveal-on .card.is-in::after { animation: rim-cool 2.6s ease-out calc(var(--i, 0) * .13s + .3s) both; }
+.reveal-on .card.is-in:hover { transform: translateY(-4px); transition-delay: 0s; }
+@keyframes rim-cool { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
+.card:hover::after { animation: none !important; opacity: 1; }
+.card-media::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(130% 95% at 50% 115%, rgba(255, 112, 0, .9), rgba(255, 150, 30, .55) 42%, rgba(255, 194, 71, .2) 75%, rgba(255, 194, 71, .08)); }
+.reveal-on .card.is-in .card-media::before { animation: quench 2.4s cubic-bezier(.3, .4, .3, 1) calc(var(--i, 0) * .13s + .25s) both; }
+@keyframes quench { 0% { opacity: .95; } 25% { opacity: .8; } 100% { opacity: 0; } }
+.reveal-on .card .card-media img { transform: scale(1.14); transition: transform 2.4s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * .13s + .2s); }
+.reveal-on .card.is-in .card-media img { transform: none; }
+.reveal-on .card.is-in:hover .card-media img { transform: scale(1.045); transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+
+/* The archive rows slide in from opposite sides */
+.reveal-on .rows { opacity: 0; transition: opacity 1.2s ease; }
+.reveal-on .rows .lane { transform: translateX(14%); transition: transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+.reveal-on .rows .lane + .lane { transform: translateX(-14%); }
+.reveal-on .rows.is-in { opacity: 1; }
+.reveal-on .rows.is-in .lane { transform: none; }
+
+/* The portrait: without the burn (no WebGL), it is uncovered along the mark's slant.
+   With it, it waits behind smoked glass and a line of fire burns the glass away (assets/js/portrait-burn.js). */
+.reveal-on .portrait:not(.burns) .portrait-frame { clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%); transition: clip-path 1.6s cubic-bezier(.7, 0, .2, 1); }
+.reveal-on .portrait.is-in:not(.burns) .portrait-frame { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); }
+.portrait-burn { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portrait.burns:not(.burnt) .portrait-frame img { visibility: hidden; }
+
+/* ---------- Tied to the scroll itself (browsers that support it; others simply skip this) ----------
+   These are run by the browser's compositor, not by script, so they cost almost nothing on a slow computer. */
+@supports (animation-timeline: view()) {
+  /* leaving the hero: the words lift away and the mark sinks back into the plate */
+  .has-motion .hero .copy { animation: hero-copy-out linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  .has-motion .hero .heat { animation: hero-mark-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  @keyframes hero-copy-out { to { translate: 0 -14vh; opacity: 0; } }
+  @keyframes hero-mark-out { to { translate: 0 10vh; scale: .9; opacity: .25; } }
+  /* the two poster rows are pulled against each other as the archive passes */
+  .has-motion .rows .lane { animation: lane-a linear both; animation-timeline: view(); animation-range: cover; }
+  .has-motion .rows .lane + .lane { animation-name: lane-b; }
+  /* (on 'translate', so it adds to the entrance slide on 'transform' instead of replacing it) */
+  @keyframes lane-a { from { translate: 7% 0; } to { translate: -7% 0; } }
+  @keyframes lane-b { from { translate: -7% 0; } to { translate: 7% 0; } }
+}
+
+/* =============== The hero, on arrival =============== */
+/* A first visit gets the full forging (about three seconds); a returning visitor gets a quick version.
+   The words rise out of their slots, then F-O-R-G-E is struck in letter by letter, white-hot, and cools to gold
+   while the mark heats up beside it. */
+.forge-word i { display: inline-block; font-style: normal; }
+.hl { display: block; }
+.has-motion .hl { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.has-motion .hl > span { display: block; transform-origin: 0 100%; animation: line-up 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+.has-motion .hl:nth-child(1) > span { animation-delay: .25s; }
+.has-motion .hl:nth-child(2) > span { animation-delay: .42s; }
+@keyframes line-up { from { transform: translateY(110%) skewY(7deg); } to { transform: none; } }
+/* F-O-R-G-E: each letter rises in its own turn, a step behind the one before, and warms from cream to gold.
+   No glow: only position, opacity and colour. */
+.has-motion .forge-word i { animation: letter-up 1.1s cubic-bezier(.2, .8, .2, 1) both, letter-warm 1.6s ease both; animation-delay: calc(.62s + var(--k) * .07s); }
+@keyframes letter-up { from { opacity: 0; transform: translateY(.55em); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes letter-warm { from { color: var(--cream); } to { color: var(--gold); } }
+.has-motion .hero .kicker { animation: wipe-in 1s cubic-bezier(.7, 0, .2, 1) .1s both; }
+@keyframes wipe-in { from { clip-path: polygon(0 0, 0 0, -12px 100%, -12px 100%); } to { clip-path: polygon(0 0, calc(100% + 12px) 0, 100% 100%, -12px 100%); } }
+.has-motion .hero .lede { animation: rise-in 1s cubic-bezier(.2, .7, .2, 1) 1.15s both; }
+.has-motion .hero .acts { animation: rise-in 1s cubic-bezier(.2, .7, .2, 1) 1.4s both; }
+.has-motion .hero .proof { animation: rise-in 1s cubic-bezier(.2, .7, .2, 1) 1.6s both; }
+.has-motion .hero .acts .glass-gold::after { animation: sheen-once 1.1s cubic-bezier(.3, .6, .2, 1) 2.3s backwards; } /* backwards: once done, the hover sweep works as before */
+@keyframes sheen-once { from { transform: skewX(-30deg) translateX(0); } to { transform: skewX(-30deg) translateX(420%); } }
+/* a returning visitor: the same moves, quicker and closer together */
+.intro-quick .hl > span { animation-duration: .8s; }
+.intro-quick .hl:nth-child(1) > span { animation-delay: .05s; }
+.intro-quick .hl:nth-child(2) > span { animation-delay: .12s; }
+.intro-quick .forge-word i { animation-duration: .8s, 1s; animation-delay: calc(.2s + var(--k) * .04s); }
+.intro-quick .hero .kicker { animation-delay: 0s; animation-duration: .6s; }
+.intro-quick .hero .lede { animation-delay: .3s; animation-duration: .7s; }
+.intro-quick .hero .acts { animation-delay: .4s; animation-duration: .7s; }
+.intro-quick .hero .proof { animation-delay: .5s; animation-duration: .7s; }
+.intro-quick .hero .acts .glass-gold::after { animation: none; }
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .portrait { position: relative; top: 0; max-width: 460px; }
+  .facts { grid-template-columns: 1fr; }
+}
+
+/* the season's title: when the page turns green, the lines rise out of their slots and FORGE × DOOMSDAY. rises in,
+   DOOMSDAY letter by letter. (The new lines sit over the old ones, at the foot of the title.) */
+h1 { position: relative; }
+.hl-alt { position: absolute; left: 0; right: 0; bottom: 0; display: block; visibility: hidden; font-size: calc(.9em * var(--fit, 1)); }
+.hl-alt .hl > span { white-space: nowrap; }   /* the letters are separate boxes; keep DOOMSDAY. on one line */
+.hl-alt .x { color: var(--dim); font-weight: 500; }
+.doom-word i { display: inline-block; font-style: normal; }
+html.season.is-green .hl-alt { visibility: visible; }
+.has-motion .hl-alt .hl > span, .has-motion .doom-word i { animation: none; }
+.has-motion .hl-alt .hl > span { transform: translateY(110%); }
+html.season.is-green.has-motion h1 > .hl > span { animation: line-out .9s cubic-bezier(.7, 0, .2, 1) both; }
+html.season.is-green.has-motion h1 > .hl:nth-child(2) > span { animation-delay: .1s; }
+@keyframes line-out { from { transform: none; } to { transform: translateY(-112%) skewY(-4deg); } }
+html.season.is-green.has-motion .hl-alt .hl > span { animation: line-up 1.2s cubic-bezier(.2, .8, .2, 1) .55s both; }
+html.season.is-green.has-motion .hl-alt .hl:nth-child(2) > span { animation-delay: .72s; }
+html.season.is-green.has-motion .doom-word i { animation: letter-up 1.1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(1.05s + var(--k) * .07s); }
+/* a later page of the visit, or no motion: the new title is simply there */
+html.season.green-now h1 > .hl, html.season.is-green:not(.has-motion) h1 > .hl { visibility: hidden; }
+html.season.green-now.has-motion .hl-alt .hl > span { animation-delay: .25s; }
+html.season.green-now.has-motion .hl-alt .hl:nth-child(2) > span { animation-delay: .42s; }
+html.season.green-now.has-motion .doom-word i { animation-delay: calc(.62s + var(--k) * .07s); }
+
+/* the season's hero: the stained-glass mark, with light passing slowly through it; the heat and the dot lattice give way to it */
+.heat .glass { z-index: 3; opacity: 0; transform: scale(.96); transition: opacity 2.6s ease, transform 3.2s cubic-bezier(.2, .7, .2, 1); }
+.heat .glass img { display: block; width: 100%; height: 100%; }
+html.season.is-green .heat .glass { opacity: 1; transform: none; }
+html.season.green-now .heat .glass { transition: none; }
+html.season.is-green .heat canvas, html.season.is-green .heat .still, html.season.is-green .heat .steel { opacity: 0 !important; transition: opacity 2.4s ease; }
+/* a soft green light breathing behind the glass */
+.heat .glass::before { content: ''; position: absolute; inset: -22%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(150, 215, 80, .26), rgba(95, 163, 50, .1) 55%, transparent 75%); }
+.has-motion .heat .glass::before { animation: glass-breathe 6.5s ease-in-out infinite alternate; }
+@keyframes glass-breathe { from { opacity: .55; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
+/* a band of light sweeps slowly through the panes (masked to the glass, so it never leaves the mark) */
+.heat .shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mix-blend-mode: screen;
+  -webkit-mask: url('assets/img/season/forge-doomsday-mark-700.webp') 0 0 / 100% 100% no-repeat; mask: url('assets/img/season/forge-doomsday-mark-700.webp') 0 0 / 100% 100% no-repeat; }
+.heat .shine i { position: absolute; top: -20%; bottom: -20%; left: -45%; width: 38%; transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(225, 255, 190, .32) 45%, rgba(240, 255, 215, .5) 50%, rgba(225, 255, 190, .32) 55%, transparent); }
+.has-motion .heat .shine i { animation: glass-shine 9s cubic-bezier(.45, 0, .25, 1) 1.5s infinite; }
+@keyframes glass-shine { 0% { transform: translateX(0) skewX(-24deg); } 55%, 100% { transform: translateX(420%) skewX(-24deg); } }
+/* the whole glass (picture and light together) floats very slightly */
+.has-motion .heat .glass { animation: glass-float 8s ease-in-out infinite alternate; }
+@keyframes glass-float { from { translate: 0 0; } to { translate: 0 -1.4%; } }
+
+/* =============== Doomsday season on the home page (colours follow the drifting heat colours in forge2.css) =============== */
+html.season .card::after { background: linear-gradient(150deg, var(--t-pale), color-mix(in srgb, var(--t-gold) 50%, transparent) 30%, color-mix(in srgb, var(--t-ember) 15%, transparent) 60%, var(--t-ember)); }
+html.season .card:hover { box-shadow: inset 0 1px 0 rgba(255, 245, 225, .14), 0 36px 70px -30px rgba(0, 0, 0, .9), 0 0 60px -24px color-mix(in srgb, var(--t-ember) 50%, transparent); }
+html.season .card-media::before { background: radial-gradient(130% 95% at 50% 115%, color-mix(in srgb, var(--t-ember) 90%, transparent), color-mix(in srgb, var(--t-gold) 55%, transparent) 42%, color-mix(in srgb, var(--t-gold) 20%, transparent) 75%, color-mix(in srgb, var(--t-gold) 8%, transparent)); }
+html.season .poster:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-gold) 60%, transparent), 0 30px 50px -24px rgba(0, 0, 0, .9), 0 0 40px -14px color-mix(in srgb, var(--t-ember) 60%, transparent); }
+html.season .work::before { background: radial-gradient(38% 30% at 18% 32%, color-mix(in srgb, var(--t-ember) 15%, transparent), transparent 70%), radial-gradient(34% 28% at 82% 58%, color-mix(in srgb, var(--t-gold) 10%, transparent), transparent 70%), radial-gradient(40% 30% at 45% 92%, color-mix(in srgb, var(--t-deep) 15%, transparent), transparent 70%); }
+html.season .sig-tip { fill: var(--t-pale); filter: drop-shadow(0 0 18px var(--t-gold)) drop-shadow(0 0 44px var(--t-ember)); }
+html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--t-ember) 70%, transparent)); }
+</style>
 </head>
 <body>
-<!-- shared:top home -->
-<a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<!-- /shared:top -->
 
-<!-- First visit: the site starts silent and offers sound in a small prompt that never blocks the page -->
-<div class="sound-ask" role="status" hidden>
-  <span class="sa-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <p>This site has sound.</p>
-  <button class="sa-yes" type="button" data-ask="on">Turn it on</button>
-  <button class="sa-no" type="button" data-ask="off" aria-label="No thanks, keep it silent">&times;</button>
-</div>
-
-<!-- ================= NAV ================= -->
 <!-- shared:nav home -->
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="FORGE Studio. Back to top">
-    <svg viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-solid"/></svg>
-    <span class="brand-word"><b>FORGE</b> <span>Studio.</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#archive">Archive</a>
-    <a href="#about">About</a>
-    <a href="resume.html">Resume</a>
-  </nav>
-  <div class="nav-right">
-  <span class="nav-sound" data-sound-slot></span>
-  <button class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode">
-    <span class="ts-knob" aria-hidden="true"></span>
-    <svg class="ts-ico ts-flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 1.2c.4 2.6 3.5 4 3.5 7.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.1 1.1.6 1.8 1.3 2.1-.2-2.3.2-4.3 1.2-6.1Z"/></svg>
-    <svg class="ts-ico ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.3v1.9M8 12.8v1.9M1.3 8h1.9M12.8 8h1.9M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M3.300 12.7l1.3-1.3M11.4 4.600l1.3-1.3"/></svg>
-  </button>
-  <a class="nav-status" href="#contact"><span class="pulse" aria-hidden="true"></span>Start a project</a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-spark" aria-hidden="true"></span></button>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="resume.html">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
   </div>
 </header>
 <!-- /shared:nav -->
 
 <!-- shared:menu home -->
-<div class="menu" id="menu">
-  <div class="menu-heat" aria-hidden="true"></div>
-  <div class="menu-panel">
-    <svg class="menu-mark" viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-path"/></svg>
-    <ul>
-      <li><a href="#work"><span>01</span><b>Work</b></a></li>
-      <li><a href="#archive"><span>02</span><b>Archive</b></a></li>
-      <li><a href="#about"><span>03</span><b>About</b></a></li>
-      <li><a href="resume.html"><span>04</span><b>Resume</b></a></li>
-      <li><a href="#contact"><span>05</span><b>Contact</b></a></li>
-    </ul>
-    <div class="menu-foot">
-      <a data-mail data-mail-text href="#contact">Email</a>
-      <span><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a> · <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a> · <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a></span>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="#work" style="--i:0">Work</a>
+    <a href="#archive" style="--i:1">Archive</a>
+    <a href="#about" style="--i:2">About</a>
+    <a href="#contact" style="--i:3">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
     </div>
   </div>
 </div>
 <!-- /shared:menu -->
 
-<div class="heat-meter" aria-hidden="true">
-  <span class="bar"><i></i></span>
-  <span class="temp tnum">1,300°C</span>
-  <span class="chap">Ignite</span>
-</div>
-
-<!-- Shared symbol definitions -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFE7A6"/>
-      <stop offset=".32" stop-color="#FFC247"/>
-      <stop offset=".62" stop-color="#FF8A00"/>
-      <stop offset=".86" stop-color="#7A3510"/>
-      <stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    <symbol id="mark-solid" viewBox="0 0 2962 2488"><use href="#mark-path" fill="url(#heatG)"/></symbol>
-    <filter id="bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="60"/></filter>
-    <!-- Heat haze: turbulence-driven displacement, strength scrubbed by scroll -->
-    <filter id="haze" x="-15%" y="-15%" width="130%" height="130%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.011" numOctaves="2" seed="7" result="n">
-        <animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="0.8s" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap class="haze-map" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <!-- The hero mark's own gradient: forge.js cools it from heated gold to steel when the mode changes -->
-    <linearGradient id="markG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <!-- Light mode: the mark struck back to heat, in the burnt ember of the light palette -->
-    <linearGradient id="emberG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#D9730D"/><stop offset=".4" stop-color="#B85400"/><stop offset=".75" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <!-- Light mode: the mark as cooled steel -->
-    <linearGradient id="steelG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#625E58"/>
-      <stop offset=".45" stop-color="#302F2D"/>
-      <stop offset="1" stop-color="#161514"/>
-    </linearGradient>
-    <linearGradient id="whiteHotG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset=".5" stop-color="#FFF4D6"/>
-      <stop offset="1" stop-color="#FFC247"/>
-    </linearGradient>
-    <linearGradient id="sheenG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#fff" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="markClip"><use href="#mark-path"/></clipPath>
-  </defs>
-</svg>
-
-<main id="main">
-
-<!-- ================= 01 IGNITE ================= -->
-<section class="ignite" id="top" data-chapter="Ignite" aria-label="Introduction">
-
-  <div class="ignite-wall" id="archive" aria-label="Poster archive">
-    <div class="wall-col">
-      <button class="poster" type="button" data-lb="0"><img src="assets/img/thumb/leo-poster.webp" srcset="assets/img/thumb400/leo-poster.webp 400w, assets/img/thumb/leo-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="972" alt="Leo poster design" decoding="async" fetchpriority="low"><span class="cap"><b>Leo</b><span>2023</span></span></button>
-      <button class="poster" type="button" data-lb="4"><img src="assets/img/thumb/oppenheimer-poster.webp" srcset="assets/img/thumb400/oppenheimer-poster.webp 400w, assets/img/thumb/oppenheimer-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="800" alt="Oppenheimer poster design" decoding="async" fetchpriority="low"><span class="cap"><b>Oppenheimer</b><span>2023</span></span></button>
-      <button class="poster" type="button" data-lb="6"><img src="assets/img/thumb/f1-poster.webp" srcset="assets/img/thumb400/f1-poster.webp 400w, assets/img/thumb/f1-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="960" alt="F1 poster design" decoding="async" fetchpriority="low"><span class="cap"><b>F1</b><span>2025</span></span></button>
-      <button class="poster" type="button" data-lb="9" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/kalki-poster.webp" srcset="assets/img/thumb400/kalki-poster.webp 400w, assets/img/thumb/kalki-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="914" alt="" decoding="async" loading="lazy"><span class="cap"><b>Kalki 2898 AD</b><span>2024</span></span></button>
+<main>
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="lattice" data-paper-shader aria-hidden="true"></div>
+    <div class="heat" data-paper-shader aria-hidden="true">
+      <svg class="layer steel" viewBox="0 0 2962 2488" preserveAspectRatio="none"><path fill="#100E0C" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/></svg>
+      <img class="layer still" src="assets/img/forge-mark.svg" alt="">
+      <div class="layer glass" aria-hidden="true"><img alt="" width="1400" height="1176" data-src="assets/img/season/forge-doomsday-mark-1400.webp"><span class="shine"><i></i></span></div>
     </div>
-    <div class="wall-col">
-      <button class="poster" type="button" data-lb="1"><img src="assets/img/thumb/avengers-poster.webp" srcset="assets/img/thumb400/avengers-poster.webp 400w, assets/img/thumb/avengers-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="960" alt="Avengers: Doomsday poster design" decoding="async" fetchpriority="low"><span class="cap"><b>Avengers: Doomsday</b><span>2025</span></span></button>
-      <button class="poster" type="button" data-lb="5"><img src="assets/img/thumb/indian2-poster.webp" srcset="assets/img/thumb400/indian2-poster.webp 400w, assets/img/thumb/indian2-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="1001" alt="Indian 2 poster design" decoding="async" fetchpriority="low"><span class="cap"><b>Indian 2</b><span>2024</span></span></button>
-      <button class="poster" type="button" data-lb="8"><img src="assets/img/thumb/lik-poster.webp" srcset="assets/img/thumb400/lik-poster.webp 400w, assets/img/thumb/lik-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="960" alt="LIK poster design" decoding="async" fetchpriority="low"><span class="cap"><b>LIK</b><span>2026</span></span></button>
-      <button class="poster" type="button" data-lb="0" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/leo-poster.webp" srcset="assets/img/thumb400/leo-poster.webp 400w, assets/img/thumb/leo-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="972" alt="" decoding="async" loading="lazy"><span class="cap"><b>Leo</b><span>2023</span></span></button>
-    </div>
-    <div class="wall-col">
-      <button class="poster" type="button" data-lb="2"><img src="assets/img/thumb/jana-nayagan-poster.webp" srcset="assets/img/thumb400/jana-nayagan-poster.webp 400w, assets/img/thumb/jana-nayagan-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="1128" alt="Jana Nayagan poster design" decoding="async" fetchpriority="low"><span class="cap"><b>Jana Nayagan</b><span>2026</span></span></button>
-      <button class="poster" type="button" data-lb="7"><img src="assets/img/thumb/ps1-poster.webp" srcset="assets/img/thumb400/ps1-poster.webp 400w, assets/img/thumb/ps1-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="964" alt="PS-1 poster design" decoding="async" fetchpriority="low"><span class="cap"><b>PS-1</b><span>2022</span></span></button>
-      <button class="poster" type="button" data-lb="3" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/john-wick-poster.webp" srcset="assets/img/thumb400/john-wick-poster.webp 400w, assets/img/thumb/john-wick-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="1001" alt="" decoding="async" loading="lazy"><span class="cap"><b>John Wick: Chapter 4</b><span>2024</span></span></button>
-      <button class="poster" type="button" data-lb="1" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/avengers-poster.webp" srcset="assets/img/thumb400/avengers-poster.webp 400w, assets/img/thumb/avengers-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="960" alt="" decoding="async" loading="lazy"><span class="cap"><b>Avengers: Doomsday</b><span>2025</span></span></button>
-    </div>
-    <div class="wall-col">
-      <button class="poster" type="button" data-lb="3"><img src="assets/img/thumb/john-wick-poster.webp" srcset="assets/img/thumb400/john-wick-poster.webp 400w, assets/img/thumb/john-wick-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="1001" alt="John Wick: Chapter 4 poster design" decoding="async" fetchpriority="low"><span class="cap"><b>John Wick: Chapter 4</b><span>2024</span></span></button>
-      <button class="poster" type="button" data-lb="9"><img src="assets/img/thumb/kalki-poster.webp" srcset="assets/img/thumb400/kalki-poster.webp 400w, assets/img/thumb/kalki-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="914" alt="Kalki 2898 AD poster design" decoding="async" fetchpriority="low"><span class="cap"><b>Kalki 2898 AD</b><span>2024</span></span></button>
-      <button class="poster" type="button" data-lb="2" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/jana-nayagan-poster.webp" srcset="assets/img/thumb400/jana-nayagan-poster.webp 400w, assets/img/thumb/jana-nayagan-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="1128" alt="" decoding="async" loading="lazy"><span class="cap"><b>Jana Nayagan</b><span>2026</span></span></button>
-      <button class="poster" type="button" data-lb="6" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/f1-poster.webp" srcset="assets/img/thumb400/f1-poster.webp 400w, assets/img/thumb/f1-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="960" alt="" decoding="async" loading="lazy"><span class="cap"><b>F1</b><span>2025</span></span></button>
-    </div>
-    <div class="wall-col">
-      <button class="poster" type="button" data-lb="7" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/ps1-poster.webp" srcset="assets/img/thumb400/ps1-poster.webp 400w, assets/img/thumb/ps1-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="964" alt="" decoding="async" loading="lazy"><span class="cap"><b>PS-1</b><span>2022</span></span></button>
-      <button class="poster" type="button" data-lb="8" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/lik-poster.webp" srcset="assets/img/thumb400/lik-poster.webp 400w, assets/img/thumb/lik-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="960" alt="" decoding="async" loading="lazy"><span class="cap"><b>LIK</b><span>2026</span></span></button>
-      <button class="poster" type="button" data-lb="4" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/oppenheimer-poster.webp" srcset="assets/img/thumb400/oppenheimer-poster.webp 400w, assets/img/thumb/oppenheimer-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="800" alt="" decoding="async" loading="lazy"><span class="cap"><b>Oppenheimer</b><span>2023</span></span></button>
-      <button class="poster" type="button" data-lb="5" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb/indian2-poster.webp" srcset="assets/img/thumb400/indian2-poster.webp 400w, assets/img/thumb/indian2-poster.webp 640w" sizes="(max-width: 760px) 34vw, 22vw" width="640" height="1001" alt="" decoding="async" loading="lazy"><span class="cap"><b>Indian 2</b><span>2024</span></span></button>
-    </div>
-  </div>
-  <div class="ignite-shade" aria-hidden="true"></div>
 
-  <!-- Ink veil with a mark-shaped hole: zooming the hole opens the archive -->
-  <svg class="ignite-veil" aria-hidden="true" preserveAspectRatio="none">
-    <defs>
-      <mask id="hole" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="40000" height="40000">
-        <rect x="-10000" y="-10000" width="40000" height="40000" fill="#fff"/>
-        <g class="hole-g"><use href="#mark-path" fill="#000"/></g>
-      </mask>
-    </defs>
-    <rect x="-10000" y="-10000" width="40000" height="40000" fill="currentColor" mask="url(#hole)"/>
-  </svg>
-
-  <!-- Furnace backdrop: live fire and smoke, the mark's construction grid and rising embers.
-       It sits over the veil, so the same mark-shaped hole is cut out of it at the breach. -->
-  <div class="ignite-bg" aria-hidden="true">
-    <canvas class="bg-fire"></canvas>
-    <canvas class="bg-fx"></canvas>
-  </div>
-
-  <svg class="ignite-mark" viewBox="0 0 2962 2488" aria-hidden="true">
-    <g class="mark-g"><g class="kick-g"><g class="mark-vis">
-      <use class="glow" href="#mark-path" fill="url(#heatG)" opacity="0"/>
-      <g class="shard" data-from="1500,-1100,14">
-        <path class="cold" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z" fill="#161513" stroke="#FFC247" stroke-width="10"/>
-        <path class="hot" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z" fill="url(#heatG)"/>
-      </g>
-      <g class="shard" data-from="-1900,200,-10">
-        <path class="cold" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z" fill="#161513" stroke="#FFC247" stroke-width="10"/>
-        <path class="hot" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z" fill="url(#heatG)"/>
-      </g>
-      <g class="shard" data-from="-900,1500,16">
-        <path class="cold" d="M53,2220L516,2488L1162,2314L1430,1851Z" fill="#161513" stroke="#FFC247" stroke-width="10"/>
-        <path class="hot" d="M53,2220L516,2488L1162,2314L1430,1851Z" fill="url(#heatG)"/>
-      </g>
-      <!-- stroke bleeds 9 units past the edge so the archive hole underneath can never peek out -->
-      <use class="whole" href="#mark-path" fill="url(#heatG)" stroke="url(#heatG)" stroke-width="18" stroke-linejoin="round" opacity="0"/>
-      <use class="white-hot" href="#mark-path" fill="url(#whiteHotG)" opacity="0"/>
-      <g clip-path="url(#markClip)"><rect class="sheen" x="-1400" y="-600" width="900" height="3700" fill="url(#sheenG)" transform="rotate(18 1481 1244)" opacity="0"/></g>
-      <use class="strike-flash" href="#mark-path" fill="#FFFFFF" opacity="0"/>
-      <path class="seam" d="M1234,1121L1964,925" stroke-width="22"/>
-      <path class="seam" d="M53,2220L1430,1851" stroke-width="22"/>
-    </g></g></g>
-  </svg>
-
-  <canvas class="ignite-sparks" aria-hidden="true"></canvas>
-
-  <div class="ignite-copy">
-    <div>
-      <span class="label kicker" data-hero="1">Thinura Anjana <b>/</b> FORGE Studio</span>
-      <h1 data-hero="2">Enter the world of <span class="gold">FORGE.</span></h1>
-    </div>
-    <div class="ignite-side">
-      <p data-hero="3">Cinematic posters, brand identity, campaigns and UI/UX, forged by hand since 2019. One tribute poster aired on <strong>Indian television</strong>. One watch study took <strong>first of 200</strong>.</p>
-      <div class="ignite-actions" data-hero="4">
-        <a class="btn" href="#archive" data-magnetic>Step inside <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#work" data-magnetic>Selected work</a>
+    <div class="copy">
+      <span class="kicker">Thinura Anjana <b>/</b> FORGE Studio</span>
+      <h1 aria-label="Enter the world of FORGE." data-season-label="FORGE × Doomsday."><span class="hl" aria-hidden="true"><span>Enter the world</span></span><span class="hl" aria-hidden="true"><span>of <span class="gold forge-word"><i style="--k:0">F</i><i style="--k:1">O</i><i style="--k:2">R</i><i style="--k:3">G</i><i style="--k:4">E</i><i style="--k:5">.</i></span></span></span><span class="hl-alt" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold doom-word"><i style="--k:0">D</i><i style="--k:1">O</i><i style="--k:2">O</i><i style="--k:3">M</i><i style="--k:4">S</i><i style="--k:5">D</i><i style="--k:6">A</i><i style="--k:7">Y</i><i style="--k:8">.</i></span></span></span></span></h1>
+      <p class="lede"><b>Film posters, campaigns and brand identity</b>, designed by hand since 2019. Seven years, 200+ designs.</p>
+      <div class="acts">
+        <a class="btn primary glass-gold" href="#work">See the work <span aria-hidden="true">→</span></a>
       </div>
+      <p class="proof"><span>Featured on Thanthi TV</span> · <span>First of 200</span> at the Academy of Graphics</p>
     </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"><i></i>Scroll to strike the mark</div>
-  <div class="strike-hud" aria-hidden="true"><span class="strike-n tnum">0</span><span>/ 3 strikes</span></div>
-  <!-- A way past the forging for anyone in a hurry: shown while the hero holds the screen -->
-  <a class="skip-work" href="#work">Skip to work <span class="arr" aria-hidden="true">&darr;</span></a>
+  </section>
 
-  <div class="archive-cap">
-    <h2 class="h2">The archive.</h2>
-    <div class="archive-side">
-      <p>Ten of fifty-plus posters, 2022 to 2026. Select any poster to see it full size.</p>
-      <!-- The only door to the Foundry: a quiet link, found once the archive opens -->
-      <a class="foundry-door" href="foundry/"><span class="fd-dot" aria-hidden="true"></span>More work waits in the Foundry <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 02 HEAT ================= -->
-<section class="sec heat" data-chapter="Heat" aria-labelledby="heat-h">
-  <div class="wrap">
-    <span class="label" data-reveal><b>01</b> Manifesto</span>
-    <h2 class="sr-only" id="heat-h">Manifesto</h2>
-    <p class="manifesto" data-scrub-words style="margin-top:32px">I design as if every frame could be paused. As if every screen could be screenshotted. As if every poster might one day hang on a wall, or run across a television in a country I have never visited. <span data-gold>And one did.</span></p>
-
-    <div class="numbers" data-reveal-group>
-      <div class="num" data-reveal-item><div class="num-v tnum"><span data-count="7" data-pad="2">07</span><sup>yrs</sup></div><p>Since the first Photoshop tutorial in 2019.</p></div>
-      <div class="num" data-reveal-item><div class="num-v tnum"><span data-count="200">200</span><sup>+</sup></div><p>Designs shipped across posters, brands and screens.</p></div>
-      <div class="num" data-reveal-item><div class="num-v tnum"><span data-count="1" data-pad="2">01</span><sup>st</sup></div><p>Place out of 200 entries, Best Watch Design 2022.</p></div>
-      <div class="num" data-reveal-item><div class="num-v tnum"><span data-count="1" data-pad="2">01</span><sup>TV</sup></div><p>Tribute poster aired on Thanthi TV, India, 2022.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 03 PROOF ================= -->
-<section class="sec proof" data-chapter="Proof" aria-labelledby="proof-h">
-  <div class="wrap proof-grid">
-    <div class="proof-sticky">
-      <span class="label" data-reveal><b>02</b> Recognition</span>
-      <h2 class="h2" id="proof-h" data-lines>Made it to air.<br>Took first of two hundred.</h2>
-      <p class="lede" data-reveal>Two moments where the work left the studio and was judged by strangers.</p>
-    </div>
-    <div class="proof-cards">
-      <article class="proof-card" data-reveal>
-        <div class="proof-media">
-          <video class="tv" preload="none" playsinline poster="assets/img/vijayism/indian-tv-recognition-cover.webp" width="1800" height="1013">
-            <source src="assets/video/thanthi-tv-vijayism.mp4" type="video/mp4">
-          </video>
-          <button class="play" type="button" aria-label="Play the Thanthi TV broadcast clip" data-cursor-label="Play">
-            <span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-          </button>
-        </div>
-        <div class="proof-body has-thumb">
-          <a class="proof-thumb" href="vijayism-piece.html" data-cursor-label="Artwork">
-            <img src="assets/img/vijayism/main-poster.webp" srcset="assets/img/vijayism/main-poster-400.webp 400w, assets/img/vijayism/main-poster.webp 1201w" sizes="200px" width="1201" height="1800" alt="30 Years of Vijayism poster artwork" loading="lazy">
-            <span>The artwork</span>
-          </a>
-          <div class="proof-text">
-            <span class="yr">2022 · Thanthi TV</span>
-            <h3>30 Years of Vijayism, on Indian television</h3>
-            <p>My tribute portrait for actor Vijay's thirtieth anniversary was picked up and broadcast by Thanthi TV in its anniversary coverage. Above is the broadcast clip.</p>
-            <a class="link-u" href="vijayism-piece.html">See the piece →</a>
-          </div>
-        </div>
-      </article>
-      <article class="proof-card" data-reveal>
-        <div class="proof-media">
-          <img src="assets/img/rolex/rolex-process-board.webp" srcset="assets/img/rolex/rolex-process-board-900.webp 900w, assets/img/rolex/rolex-process-board.webp 1800w" sizes="(max-width: 900px) 100vw, 1100px" width="1800" height="1280" alt="Rolex Day-Date 40 process board showing geometry, dial and bracelet builds" loading="lazy" data-parallax>
-        </div>
-        <div class="proof-body has-thumb">
-          <a class="proof-thumb" href="rolex-design.html" data-cursor-label="Artwork">
-            <img src="assets/img/rolex/rolex-final.webp" srcset="assets/img/rolex/rolex-final-600.webp 600w, assets/img/rolex/rolex-final.webp 1271w" sizes="200px" width="1271" height="1800" alt="Rolex Day-Date 40 final design that won first place" loading="lazy">
-            <span>The winning piece</span>
-          </a>
-          <div class="proof-text">
-            <span class="yr">2022 · 1st of 200</span>
-            <h3>First place, Best Watch Design</h3>
-            <p>A Rolex Day-Date 40 study built around the President bracelet, ranked first of 200 entries at the Academy of Graphics. Above is the build process.</p>
-            <a class="link-u" href="rolex-design.html">See the design →</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 04 STRIKE / WORK ================= -->
-<!-- Chapter transition: the word STRIKE, with the section's label above it -->
-<div class="strike-chapter">
-  <div class="wrap"><p class="label strike-label"><b>03</b><span>/ Selected work</span><i aria-hidden="true"></i></p></div>
-  <div class="strike-word" aria-hidden="true"><span class="strike-base">STRIKE</span><span class="strike-hot">STRIKE</span><span class="strike-haze">STRIKE</span></div>
-</div>
-<section class="sec work" id="work" data-chapter="Strike" aria-labelledby="work-h">
-  <div class="work-pin">
-    <div class="work-track">
-      <div class="work-intro">
-        <h2 class="h2" id="work-h">Six projects.<br><span class="gold">Four disciplines.</span></h2>
-        <p class="lede">Posters, brands, product screens and concept work from 2022 to 2026. Each one opens into the full process.</p>
-      </div>
-
-      <article class="case" data-cursor-label="Open">
-        <a href="joey-mobile-case-study.html" class="case-media"><img src="assets/img/joey-thumbnail.webp" srcset="assets/img/joey-thumbnail-800.webp 800w, assets/img/joey-thumbnail.webp 1600w" sizes="(max-width: 900px) 110vw, 60vw" width="1600" height="1200" alt="Joey Clothing mobile redesign screens" loading="lazy"></a>
-        <div class="case-row">
-          <span class="case-n">01</span>
-          <h3><a href="joey-mobile-case-study.html">Joey Clothing <span>/ a redesign in trust</span></a></h3>
-          <span class="case-meta">UX case study · 2026</span>
-          <p class="case-desc">A teardown of a live Sri Lankan e-commerce brand. Five usability and trust failures found across the customer journey, then the mobile flow rebuilt from registration to checkout, with a strategy report and a published Figma prototype.</p>
-          <ul class="tags"><li>UX research</li><li>Mobile redesign</li><li>E-commerce</li><li>Figma</li></ul>
-        </div>
-      </article>
-
-      <article class="case" data-cursor-label="Open">
-        <a href="vijayism-piece.html" class="case-media"><span class="case-badge">Aired on Thanthi TV</span><img src="assets/img/vijayism-thumbnail.webp" width="1600" height="1200" alt="30 Years of Vijayism tribute portrait" loading="lazy"></a>
-        <div class="case-row">
-          <span class="case-n">02</span>
-          <h3><a href="vijayism-piece.html">30 Years of Vijayism <span>/ a career in one room</span></a></h3>
-          <span class="case-meta">Conceptual portrait · 2022</span>
-          <p class="case-desc">Two portraits of the actor, gold-framed legacy above and present-day everyman seated below, surrounded by thirty years of artefacts. Awards on the floor, the debut-film magazine on the wall.</p>
-          <ul class="tags"><li>Conceptual</li><li>Composite</li><li>Editorial</li><li>Tribute</li></ul>
-        </div>
-      </article>
-
-      <article class="case" data-cursor-label="Open">
-        <a href="seylune-frontend-case-study.html" class="case-media"><img src="assets/img/seylune/seylune-thumbnail.webp" width="1600" height="1200" alt="Seylune luxury fashion website" loading="lazy"></a>
-        <div class="case-row">
-          <span class="case-n">03</span>
-          <h3><a href="seylune-frontend-case-study.html">Seylune <span>/ luxury fashion store</span></a></h3>
-          <span class="case-meta">Full-stack website · 2026</span>
-          <p class="case-desc">A fictional luxury fashion store, first built for a web development assignment and now redesigned in the same moonlit colours, with a Supabase backend: real accounts, orders, live stock, an admin dashboard and customer profiles.</p>
-          <ul class="tags"><li>HTML / CSS / JS</li><li>Supabase</li><li>E-commerce UI</li></ul>
-        </div>
-      </article>
-
-      <article class="case" data-cursor-label="Open">
-        <a href="avengers-process.html" class="case-media"><img src="assets/img/avengers-thumbnail.webp" width="1600" height="1200" alt="Avengers: Doomsday poster versions side by side" loading="lazy"></a>
-        <div class="case-row">
-          <span class="case-n">04</span>
-          <h3><a href="avengers-process.html">Avengers: Doomsday <span>/ two versions, one lesson</span></a></h3>
-          <span class="case-meta">Cinematic composition · 2025</span>
-          <p class="case-desc">Started with twenty-seven characters and a single-tone palette, then threw it out. Rebuilt with a controlled cast, a dual-Doom hierarchy and a green, purple and warm palette that finally read as Doomsday.</p>
-          <ul class="tags"><li>Photo-composite</li><li>Process study</li><li>Personal</li></ul>
-        </div>
-      </article>
-
-      <article class="case" data-cursor-label="Open">
-        <a href="rolex-design.html" class="case-media"><span class="case-badge">1st of 200 entries</span><img src="assets/img/rolex-thumbnail.webp" width="1600" height="1200" alt="Rolex Day-Date 40 design and palette work" loading="lazy"></a>
-        <div class="case-row">
-          <span class="case-n">05</span>
-          <h3><a href="rolex-design.html">Rolex Day-Date 40 <span>/ first place</span></a></h3>
-          <span class="case-meta">Product illustration · 2022</span>
-          <p class="case-desc">A competition entry from my graphic design certificate course, built around the President bracelet and the Day-Date's 1956 heritage, shown with the full colour and gradient palette work.</p>
-          <ul class="tags"><li>Product</li><li>Illustration</li><li>Award</li></ul>
-        </div>
-      </article>
-
-      <article class="case" data-cursor-label="Open">
-        <a href="forge-identity.html" class="case-media"><img src="assets/img/forge-identity/forge-thumbnail.webp" width="1600" height="1200" alt="FORGE Studio identity system" loading="lazy"></a>
-        <div class="case-row">
-          <span class="case-n">06</span>
-          <h3><a href="forge-identity.html">FORGE Studio <span>/ my own mark</span></a></h3>
-          <span class="case-meta">Brand identity · 2025 to now</span>
-          <p class="case-desc">It began as Master Creations in 2019, the name a self-taught teenager picks, and became FORGE Studio in 2025 as the work matured.</p>
-          <ul class="tags"><li>Brand identity</li><li>Logo system</li><li>Self-initiated</li></ul>
-        </div>
-      </article>
-    </div>
-    <div class="work-progress" aria-hidden="true"><i></i></div>
-  </div>
-</section>
-
-<!-- ================= 05 DRAW / CAMPAIGNS =================
-     "Drawing out" is the smith's word for stretching one bar into a longer piece: one idea, carried across a whole campaign.
-     Each card opens that campaign's full set in the Foundry. -->
-<section class="sec campaigns" id="campaigns" data-chapter="Draw" aria-labelledby="camp-h">
-  <div class="wrap">
-    <div class="sec-head">
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="work-head">
       <div>
-        <span class="label" data-reveal><b>04</b> Campaigns</span>
-        <h2 class="h2" id="camp-h" data-lines>Four events.<br>Start to finish.</h2>
+        <span class="kicker" data-rise>01 <b>/</b> Selected work</span>
+        <h2 id="work-h" data-heat>Six projects.<br><span class="gold">Four disciplines.</span></h2>
       </div>
-      <p class="lede" data-reveal>Event campaigns for the SLIIT Business School Student Community: key art, countdowns, tickets and social posts. 79 pieces across four events.</p>
+      <p data-rise>Posters, brands, product screens and concept work from 2022 to 2026. Each one opens into the full process.</p>
     </div>
-    <ul class="camps">
-      <li><a class="camp" href="foundry/#/events/lantharuma-2027" data-cursor-label="Open">
-        <figure data-img-reveal><img src="foundry/img/campaigns/lantharuma-2027/lantharuma-2027-poster-01.webp" srcset="foundry/img/campaigns/lantharuma-2027/thumb/lantharuma-2027-poster-01.webp 400w, foundry/img/campaigns/lantharuma-2027/lantharuma-2027-poster-01.webp 1200w" sizes="(max-width: 900px) 46vw, 23vw" width="1200" height="1600" alt="Lantharuma 2027 official poster: a masked figure holding a lantern before a full moon" loading="lazy" decoding="async"></figure>
-        <span class="camp-meta">2027 <i aria-hidden="true">/</i> 24 pieces</span>
-        <b class="camp-name">Lantharuma 2027&nbsp;<span class="arr" aria-hidden="true">&rarr;</span></b>
-        <span class="camp-role">Event campaign design</span>
-      </a></li>
-      <li><a class="camp" href="foundry/#/events/enchante" data-cursor-label="Open">
-        <figure data-img-reveal><img src="foundry/img/campaigns/enchante/enchante-social-02.webp" srcset="foundry/img/campaigns/enchante/thumb/enchante-social-02.webp 400w, foundry/img/campaigns/enchante/enchante-social-02.webp 1280w" sizes="(max-width: 900px) 46vw, 23vw" width="1280" height="1600" alt="Enchant&eacute; date reveal, 02 September, painted on an old fresco wall" loading="lazy" decoding="async"></figure>
-        <span class="camp-meta">2026 <i aria-hidden="true">/</i> 19 pieces</span>
-        <b class="camp-name">Enchant&eacute;&nbsp;<span class="arr" aria-hidden="true">&rarr;</span></b>
-        <span class="camp-role">Full campaign design, independently</span>
-      </a></li>
-      <li><a class="camp" href="foundry/#/events/down-the-wicket" data-cursor-label="Open">
-        <figure data-img-reveal><img src="foundry/img/campaigns/down-the-wicket/down-the-wicket-social-21.webp" srcset="foundry/img/campaigns/down-the-wicket/thumb/down-the-wicket-social-21.webp 400w, foundry/img/campaigns/down-the-wicket/down-the-wicket-social-21.webp 1280w" sizes="(max-width: 900px) 46vw, 23vw" width="1280" height="1600" alt="Down the Wicket 2026 thank-you poster: players and crew celebrating under falling confetti" loading="lazy" decoding="async"></figure>
-        <span class="camp-meta">2026 <i aria-hidden="true">/</i> 24 pieces</span>
-        <b class="camp-name">Down the Wicket&nbsp;<span class="arr" aria-hidden="true">&rarr;</span></b>
-        <span class="camp-role">Full campaign design, independently</span>
-      </a></li>
-      <li><a class="camp" href="foundry/#/events/admeliora-26" data-cursor-label="Open">
-        <figure data-img-reveal><img src="foundry/img/campaigns/admeliora-26/admeliora-26-social-03.webp" srcset="foundry/img/campaigns/admeliora-26/thumb/admeliora-26-social-03.webp 400w, foundry/img/campaigns/admeliora-26/admeliora-26-social-03.webp 1280w" sizes="(max-width: 900px) 46vw, 23vw" width="1280" height="1600" alt="ADMELIORA 26 title reveal: a panel on a lit stage" loading="lazy" decoding="async"></figure>
-        <span class="camp-meta">2026 <i aria-hidden="true">/</i> 12 pieces</span>
-        <b class="camp-name">ADMELIORA&rsquo;26&nbsp;<span class="arr" aria-hidden="true">&rarr;</span></b>
-        <span class="camp-role">Event campaign design</span>
-      </a></li>
-    </ul>
-  </div>
-</section>
+    <div class="cards">
+      <article class="card" style="--i:0">
+        <div class="card-media"><img src="assets/img/work/joey-900.webp" width="900" height="675" alt="Joey Clothing mobile redesign screens" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-n">01</span><h3>Joey Clothing <span>/ a redesign in trust</span></h3><span class="card-meta">UX case study · 2026</span></div>
+        <a class="cover" href="joey-mobile-case-study.html" aria-label="Joey Clothing: a redesign in trust"></a>
+      </article>
+      <article class="card" style="--i:1">
+        <div class="card-media"><span class="stamp glass-gold">Aired on Thanthi TV</span><img src="assets/img/work/vijayism-900.webp" width="900" height="675" alt="30 Years of Vijayism tribute portrait" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-n">02</span><h3>30 Years of Vijayism <span>/ a career in one room</span></h3><span class="card-meta">Conceptual portrait · 2022</span></div>
+        <a class="cover" href="vijayism-piece.html" aria-label="30 Years of Vijayism: a career in one room"></a>
+      </article>
+      <article class="card" style="--i:2">
+        <div class="card-media"><img src="assets/img/work/seylune-900.webp" width="900" height="675" alt="Seylune luxury fashion website" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-n">03</span><h3>Seylune <span>/ luxury fashion store</span></h3><span class="card-meta">Full-stack website · 2026</span></div>
+        <a class="cover" href="seylune-frontend-case-study.html" aria-label="Seylune: luxury fashion store"></a>
+      </article>
+      <article class="card" style="--i:0">
+        <div class="card-media"><img src="assets/img/work/avengers-900.webp" width="900" height="675" alt="Avengers: Doomsday poster versions side by side" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-n">04</span><h3>Avengers: Doomsday <span>/ two versions, one lesson</span></h3><span class="card-meta">Cinematic composition · 2025</span></div>
+        <a class="cover" href="avengers-process.html" aria-label="Avengers: Doomsday: two versions, one lesson"></a>
+      </article>
+      <article class="card" style="--i:1">
+        <div class="card-media"><span class="stamp glass-gold">1st of 200 entries</span><img src="assets/img/work/rolex-900.webp" width="900" height="675" alt="Rolex Day-Date 40 design and palette work" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-n">05</span><h3>Rolex Day-Date 40 <span>/ first place</span></h3><span class="card-meta">Product illustration · 2022</span></div>
+        <a class="cover" href="rolex-design.html" aria-label="Rolex Day-Date 40: first place"></a>
+      </article>
+      <article class="card" style="--i:2">
+        <div class="card-media"><img src="assets/img/work/forge-900.webp" width="900" height="675" alt="FORGE Studio identity system" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-n">06</span><h3>FORGE Studio <span>/ my own mark</span></h3><span class="card-meta">Brand identity · 2025 to now</span></div>
+        <a class="cover" href="forge-identity.html" aria-label="FORGE Studio: my own mark"></a>
+      </article>
+    </div>
+  </section>
 
-<!-- ================= 06 PRACTICE ================= -->
-<section class="sec practice" id="capabilities" data-chapter="Practice" aria-labelledby="prac-h">
-  <div class="wrap">
-    <div class="sec-head">
+  <section class="archive" id="archive" aria-labelledby="archive-h">
+    <div class="archive-head">
       <div>
-        <span class="label" data-reveal><b>05</b> Practice</span>
-        <h2 class="h2" id="prac-h" data-lines>Four disciplines.<br>One studio.</h2>
+        <span class="kicker" data-rise>02 <b>/</b> The archive</span>
+        <h2 id="archive-h" data-heat>200+ designs.<br><span class="gold">One forge.</span></h2>
+      </div>
+      <div>
+        <p data-rise>Film posters, event campaigns, concept art, social and print. The full collection lives in the Foundry.</p>
+        <div class="counts" data-rise style="--i:1"><span><b>69</b> film posters</span><span><b>79</b> event pieces</span><span><b>10</b> concepts</span><span><b>26</b> social</span><span><b>7</b> print</span></div>
       </div>
     </div>
-    <ul class="disc" data-reveal-group>
-      <li data-reveal-item><a href="avengers-process.html" data-preview="0"><span class="n">N°01</span><span class="t">Cinematic posters</span><span class="d">Photo-composite key art for film, music and tribute, built with a director's eye for hierarchy, light and silence.</span><img class="thumb" src="assets/img/thumb/leo-poster.webp" width="640" height="972" alt="" loading="lazy"></a></li>
-      <li data-reveal-item><a href="joey-mobile-case-study.html" data-preview="1"><span class="n">N°02</span><span class="t">UI &amp; UX design</span><span class="d">Mobile-first product redesigns. Research, wireframes, prototypes and strategy reports, built in Figma.</span><img class="thumb" src="assets/img/joey-thumbnail.webp" srcset="assets/img/joey-thumbnail-800.webp 800w, assets/img/joey-thumbnail.webp 1600w" sizes="300px" width="1600" height="1200" alt="" loading="lazy"></a></li>
-      <li data-reveal-item><a href="forge-identity.html" data-preview="2"><span class="n">N°03</span><span class="t">Brand identity</span><span class="d">Logo systems, typographic identity and brand presentation, rooted in story rather than trend.</span><img class="thumb" src="assets/img/forge-identity/cover-foil-logo.webp" srcset="assets/img/forge-identity/cover-foil-logo-800.webp 800w, assets/img/forge-identity/cover-foil-logo.webp 1800w" sizes="300px" width="1800" height="1125" alt="" loading="lazy"></a></li>
-      <li data-reveal-item><a href="vijayism-piece.html" data-preview="3"><span class="n">N°04</span><span class="t">Editorial &amp; concept</span><span class="d">Cultural posters, tribute pieces and editorial covers. Visual storytelling inside a single frame.</span><img class="thumb" src="assets/img/vijayism/main-poster.webp" srcset="assets/img/vijayism/main-poster-600.webp 600w, assets/img/vijayism/main-poster.webp 1201w" sizes="300px" width="1201" height="1800" alt="" loading="lazy"></a></li>
-    </ul>
-  </div>
-  <div class="disc-preview" aria-hidden="true">
-    <img data-src="assets/img/preview/leo.webp" alt="">
-    <img data-src="assets/img/preview/joey.webp" alt="">
-    <img data-src="assets/img/preview/forge-identity.webp" alt="">
-    <img data-src="assets/img/preview/vijayism.webp" alt="">
-  </div>
-</section>
-
-<!-- ================= 07 THE MARK ================= -->
-<section class="sec mark-sec" data-chapter="Mark" aria-labelledby="mark-h">
-  <div class="wrap mark-stage">
-    <div class="mark-copy">
-      <span class="label" data-reveal><b>06</b> The mark</span>
-      <h2 class="h2" id="mark-h" data-lines>Master Creations<br>became FORGE.</h2>
-      <p class="lede" data-reveal>A lightning stroke carrying a hidden F, built on a diagonal construction grid. Three colours, one typeface, and gradients that live only inside the symbol.</p>
-      <div class="swatches" data-reveal-group>
-        <div class="swatch g" data-reveal-item>Heated Gold<span>#FFC247</span></div>
-        <div class="swatch o" data-reveal-item>Ember Orange<span>#FF8A00</span></div>
-        <div class="swatch s" data-reveal-item>Forged Steel<span>#2B2B2B</span></div>
-      </div>
-      <div class="type-chip" data-reveal><b>Aa</b><span>General Sans<br>Regular, Semibold, Bold</span></div>
-      <a class="link-u gold" href="forge-identity.html" data-reveal>Open the identity system →</a>
+    <div class="rows">
+      <div class="lane"><div class="row"><a class="poster" href="foundry/" aria-label="Leo, more in the Foundry"><img src="assets/img/thumb400/leo-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="Jana Nayagan, more in the Foundry"><img src="assets/img/thumb400/jana-nayagan-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="Kalki 2898 AD, more in the Foundry"><img src="assets/img/thumb400/kalki-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="Oppenheimer, more in the Foundry"><img src="assets/img/thumb400/oppenheimer-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="John Wick: Chapter 4, more in the Foundry"><img src="assets/img/thumb400/john-wick-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/leo-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/jana-nayagan-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/kalki-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/oppenheimer-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/john-wick-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/leo-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/jana-nayagan-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/kalki-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/oppenheimer-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/john-wick-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/leo-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/jana-nayagan-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/kalki-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/oppenheimer-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/john-wick-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a></div></div>
+      <div class="lane"><div class="row rev"><a class="poster" href="foundry/" aria-label="LIK, more in the Foundry"><img src="assets/img/thumb400/lik-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="F1, more in the Foundry"><img src="assets/img/thumb400/f1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="Indian 2, more in the Foundry"><img src="assets/img/thumb400/indian2-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="PS-1, more in the Foundry"><img src="assets/img/thumb400/ps1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" aria-label="Avengers: Doomsday, more in the Foundry"><img src="assets/img/thumb400/avengers-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/lik-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/f1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/indian2-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/ps1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/avengers-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/lik-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/f1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/indian2-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/ps1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/avengers-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/lik-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/f1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/indian2-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/ps1-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a><a class="poster" href="foundry/" tabindex="-1" aria-hidden="true"><img src="assets/img/thumb400/avengers-poster.webp" width="400" height="600" alt="" loading="lazy" decoding="async"></a></div></div>
     </div>
-    <div class="mark-art" aria-hidden="true">
-      <svg viewBox="-500 -500 3962 3488">
-        <g class="grid">
-          <line x1="-500" y1="2700" x2="3460" y2="414"/>
-          <line x1="-500" y1="1900" x2="3460" y2="-386"/>
-          <line x1="-500" y1="1100" x2="3000" y2="-920"/>
-          <line x1="300" y1="-500" x2="2300" y2="2964"/>
-          <line x1="-600" y1="900" x2="900" y2="3498"/>
-          <line x1="1500" y1="-500" x2="3450" y2="2878"/>
-        </g>
-        <g class="mk">
-          <path class="mk-s" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z" fill="url(#heatG)"/>
-          <path class="mk-s" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z" fill="url(#heatG)"/>
-          <path class="mk-s" d="M53,2220L516,2488L1162,2314L1430,1851Z" fill="url(#heatG)"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
+    <div class="archive-door" data-rise><a class="btn ghost" href="foundry/">Enter the Foundry <span aria-hidden="true">→</span></a></div>
+  </section>
 
-<!-- ================= 08 TEMPER / ABOUT ================= -->
-<section class="sec about" id="about" data-chapter="Temper" aria-labelledby="about-h">
-  <div class="wrap about-grid">
-    <figure class="portrait" data-reveal>
-      <img src="assets/img/portrait.webp" width="1200" height="1500" alt="Thinura Anjana sitting on a wooden rail in the hill country" loading="lazy" data-parallax>
-      <figcaption>Thinura Anjana · FORGE Studio</figcaption>
-    </figure>
-    <div class="about-copy">
-      <span class="label" data-reveal><b>07</b> About</span>
-      <h2 class="h2" id="about-h" data-lines>I taught myself design in 2019 with free YouTube tutorials and a copy of Photoshop.</h2>
-      <p data-reveal>I'm <strong>Thinura Anjana</strong>, Marketing Executive at <strong>Jeewa Education</strong> and the designer behind FORGE Studio. I started designing the year I finished my O/Ls and took on my first client work in 2020.</p>
-      <p data-reveal><span data-since="2019">Seven</span> years on, my work has aired on Indian television, placed first out of two hundred entries, and grown into <strong>FORGE Studio</strong>: a practice where cinematic design meets campaigns and digital product thinking.</p>
-      <p data-reveal>Alongside work, I'm reading for a <strong>BBA (Hons) specialising in Management Information Systems</strong> at SLIIT, and I design event campaigns as Co-Editor of the SLIIT Business School Student Community.</p>
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="about-grid">
+      <figure class="portrait" data-reveal>
+        <div class="portrait-frame"><img src="assets/img/portrait.webp" width="1200" height="1500" alt="Thinura Anjana sitting on a wooden rail in the hill country" loading="lazy" decoding="async"></div>
+        <figcaption data-rise>Thinura Anjana · FORGE Studio</figcaption>
+      </figure>
+      <div class="about-copy">
+        <span class="kicker" data-rise>03 <b>/</b> About</span>
+        <h2 id="about-h" data-heat>I taught myself design in 2019 with free YouTube tutorials and a copy of Photoshop.</h2>
+        <p data-rise>I'm <strong>Thinura Anjana</strong>, Marketing Executive at <strong>Jeewa Education</strong> and the designer behind FORGE Studio. I started designing the year I finished my O/Ls and took on my first client work in 2020.</p>
+        <p data-rise><span data-since="2019">Seven</span> years on, my work has aired on Indian television, placed first out of two hundred entries, and grown into <strong>FORGE Studio</strong>: a practice where cinematic design meets campaigns and digital product thinking.</p>
+        <p data-rise>Alongside work, I'm reading for a <strong>BBA (Hons) specialising in Management Information Systems</strong> at SLIIT, and I design event campaigns as Co-Editor of the SLIIT Business School Student Community.</p>
 
-      <!-- The maker signs the work: drawn stroke by stroke in hot gold, then it cools -->
-      <div class="sig" data-sig>
-        <svg class="sig-mark" viewBox="0 0 1431 1178" role="img" aria-label="Signature of Thinura Anjana">
-          <defs>
-            <mask id="sig-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="1431" height="1178"><image href="assets/img/signature.webp" width="1431" height="1178"/></mask>
-            <mask id="sig-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1431" height="1178">
-              <path class="sig-stroke" d="M35,608 L12,640 L40,655 L120,640 L330,545 L560,430 L800,310 L1000,150 L1150,20 L1160,30 L1090,110 L940,205 L880,250 L800,330 L700,460 L560,660 L470,760 L330,1000 L250,1160"/>
-              <!-- written in this order: the long first stroke, the upper line, the wave, the lower line, the dot -->
-              <path class="sig-stroke" style="stroke-width:48" d="M60,925 L95,905 L480,740 L900,575 L1250,440 L1420,378"/>
-              <path class="sig-stroke" d="M590,740 L640,780 L655,735 L705,735 L760,660 L850,520 L940,400 L1040,345 L1000,420 L965,540 L985,590 L1050,615 L1140,610 L1210,598"/>
-              <path class="sig-stroke" style="stroke-width:48" d="M80,1105 L330,1020 L700,880 L1000,770 L1150,720"/>
-              <path class="sig-stroke" d="M1262,718 L1276,714"/>
-            </mask>
-          </defs>
-          <g mask="url(#sig-draw)"><rect class="sig-ink" width="1431" height="1178" mask="url(#sig-shape)"/></g>
-          <circle class="sig-tip" r="22" cx="-100" cy="-100"/>
-        </svg>
-        <div class="sig-cap"><span class="label">Made by hand</span><b>Thinura Anjana</b><span>Designer, FORGE Studio</span></div>
-      </div>
+        <!-- The maker signs the work: drawn stroke by stroke in hot gold, then it cools -->
+        <div class="sig" data-sig>
+          <svg class="sig-mark" viewBox="0 0 1431 1178" role="img" aria-label="Signature of Thinura Anjana">
+            <defs>
+              <mask id="sig-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="1431" height="1178"><image href="assets/img/signature.webp" width="1431" height="1178"/></mask>
+              <mask id="sig-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1431" height="1178">
+                <path class="sig-stroke" d="M35,608 L12,640 L40,655 L120,640 L330,545 L560,430 L800,310 L1000,150 L1150,20 L1160,30 L1090,110 L940,205 L880,250 L800,330 L700,460 L560,660 L470,760 L330,1000 L250,1160"/>
+                <path class="sig-stroke" style="stroke-width:48" d="M60,925 L95,905 L480,740 L900,575 L1250,440 L1420,378"/>
+                <path class="sig-stroke" d="M590,740 L640,780 L655,735 L705,735 L760,660 L850,520 L940,400 L1040,345 L1000,420 L965,540 L985,590 L1050,615 L1140,610 L1210,598"/>
+                <path class="sig-stroke" style="stroke-width:48" d="M80,1105 L330,1020 L700,880 L1000,770 L1150,720"/>
+                <path class="sig-stroke" d="M1262,718 L1276,714"/>
+              </mask>
+            </defs>
+            <g mask="url(#sig-draw)"><rect class="sig-ink" width="1431" height="1178" mask="url(#sig-shape)"/></g>
+            <circle class="sig-tip" r="22" cx="-100" cy="-100"/>
+          </svg>
+          <div class="sig-cap"><span class="kicker">Made by hand</span><b>Thinura Anjana</b><span>Designer, FORGE Studio</span></div>
+        </div>
 
-      <div class="facts" data-reveal-group>
-        <div class="fact" data-reveal-item><span class="label">Now</span><b>Marketing Executive</b><span>Jeewa Education · since August 2026</span></div>
-        <div class="fact" data-reveal-item><span class="label">Studio</span><b>FORGE Studio</b><span>Freelance design practice · since 2020</span></div>
-        <div class="fact" data-reveal-item><span class="label">Studying</span><b>BBA (Hons), MIS</b><span>SLIIT · expected 2028</span></div>
-        <div class="fact" data-reveal-item><span class="label">Design tools</span><b>Photoshop · Figma · Illustrator</b><span>Photoshop at advanced level</span></div>
-      </div>
-
-      <div class="timeline">
-        <span class="tl-fill" aria-hidden="true"></span>
-        <div class="tl"><span class="y">2019</span><h3>Started teaching myself design</h3><p>Right after O/L exams. YouTube, Photoshop and persistence.</p></div>
-        <div class="tl"><span class="y">2020</span><h3>First client work as Master Creations</h3><p>Freelance posters, photo composition and visual branding.</p></div>
-        <div class="tl"><span class="y">2021</span><h3>Photoshop &amp; Illustrator Advanced Course</h3><p>Academy of Graphics.</p></div>
-        <div class="tl"><span class="y">2022</span><h3>First place, Best Watch Design</h3><p>Rolex Day-Date 40 study, ranked first of 200 entries.</p></div>
-        <div class="tl"><span class="y">2022</span><h3>30 Years of Vijayism airs on Thanthi TV</h3><p>Tribute portrait featured in the actor's anniversary coverage.</p></div>
-        <div class="tl"><span class="y">2024</span><h3>Started at SLIIT</h3><p>BBA (Hons), specialising in Management Information Systems.</p></div>
-        <div class="tl"><span class="y">2025</span><h3>Master Creations becomes FORGE Studio</h3><p>A new identity for a more mature practice.</p></div>
-        <div class="tl"><span class="y">2026</span><h3>Co-Editor, SBSS Community</h3><p>Campaigns for Down the Wicket and Enchante. ADMELIORA'26 and Lantharuma 2027 in progress.</p></div>
-        <div class="tl"><span class="y">2026</span><h3>Marketing Executive, Jeewa Education</h3><p>Digital campaign materials and website content, since August.</p></div>
-      </div>
-
-      <div class="ignite-actions" data-reveal>
-        <a class="btn" href="resume.html" data-magnetic>Read the resume <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="files/Thinura-Anjana-Resume-2026.pdf" download data-magnetic>Download PDF ↓</a>
+        <div class="facts">
+          <div class="fact" data-rise style="--i:0"><span class="kicker">Now</span><b>Marketing Executive</b><span>Jeewa Education · since August 2026</span></div>
+          <div class="fact" data-rise style="--i:1"><span class="kicker">Studio</span><b>FORGE Studio</b><span>Freelance design practice · since 2020</span></div>
+          <div class="fact" data-rise style="--i:2"><span class="kicker">Studying</span><b>BBA (Hons), MIS</b><span>SLIIT · expected 2028</span></div>
+          <div class="fact" data-rise style="--i:3"><span class="kicker">Recognition</span><b>Thanthi TV · First of 200</b><span>Vijayism tribute, 2022 · Rolex Day-Date 40, 2022</span></div>
+        </div>
+        <div class="about-acts" data-rise>
+          <a class="btn ghost" href="resume.html">Read the résumé <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="files/Thinura-Anjana-Resume-2026.pdf" download>Download PDF ↓</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= 09 QUENCH / CONTACT ================= -->
-<footer class="quench" id="contact" data-chapter="Quench">
-  <div class="wrap">
-    <div class="quench-head">
-      <span class="label" data-reveal><b>08</b> Contact</span>
-      <h2 class="display" data-lines>Let's forge<br>something.</h2>
-      <p class="lede" data-reveal>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling. The forge is always lit.</p>
-      <div class="mail-row" data-reveal>
-        <a class="quench-mail" data-mail href="#contact" data-magnetic="0.12"><span data-mail-text>Email me</span> <span aria-hidden="true">↗</span></a>
-        <button class="copy-btn" type="button" data-copy-email>Copy email</button>
+<!-- shared:contact home -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>04 <b>/</b> Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
       </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#top">Back to the top ↑</a></div>
     </div>
+  </footer>
+<!-- /shared:contact -->
 
-    <form class="brief" data-reveal aria-labelledby="brief-h">
-      <div class="brief-fields">
-        <h3 class="h3" id="brief-h">Start a brief in 30 seconds.</h3>
-        <fieldset>
-          <legend>What are we making?</legend>
-          <div class="chipset">
-            <label class="chip"><input type="checkbox" name="kind" value="a cinematic poster"><span>Poster</span></label>
-            <label class="chip"><input type="checkbox" name="kind" value="a brand identity"><span>Brand identity</span></label>
-            <label class="chip"><input type="checkbox" name="kind" value="an event campaign"><span>Campaign</span></label>
-            <label class="chip"><input type="checkbox" name="kind" value="a UI/UX design"><span>UI / UX</span></label>
-            <label class="chip"><input type="checkbox" name="kind" value="something else"><span>Something else</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>When do you need it?</legend>
-          <div class="chipset">
-            <label class="chip"><input type="radio" name="when" value="this week"><span>This week</span></label>
-            <label class="chip"><input type="radio" name="when" value="this month"><span>This month</span></label>
-            <label class="chip"><input type="radio" name="when" value="flexible"><span>Flexible</span></label>
-          </div>
-        </fieldset>
-        <div class="field"><label for="brief-name">Your name</label><input id="brief-name" type="text" autocomplete="name" placeholder="Name"></div>
-        <div class="field"><label for="brief-msg">The idea</label><textarea id="brief-msg" placeholder="A few words about the project, the deadline, where it will be used…"></textarea></div>
-      </div>
-      <div class="brief-side">
-        <span class="label">Your email, ready to send</span>
-        <pre class="brief-preview" aria-live="polite"></pre>
-        <button class="btn" type="submit" data-magnetic>Open in my email app <span class="arr" aria-hidden="true">→</span></button>
-        <p class="brief-note">Nothing is stored on this site. The brief opens as a normal email you can edit before sending.</p>
-      </div>
-    </form>
-
-<!-- shared:footer-links home -->
-    <div class="quench-cols">
-      <div><h3>FORGE Studio</h3><p>The design studio of Thinura Anjana. Cinematic posters, brand identity, campaigns and UI/UX, made in Sri Lanka.</p></div>
-      <div><h3>Pages</h3><ul><li><a href="#work">Selected work</a></li><li><a href="#archive">Archive</a></li><li><a href="#about">About</a></li><li><a href="resume.html">Resume</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X (Twitter) ↗</a></li><li><a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
-      <div><h3>Direct</h3><ul><li><a data-mail href="#contact">Email</a></li><li><a data-tel href="#contact">Phone on request</a></li><li>Sri Lanka</li></ul></div>
-    </div>
-<!-- /shared:footer-links -->
-  </div>
-  <!-- End credits: the page closes the way a film does -->
-  <div class="credits wrap" data-credits aria-label="Credits">
-    <div class="credits-roll">
-      <p class="credits-title">A FORGE Studio production</p>
-      <dl>
-        <div><dt>Designed and built by</dt><dd>Thinura Anjana</dd></div>
-        <div><dt>Posters</dt><dd>2022 to 2026</dd></div>
-        <div><dt>Identity</dt><dd>FORGE Studio, formerly Master Creations</dd></div>
-        <div><dt>Recognition</dt><dd>Thanthi TV broadcast, 2022<br>First of 200, Best Watch Design</dd></div>
-        <div><dt>Typeface</dt><dd>General Sans</dd></div>
-        <div><dt>Motion</dt><dd>GSAP and Lenis</dd></div>
-        <div><dt>Music</dt><dd>leberch and musicdream</dd></div>
-        <div><dt>Made in</dt><dd>Sri Lanka</dd></div>
-      </dl>
-      <p class="credits-end">Made by hand, since 2019.</p>
-    </div>
-  </div>
-<!-- shared:footer-end home -->
-  <div class="foot-mark" aria-hidden="true"><span class="foot-word wrap">FORGE</span></div>
-  <div class="wrap foot-bottom">
-    <span>© <span data-year>2026</span> FORGE Studio · Thinura Anjana</span>
-    <a href="#top" class="link-u">Back to the heat ↑</a>
-  </div>
-<!-- /shared:footer-end -->
-</footer>
 </main>
 
-<!-- Poster lightbox -->
-<dialog class="lightbox" aria-label="Poster viewer">
-  <div class="lb-top"><span class="lb-count tnum"></span><div class="lb-top-actions"><a class="lb-btn lb-foundry" href="foundry/" hidden>More in the Foundry</a><button class="lb-btn lb-share" type="button" aria-label="Share this poster">Share ↗</button><button class="lb-btn lb-close" type="button" aria-label="Close viewer">✕</button></div></div>
-  <div class="lb-stage"><img alt=""></div>
-  <div class="lb-bottom">
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous poster">←</button>
-    <span class="lb-title"></span>
-    <button class="lb-btn lb-next" type="button" aria-label="Next poster">→</button>
-  </div>
-</dialog>
+<p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts home -->
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/forge-sound.js?v=20261115a" defer></script>
-<script src="assets/js/forge.js?v=20261115a" defer></script>
-<script src="assets/js/forge-fx.js?v=20261115a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261115a" defer></script>
-<script src="assets/js/forge-strike.js?v=20261115a" defer></script>
+<script src="assets/js/site.js?v=20261130a"></script>
+<script src="assets/js/portrait-burn.js?v=20261130a" defer></script>
+<script src="assets/js/forge-motion.js?v=20261130a" defer></script>
 <!-- /shared:scripts -->
+<script>
+/* FORGE × DOOMSDAY. is sized to fit the title's width at any screen size (only matters in the season) */
+(() => {
+  const alt = document.querySelector('.hl-alt'), h1 = alt && alt.closest('h1');
+  if (!alt || !document.documentElement.classList.contains('season')) return;
+  const fit = () => {
+    const line = alt.querySelector('.hl:nth-child(2) > span');
+    alt.style.setProperty('--fit', 1);
+    const r = document.createRange(); r.selectNodeContents(line);
+    const w = r.getBoundingClientRect().width, room = h1.clientWidth;
+    if (w > room) alt.style.setProperty('--fit', (room / w * 0.98).toFixed(3));
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+})();
+
+/* After the first full arrival, later visits get the quick version of the hero */
+(() => { try { localStorage.setItem('forge-seen', '1'); } catch (e) { /* no storage: every visit is a first visit */ } })();
+
+
+/* The signature writes itself in hot gold, then cools */
+(() => {
+  const sig = document.querySelector('[data-sig]');
+  if (!sig || !document.documentElement.classList.contains('has-motion') || !('IntersectionObserver' in window)) return;
+  const strokes = [...sig.querySelectorAll('.sig-stroke')], tip = sig.querySelector('.sig-tip');
+  // The strokes are straight runs between points, so the pen's position is worked out from those points directly:
+  // asking the browser for a point on the path every frame (getPointAtLength) was the costliest thing on a slow computer.
+  const runs = strokes.map((p) => {
+    const pts = (p.getAttribute('d').match(/-?\d+(\.\d+)?/g) || []).map(Number), seg = [];
+    let L = 0;
+    for (let i = 2; i + 1 < pts.length; i += 2) { const x0 = pts[i - 2], y0 = pts[i - 1], x1 = pts[i], y1 = pts[i + 1], l = Math.hypot(x1 - x0, y1 - y0); seg.push([x0, y0, x1, y1, L, l]); L += l; }
+    if (!seg.length) seg.push([pts[0], pts[1], pts[0], pts[1], 0, 0]);
+    return { seg, L };
+  });
+  const pointAt = (run, d) => {
+    for (const [x0, y0, x1, y1, s, l] of run.seg) if (d <= s + l || l === 0) { const k = l ? Math.max(0, d - s) / l : 0; return { x: x0 + (x1 - x0) * k, y: y0 + (y1 - y0) * k }; }
+    const z = run.seg[run.seg.length - 1]; return { x: z[2], y: z[3] };
+  };
+  const lens = strokes.map((p) => p.getTotalLength());
+  strokes.forEach((p, i) => { p.style.strokeDasharray = lens[i] + ' ' + (lens[i] + 10); p.style.strokeDashoffset = lens[i]; });
+  sig.classList.add('is-hot', 'is-waiting');
+  const write = async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    await wait(250); tip.style.opacity = 1;
+    for (let i = 0; i < strokes.length; i++) {
+      const p = strokes[i], L = lens[i], dur = Math.max(120, L / 1.5); // the pen moves at one speed
+      await new Promise((done) => {
+        const t0 = performance.now();
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / dur), e = i === 0 ? (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : 1 - (1 - k) * (1 - k);
+          p.style.strokeDashoffset = L * (1 - e);
+          const pt = pointAt(runs[i], runs[i].L * e); tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
+          if (k < 1) requestAnimationFrame(step); else done();
+        };
+        requestAnimationFrame(step);
+      });
+      await wait(140); // a breath as the pen lifts
+    }
+    tip.style.transition = 'opacity .5s'; tip.style.opacity = 0;
+    await wait(200); sig.classList.remove('is-hot', 'is-waiting');
+  };
+  const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); write(); } }, { rootMargin: '0px 0px -18% 0px' });
+  io.observe(sig);
+})();
+
+</script>
+<script type="module">
+import { ShaderMount } from './assets/vendor/paper-shaders/shader-mount.js';
+import { heatmapFragmentShader } from './assets/vendor/paper-shaders/shaders/heatmap.js';
+
+const box = document.querySelector('.heat');
+const still = !document.documentElement.classList.contains('has-motion');
+const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255, 1];
+// Coolest to hottest, all from the FORGE brand: deep ember, copper, ember orange, heated gold, pale gold, white heat.
+const ROOT = document.documentElement, SEASON = ROOT.classList.contains('season');
+// Doomsday season: the stained-glass mark is loaded only in the season; it takes over from the heat once the page turns green
+const glass = box.querySelector('.glass img');
+if (SEASON) glass.src = glass.dataset.src;
+const HEAT = ['#2A0C04', '#7A3510', '#C25A00', '#FF8A00', '#FFC247', '#FFE7A6', '#FFF8EC'];
+const LOOK = { contour: 0.6, innerGlow: 0.46, outerGlow: 0.27 };
+
+/* ---------- The plate behind the mark ---------- */
+const LATTICE_SRC = `#version 300 es
+precision highp float;
+uniform float u_time;
+uniform mediump vec2 u_resolution;   // same precision as the mount's vertex shader
+uniform mediump float u_pixelRatio;
+uniform vec2 u_center;   // the middle of the mark, in CSS pixels
+uniform float u_reach;   // how far the mark's warmth reaches
+uniform float u_cell;    // dot spacing
+uniform float u_tint;    // 0 = the FORGE golds, 1 = the Doomsday greens (the season)
+out vec4 fragColor;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, u_resolution.y - gl_FragCoord.y) / u_pixelRatio;
+  vec2 d = p - u_center;
+  const float A = 0.5235988;                       // 30 degrees, like the mark's construction lattice
+  mat2 R = mat2(cos(A), -sin(A), sin(A), cos(A));
+  vec2 q = R * d / u_cell;
+  vec2 id = floor(q + .5);
+  float px = length(q - id) * u_cell;
+  float dotMask = 1. - smoothstep(.55, 1.45, px);
+  float r = length(id) * u_cell;
+
+  float halo = exp(-r / u_reach);                  // warm near the mark
+  float P = 6.5, age = mod(u_time, P), front = age * 230.;
+  float ring = smoothstep(front - 260., front, r) * (1. - smoothstep(front, front + 24., r)) * (1. - age / P);
+  float h = hash(id);
+  float spark = step(.988, h) * pow(.5 + .5 * sin(u_time * (.6 + h) + h * 60.), 6.);  // a few dots flicker as they cool
+  float heat = clamp(halo * .85 + ring * .7 + spark * .6, 0., 1.);
+
+  vec3 steel = vec3(.93, .90, .85);
+  vec3 hot = mix(mix(vec3(1., .42, 0.), vec3(.30, .62, .18), u_tint), mix(vec3(1., .76, .28), vec3(.65, .85, .31), u_tint), smoothstep(.3, .75, heat));
+  hot = mix(hot, mix(vec3(1., .95, .86), vec3(.89, .96, .65), u_tint), smoothstep(.85, 1., heat));
+  vec3 col = mix(steel, hot, smoothstep(.04, .4, heat));
+  float alpha = dotMask * (.09 + heat * .8);
+  fragColor = vec4(col * alpha, alpha);
+}`;
+const LATTICE = LATTICE_SRC;
+const hero = document.querySelector('.hero'), plate = document.querySelector('.lattice');
+let latticeMount = null;
+const centre = () => {
+  const m = box.querySelector('.still').getBoundingClientRect(), h = hero.getBoundingClientRect();
+  return { u_center: [m.left - h.left + m.width / 2, m.top - h.top + m.height / 2], u_reach: m.width * 0.42, u_cell: innerWidth < 820 ? 22 : 26 };
+};
+// Started after the words are on screen, so setting up the grid never delays the first paint.
+const startPlate = () => {
+  try {
+    latticeMount = new ShaderMount(plate, LATTICE, { ...centre(), u_tint: tint }, { premultipliedAlpha: true, powerPreference: 'low-power' }, still ? 0 : 1, 0, 1, 1920 * 1200 * 1.6);
+    plate.classList.add('is-live');
+    new ResizeObserver(() => latticeMount.setUniformValues(centre())).observe(hero);
+  } catch (err) { /* no WebGL2: the plain dark background stays */ }
+};
+const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0));
+// The grid starts last: after the page has loaded and the mark is already heating, so the two never set up at the same moment.
+const plateReady = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
+
+const img = new Image();
+img.src = 'assets/img/hero/forge-mark-heat-1200.webp';
+// The heated mark is set up only after the words have been painted, so it can never hold up the first paint.
+const firstPaint = new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+let heatMount = null;
+// the heat mark gives way to the glass (its shader is switched off after the fade); the dot lattice stays and turns green with the page
+let tint = SEASON && ROOT.classList.contains('green-now') ? 1 : 0;
+if (tint) { const h1 = document.querySelector('h1[data-season-label]'); if (h1) h1.setAttribute('aria-label', h1.dataset.seasonLabel); }
+const retire = () => setTimeout(() => { try { heatMount && heatMount.dispose(); } catch (e) {} heatMount = null; }, 2800);
+addEventListener('forge:green', () => {
+  const h1 = document.querySelector('h1[data-season-label]'); if (h1) h1.setAttribute('aria-label', h1.dataset.seasonLabel);
+  retire();
+  if (tint >= 1) return;
+  const t0 = performance.now(), DUR = 7000;   // the same seven seconds as the page's colours
+  const step = (now) => { tint = Math.min(1, (now - t0) / DUR); if (latticeMount) latticeMount.setUniformValues({ u_tint: tint }); if (tint < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}, { once: true });
+// already green (a later page of the visit): the glass shows at once and the shaders never start
+if (SEASON && ROOT.classList.contains('green-now')) plateReady.then(() => setTimeout(() => afterPaint(startPlate), 200)); else
+Promise.all([img.decode(), firstPaint]).then(() => {
+  let mount;
+  try {
+    mount = new ShaderMount(box, heatmapFragmentShader, {
+      u_image: img,
+      u_colors: HEAT.map(hex), u_colorsCount: HEAT.length,
+      u_colorBack: [0, 0, 0, 0], // see-through: the lattice shows behind the glow
+      u_contour: 0, u_innerGlow: 0, u_outerGlow: 0, // it ignites from cold
+      u_angle: 0, u_noise: 0.04,
+      u_fit: 1, u_scale: 0.58, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: 0.5, u_originY: 0.5, u_worldWidth: 0, u_worldHeight: 0,
+    }, { premultipliedAlpha: true, powerPreference: 'low-power' }, still ? 0 : 0.55, 0, 1, 1200 * 1100);
+  } catch (err) { return; } // no WebGL2: the brand mark simply stays
+  heatMount = mount;
+  box.classList.add('is-live');
+  plateReady.then(() => setTimeout(() => afterPaint(startPlate), 400));
+  // Ignition: the heat rises into the mark over a few seconds, then it breathes on its own.
+  const t0 = performance.now(), DUR = still ? 0 : 2600;
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const step = (now) => {
+    const k = DUR ? ease(Math.min(1, (now - t0) / DUR)) : 1;
+    mount.setUniformValues({ u_contour: LOOK.contour * k, u_innerGlow: LOOK.innerGlow * k, u_outerGlow: LOOK.outerGlow * k });
+    if (still) mount.setFrame(4000);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+</script>
 </body>
 </html>

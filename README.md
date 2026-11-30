@@ -9,12 +9,12 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 
 ```
 /
-├── index.html                         Home: forge hero, archive, work, practice, mark, about, contact
-├── resume.html                        Web resume
+├── index.html                         Home: the heated mark, selected work, the archive, about, contact
+├── resume.html                        Web résumé (prints as a clean paper résumé)
 ├── joey-mobile-case-study.html        Case 01 · Joey Clothing (UX)
 ├── vijayism-piece.html                Case 02 · 30 Years of Vijayism (with the hidden-details hunt)
 ├── seylune-frontend-case-study.html   Case 03 · Seylune (full-stack store)
-├── avengers-process.html              Case 04 · Avengers: Doomsday (with before/after slider)
+├── avengers-process.html              Case 04 · Avengers: Doomsday (with the before/after slider)
 ├── rolex-design.html                  Case 05 · Rolex Day-Date 40
 ├── forge-identity.html                Case 06 · FORGE Studio identity
 ├── 404.html                           Branded "page not found"
@@ -24,21 +24,22 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 │   ├── img/<part>/<id>/               1600px WebP for the premiere, 400px wall versions in thumb/
 │   └── <source folders>/              Your original exports (kept out of git and the zip)
 ├── tools/foundry-images.js            Prepares new artwork for the Foundry (local only)
-├── tools/build-catalogue.js           Rewrites the home poster wall and work.json from the site's own data
-├── tools/shared/                      Nav, menu, footer, head and script tags, written once (see "Working on the site")
+├── tools/build-catalogue.js           Refreshes work.json from the site's own data
+├── tools/shared/                      Head, nav, menu, contact footer and script tags, written once (see "Working on the site")
 ├── tools/shared.js                    Writes the shared parts into every page
 ├── tools/check.js                     The check to run before publishing
 ├── tools/stamp.js                     Gives stylesheets and scripts a new version stamp
 ├── assets/
-│   ├── css/forge.css                  The whole design system (one stylesheet)
-│   ├── css/forge-mode.css             Light mode, the mode switch and the entry choice
-│   ├── js/forge.js                    All motion and interaction (one script)
-│   ├── vendor/                        GSAP, ScrollTrigger and Lenis
-│   ├── fonts/                         General Sans, Instrument Sans, Instrument Serif
-│   ├── css/forge-fx.css, js/forge-fx.js  Heat details layered over every page (see "Heat details")
+│   ├── css/site.css                   The look of every page (one stylesheet)
+│   ├── js/site.js                     What every page does (one script)
+│   ├── js/portrait-burn.js            The About portrait burning through its smoked glass (home only)
 │   ├── js/forge-motion.js             The motion switch for computers that ask for less motion
+│   ├── vendor/paper-shaders/          The hero's heat (Paper Shaders, Apache-2.0), only the files it needs
+│   ├── fonts/                         General Sans, plus Instrument Sans and Serif for the Foundry
 │   ├── img/                           Optimised WebP images, grouped by project
-│   │   ├── thumb/                     640px poster thumbnails for the archive wall
+│   │   ├── hero/                      The mark's heat map, prepared once so visitors' computers never do it
+│   │   ├── work/                      The six project cards on the home page
+│   │   ├── season/                    The Doomsday season: stained-glass mark, tab icon, share picture
 │   │   ├── og/                        1200x630 social share cards
 │   │   └── forge-mark.svg             The FORGE mark (also the favicon)
 │   └── video/thanthi-tv-vijayism.mp4  Thanthi TV broadcast clip
@@ -50,6 +51,11 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 ├── work.json                          The whole catalogue as data (built by tools/build-catalogue.js)
 ```
 
+**Kept but no longer used by the pages** (to be tidied later): `assets/css/forge.css`, `forge-fx.css`,
+`forge-strike.css`, `forge-mode.css`, `assets/js/forge.js`, `forge-fx.js`, `forge-strike.js`, `forge-sound.js`,
+`assets/vendor/` GSAP, ScrollTrigger and Lenis, and the home and work music in `assets/audio/`. The Foundry still
+uses `forge-sound.js` and `assets/audio/foundry.mp3`.
+
 ## Brand system
 
 | Token | Value |
@@ -59,42 +65,71 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 | Forged Steel | `#2B2B2B` |
 | Typeface | General Sans (Fontshare) |
 
-Gradients appear only inside the mark, never on text.
+Gradients appear only inside the mark, never on body text.
 
 ## Libraries and fonts (hosted with the site, nothing to install)
 
-Nothing is loaded from another company's server, so the site keeps working whatever happens to them.
+Nothing the pages need is loaded from another company's server (only the visit counter, see "Analytics").
 
-- [GSAP 3.12 + ScrollTrigger](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering) in `assets/vendor/`
+- [Paper Shaders](https://github.com/paper-design/shaders) (Apache-2.0) for the hero's heat, in `assets/vendor/paper-shaders/`
 - [General Sans](https://www.fontshare.com/fonts/general-sans) (Fontshare), plus Instrument Sans and Instrument Serif
-  (Google Fonts, used by the Foundry), in `assets/fonts/`
+  (used by the Foundry), in `assets/fonts/`
 
-Everything degrades gracefully: with JavaScript off, a blocked CDN, or "reduce motion" turned on,
-every page shows its full content as a static layout.
+Everything degrades gracefully: with JavaScript off, without WebGL, or with "reduce motion" turned on, every page
+shows its full content as a still layout.
 
 **The motion switch.** Many desktop PCs have Windows "Animation effects" switched off (Settings, Accessibility,
-Visual effects), which asks every website for less motion, so those visitors get the static layout. They are
-offered the animation back: a small prompt ("Animation is off on this computer. Turn it on") and a footer link
-on every page and in the Foundry. The choice is remembered (`forge-motion` in localStorage) and can be turned off
-again from the same footer link. It is all in `assets/js/forge-motion.js`, with the first check in each page's
-`<head>` script. Computers that allow motion never see any of it.
+Visual effects), which asks every website for less motion, so those visitors get the still layout. They are offered
+the animation back: a small prompt ("Animation is off on this computer. Turn it on") and a footer link on every
+page and in the Foundry. The choice is remembered (`forge-motion` in localStorage). It is all in
+`assets/js/forge-motion.js`, with the first check in each page's `<head>` script (the shared `head` part).
+Computers that allow motion never see any of it.
 
-## Features
+## The look
 
-- Forge hero: the mark welds itself, heats, takes three hammer strikes and opens onto the poster archive
-- The archive keeps rolling: once it is open, each column of posters drifts on its own in a seamless loop (one
-  full turn in about 100 seconds, `LOOP` in `forge.js`), and rests while a poster is under the mouse
-- Live furnace backdrop behind the mark: real-time WebGL fire and lit smoke, rising embers, and the mark's own
-  30° construction grid with gold energy pulses. It flares on every strike and dies down as the mark breaks open
-  (falls back to a still glow without WebGL, and to a static gradient with reduced motion)
-- Cinematic sound (off by default, remembered across pages): a different mood of music on each part of the site,
-  and soft cinematic impacts on the hero's hammer strikes (see "Sound" below)
-- Shareable poster links, e.g. `https://forgestudio.web.lk/#poster-leo`
-- Commission brief builder that composes a ready-to-send email (nothing is stored)
-- Copy-email buttons, page transitions, hidden-details hunt, before/after slider
-- Social share cards for every page
-- Heat details on every page: main headings are revealed by a pass of gold heat (and again on hover),
-  major buttons carry a travelling gold edge, plus small touches on section numbers, links, dividers and images
+One idea throughout: smoked glass and heat. Everything below is in `assets/css/site.css` and `assets/js/site.js`
+unless a page is named.
+
+- **The bar:** a full-width bar of smoked glass with a fine grain; a bead of heat travels along its lower edge as
+  the page scrolls. On phones the same glass drops down to fill the screen as the menu.
+- **Gold glass buttons:** on hover the glass lifts a pixel, heat rises inside it, a band of light crosses it and
+  the arrow steps ahead.
+- **The dot plate:** faint dots on the mark's 30-degree lattice sit behind every page, with three slow pools of light
+  drifting under them on their own. They pause while the page scrolls, so scrolling stays smooth on slow computers.
+- **Scroll reveals:** headings rise out of their own slots line by line under a pass of gold heat; section labels
+  open on the mark's slant; text rises in; pictures in glass frames tip up from lying back with an orange glow that
+  cools ("quenched"). Words in the closing statements light up one by one as they are read.
+- **Home page:** the mark heats up in the hero (Paper Shaders' heatmap on a heat map prepared offline) over a live
+  dot lattice; on a first visit the title is struck in letter by letter; the archive's two poster rows drift and pull
+  against each other as you scroll; the About portrait burns through smoked glass (`portrait-burn.js`, WebGL, plain
+  reveal without it); the signature writes itself in hot gold.
+- **One detail per case study** (in each page's own script): Joey's four audit stamps and the drag rail of twelve
+  screens; Vijayism's hidden-details hunt and the ON AIR lamp; Seylune's browser window that types its own address;
+  Avengers' 27 and 27-to-12 counts and the self-demonstrating slider; Rolex's Day-Date windows showing the visitor's
+  own day and date; the FORGE identity page drawing the mark on its construction grid.
+- **Pictures** marked `data-zoom` open full screen in a viewer with arrows.
+
+Only `transform`, `opacity` and `clip-path` move, apart from the short heat pass on headings; anything tied to the
+scroll is run by the browser itself where it can (`animation-timeline`), so a slow computer only pays while things land.
+
+## The Doomsday season (until the end of 24 December 2026)
+
+For Avengers: Doomsday (in cinemas 18 December) the site takes on the green of the stained-glass mark, then goes
+back to gold by itself.
+
+- **When:** each page's `<head>` script adds `season` to the page while the visitor's own clock is before
+  25 December 2026. To end it early, or move the date, change `new Date(2026, 11, 25)` in `tools/shared/head.html`
+  (and in `404.html`), then run `node tools/shared.js`.
+- **Preview:** add `?season=off` to any address to see the normal site, or `?season=on` to see the season after it ends.
+- **How it plays:** every page opens in the FORGE golds, then the heat colours drift to the greens over about seven
+  seconds (on the home page, once the mark has heated up). On the home page the stained-glass mark takes over from
+  the heat with light passing through it, the dot lattice turns green, and the title changes from
+  "Enter the world of FORGE." to "FORGE × DOOMSDAY.". Later pages of the same visit open green at once. The nav
+  mark and the browser tab icon change too.
+- **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) at the end of `site.css`.
+- **Share picture:** the home page's share tags point at `assets/img/season/og-doomsday.jpg` for the season.
+  **After the season, switch them back** to `assets/img/og/home.jpg` in `index.html` (two lines: `og:image` and
+  `twitter:image`); share pictures cannot change by date on their own.
 
 ## The Foundry (`/foundry/`)
 
@@ -115,9 +150,8 @@ The portfolio shows the best work; the Foundry keeps everything, in two views (I
 A short title opens the first visit of each session. With reduced motion there is no drift, flight or tilt;
 everything simply fades.
 
-- **Hidden on purpose:** it is not in the navigation. The only doors are inside the archive on the home page:
-  the line under "The archive." once the archive opens, and "More in the Foundry" in the poster viewer, which
-  goes straight to that film.
+- **Hidden on purpose:** it is not in the navigation. The doors are inside the archive on the home page: every
+  poster in the two drifting rows, and the "Enter the Foundry" button under them.
 - **Shareable:** every collection and piece has its own link, e.g. `/foundry/#/film/leo` or
   `/foundry/#/film/leo?p=leo-7-days-to-go`. Older links (`#/cinema/...`, `#/movies/...`, `#/campaigns/...`,
   `#/studio`, `#/harbour`, `#/vault`) still land in the right place.
@@ -152,82 +186,22 @@ Naming: the tool numbers files (`<film>-main-NN`, `<campaign>-social-NN`); descr
 ("7 days to go"); the group name becomes its label ("Countdown"), and the wall, filters, index and counts
 update by themselves. Images are saved at quality 76 and stepped down until each viewer image is under 280 KB.
 
-## Heat details
-
-`assets/css/forge-fx.css` and `assets/js/forge-fx.js` load after the main stylesheet and script on every page
-(not the Foundry). They only decorate what is already there, with one idea throughout: gold heat arrives, then settles.
-
-- **Headings:** every main heading comes out of the dark under a pass of gold heat; the same pass crosses it on hover.
-- **Major buttons:** a gold highlight travels round the edge on hover, with a quick flash on click.
-- **Small touches:** section numbers and resume dates catch light as they arrive, menu links take the heat pass,
-  text-link underlines draw in gold, counters flare when they land, divider lines draw themselves behind a gold tip,
-  case-study images get one glint round the edge, and tags warm at the edge on hover.
-- **Signature:** under the About statement on the home page, the signature (`assets/img/signature.webp`) writes itself
-  stroke by stroke in hot gold, then cools to cream. The stroke order is the five `sig-stroke` paths in `index.html`.
-- **Award seals:** the two recognitions (Thanthi TV, first of 200) are stamped onto their cards on the home page and
-  onto the main image of their case studies as round maker's seals. The wording is in `SEALS` in `forge-fx.js`.
-- **End credits:** the home page closes with a slow film-style credit roll above the footer word. The lines are the
-  `credits` block in `index.html`.
-- **Scrollbar:** the scrollbar handle is a small ingot that cools from gold to steel as the page goes down.
-- **One detail per project page** (all built in `forge-fx.js`, section "One detail for each project page"):
-  Joey has its four audit findings numbered with stamped seals; Vijayism has an ON AIR lamp that switches on at
-  Recognition; Seylune opens its home page screenshot inside a browser window; Avengers counts up to the 27-character
-  cast and demonstrates its before/after slider once; Rolex shows the visitor's own day and date in a Day-Date window;
-  the FORGE identity page draws the mark on its construction grid.
-- **Chapter words:** on the home page, each section's chapter name (Heat, Proof, Practice, Mark, Temper, Quench) stands
-  behind it as a large, faint outline that drifts with the scroll and takes one pass of gold heat as the section arrives.
-  It is switched on by `data-fx-chapters` on the `<html>` tag of `index.html`; remove the attribute to switch it off.
-- **Hidden strike:** typing F-O-R-G-E anywhere fires one hammer strike from the logo.
-
-Timings are the `T` values at the top of `forge-fx.js`. Everything is off with reduced motion, and hover
-effects are off on touch screens. To remove the whole layer, delete the two tags that load these files from each page.
-
-## Light and dark mode
-
-A small sliding switch in the nav bar (flame for dark, sun for light) changes the whole portfolio, and the choice
-is remembered. The Foundry stays dark.
-
-- **Dark** is the forge at night: fire, embers, the mark in heated gold.
-- **Light** is the morning after: warm ash paper (`#E8E3D9`), charcoal text, grey smoke, falling ash, a burnt-out
-  hearth, and the mark as cooled steel. Heated Gold cannot be read on paper, so gold text becomes a burnt ember
-  (`#8A4200`); the real brand colours stay in the logo, the swatches and the artwork.
-- **The change is played live, not as a wipe.** Over about three and a half seconds the flames die, the smoke
-  thickens, daylight comes through it, the mark cools from gold to steel, the thermometer falls and the page's
-  colours follow from the nav downward. Going back, the coals catch and the fire rises.
-
-Everything for light mode is in `assets/css/forge-mode.css`; the change itself is in `assets/js/forge.js`
-(search "Theme switch"). Each page sets the saved mode in a tiny script in its `<head>`, before the first paint.
-## Sound
-
-`assets/js/forge-sound.js` runs on every page. The site starts silent. On a first visit the home page shows a small
-prompt under the nav ("This site has sound. Turn it on") that never blocks the page and leaves on its own. Four small
-sound bars in the nav bar turn sound on and off at any time (in the Foundry's header; bottom-left on the 404 page).
-Every page fades in its own music and the choice is remembered.
-Browsers only allow sound after a click or tap, so on a newly opened page the music starts on the first click
-(the switch glows softly until then). A track shared by two pages carries on where it stopped.
-
-| File | Track | Pages |
-|---|---|---|
-| `assets/audio/home.mp3` | Dark Cinematic Thriller (leberch) | Home, 404 |
-| `assets/audio/foundry.mp3` | Dramatic Cinematic Documentary (musicdream) | The Foundry |
-| `assets/audio/work.mp3` | Dark (leberch) | Every case study, resume |
-
-Tracks are from [Pixabay Music](https://pixabay.com/music/) (free for websites, no attribution needed).
-The level is deliberately subtle (`LEVEL` at the top of the script), each track is evened out to the same
-loudness, and a soft compressor keeps the big passages in the background. To change a track, replace the file
-with the same name (and re-check its gain in `MOODS`). Tracks loop with a 4-second crossfade, so the loop
-point is not heard. Moving between pages, a soft whoosh carries the music out and a soft bloom brings the next page's music in (both synthesised in the browser). A page whose track is missing simply shows no switch. The hammer impacts are synthesised in
-the browser (no file). Original downloads go in `audio-originals/`, which is kept out of git and the zip.
-
-## Analytics (optional)
+## Analytics
 
 Visitor stats are on, with [GoatCounter](https://www.goatcounter.com): free, no cookies, no consent banner.
 Dashboard: **https://forgestudio.goatcounter.com**
 
-- Page views on every page, plus events from the portfolio (poster views, shares, brief sends, email copies,
-  detail hunt completions) and every collection opened in the Foundry (e.g. `/foundry/film/leo`).
-- The site code `forgestudio` is set in `assets/js/forge.js` and `foundry/foundry.js`. Set it to `''` in both to switch stats off.
+- Page views on every page, plus events: email copies, hidden-details hunt completions, and every collection opened
+  in the Foundry (e.g. `/foundry/film/leo`).
+- The site code `forgestudio` is set in `assets/js/site.js` and `foundry/foundry.js`. Remove the counter block in both to switch stats off.
 - It stays off on `localhost`, so local testing never counts. Ad blockers may hide some visits.
+
+## Email
+
+Every email button writes to the studio address with the personal address copied in (cc), and "Copy email" copies
+the studio address. Neither address is written in any page: both sit, encoded, in `assets/js/site.js` (`MAIL`,
+`CC`, `TEL`), and links marked `data-mail`, `data-mail-text`, `data-tel` or `data-copy-email` are filled in on load.
+`llms.txt`, `work.json` and `tools/build-catalogue.js` spell the address out in words.
 
 ## Being found
 
@@ -237,15 +211,7 @@ Dashboard: **https://forgestudio.goatcounter.com**
   descriptions and image addresses. `tools/build-catalogue.js` builds it from the site itself.
 - `llms.txt` is a plain summary for AI assistants. If your role, study or headline facts change, update it and the
   block in `index.html` together.
-- The copyright year and "Seven years on" count themselves from today's date (`data-year`, `data-since="2019"`).
-
-## Built to grow into newer browsers
-
-These switch on by themselves where the browser or screen supports them, and do nothing elsewhere:
-
-- **Richer colour.** On screens that show the wider Display P3 range, the gold, the ember and the hero fire use it.
-- **Early page fetching.** Browsers with speculation rules fetch the next page as the visitor moves toward a link;
-  others use the older hover prefetch.
+- "Seven years on" on the home page counts itself from today's date (`data-since="2019"`).
 
 ## Run locally
 
@@ -273,17 +239,18 @@ This folder is the only working copy. Three habits keep the live site safe:
 3. **Publish by merging `preview` into `main`** and pushing `main`, once the check passes and the change has been
    looked at locally (see "Run locally").
 
-### Shared parts (nav, menu, footer, head and script tags)
+### Shared parts (head, nav, menu, contact footer and script tags)
 
 The parts that repeat on every page live once, in `tools/shared/`:
 
-| File | What it is | Pages |
-|---|---|---|
-| `nav.html`, `menu.html` | the top bar and the full-screen menu | all 8 |
-| `footer-links.html`, `footer-end.html` | the footer columns (contact details, social links) and the last line | all 8 |
-| `footer-cta.html`, `lightbox.html` | "Let's forge something." and the image viewer | the 6 case studies |
-| `head-styles.html`, `head-theme.html`, `scripts.html` | stylesheet and script tags, with the version stamp | all 8 |
-| `top.html`, `mark.html` | skip link, grain, cursor; the mark's shape | all 8; all but home |
+| File | What it is |
+|---|---|
+| `head.html` | the motion and season check, icon, font preload and the stylesheet (with the version stamp) |
+| `nav.html`, `menu.html` | the top bar and the phone menu |
+| `contact.html` | "Let's forge something." with the email buttons, social links and the last line |
+| `scripts.html` | the shared script, the portrait burn (home only) and the motion switch (with the version stamp) |
+
+All eight pages use all five. (The other files in `tools/shared/` belong to the old pages and are no longer used.)
 
 In a page they sit between two comments, and everything between them is written by a script:
 
@@ -300,24 +267,21 @@ The word after the name (`home`, `work` or `resume`) is the kind of page. Inside
 `work` (case studies) and `resume`. That is how the home page keeps its in-page links (`#work`) while the other
 pages link back to it (`index.html#work`).
 
-`404.html` and the Foundry stand alone and have no shared parts.
+`404.html` and the Foundry stand alone and have no shared parts (the 404 page uses addresses starting with `/`,
+so it works wherever a missing page is asked for).
 
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`forge.css?v=20261115a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261130a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
-
 - **New work in the Foundry:** see "Adding work" above.
-- **Changing a poster in the home archive:** the wall always shows ten. Put a 1200px WebP in `assets/img/` and a
-  640px one in `assets/img/thumb/`, change that poster's line in the `POSTERS` list at the top of
-  `assets/js/forge.js` (`['Title', year, 'file-name']`), then run `node tools/build-catalogue.js`. It rewrites the
-  poster wall in `index.html` to match and refreshes `work.json`.
+- **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");
+  each poster appears four times in its row so the loop never shows a gap. Images are the 400px versions in
+  `assets/img/thumb400/`.
 - **After any change to the work shown** (a new Foundry piece, a new case study): run
-  `node tools/build-catalogue.js` so `work.json` stays true.
-- **Event campaigns on the home page:** the four cards in the "Campaigns" section are plain HTML in `index.html`.
-  Each links to `foundry/#/events/<id>` and shows a piece count; if you add or remove pieces in the Foundry, update
-  the count on the card and the total in the intro line.
+  `node tools/build-catalogue.js` so `work.json` stays true. (It also still reads the ten-poster list at the top of
+  the old `assets/js/forge.js` for the catalogue's home posters.)
 - **Text:** edit the HTML directly. Every page uses the same shared stylesheet and script.
 - **Resume PDF:** replace `files/Thinura-Anjana-Resume-2026.pdf` (keep the same file name).
 

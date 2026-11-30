@@ -233,8 +233,9 @@
   /* Contact details. The address and number are not written in the pages, where the bots that harvest them
      for spam read; they are kept here in a form those bots do not look for, and written in on arrival.
      To change them: btoa('new@address') in the browser console gives the new string. */
-  const MAIL = atob('YW5qYW5hdGhpbnVyYTA3QGdtYWlsLmNvbQ=='), TEL = atob('Kzk0IDcwIDc3NyAxNDA1');
-  $$('[data-mail]').forEach((a) => { a.href = 'mailto:' + MAIL; });
+  // The studio address, with the personal one copied in on every email written from the site (both kept out of the page source)
+  const MAIL = atob('Zm9yZ2VzdHVkaW8ubGtAZ21haWwuY29t'), CC = atob('YW5qYW5hdGhpbnVyYTA3QGdtYWlsLmNvbQ=='), TEL = atob('Kzk0IDcwIDc3NyAxNDA1');
+  $$('[data-mail]').forEach((a) => { a.href = 'mailto:' + MAIL + '?cc=' + CC; });
   $$('[data-mail-text]').forEach((el) => { el.textContent = MAIL; });
   $$('[data-tel]').forEach((a) => { a.href = 'tel:' + TEL.replace(/ /g, ''); a.textContent = TEL; });
 
@@ -362,7 +363,7 @@
       e.preventDefault();
       const { subject, body, kinds } = build();
       track('brief-send', kinds.join('+') || 'none');
-      window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${MAIL}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setTimeout(() => toast('Opening your email app. Nothing opened? Use “Copy email”.'), 400);
     });
   }

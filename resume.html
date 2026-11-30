@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resume · Thinura Anjana, FORGE Studio</title>
 <meta name="description" content="Resume of Thinura Anjana: Marketing Executive at Jeewa Education, creative designer behind FORGE Studio, and BBA (Hons) MIS undergraduate at SLIIT.">
@@ -16,122 +16,205 @@
 <meta property="og:type" content="profile">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/resume.jpg">
+<!-- shared:head resume -->
+<script>
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
+    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
+    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
+    if (season) root.classList.add('season');
+  })();
+</script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
-<!-- shared:head-styles resume -->
-<link rel="stylesheet" href="assets/css/forge.css?v=20261115a">
-<link rel="stylesheet" href="assets/css/forge-fx.css?v=20261115a">
-<script>
-  // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false;
-  try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
-  if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
-  if (!calm || forced) {
-    document.documentElement.classList.add('has-motion');
-    try { if (sessionStorage.getItem('forge-pt')) { sessionStorage.removeItem('forge-pt'); document.documentElement.classList.add('pt-in'); } } catch (e) {}
-    var off = function () { if (!window.__forgeReady) document.documentElement.classList.remove('has-motion', 'pt-in'); };
-    document.addEventListener('DOMContentLoaded', off);
-    setTimeout(off, 15000);
-  }
-</script>
-<!-- /shared:head-styles -->
-<!-- shared:head-theme resume -->
-<link rel="stylesheet" href="assets/css/forge-mode.css?v=20261115a">
-<script>
-  // Light or dark, as last chosen, before the first paint.
-  try { if (localStorage.getItem('forge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
-</script>
-<!-- /shared:head-theme -->
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261130a">
+<!-- /shared:head -->
+<style>
+/* Résumé, on the new look. Shared parts come from assets/css/site.css. */
+
+/* ---------- Hero: the name, very large, alone in the middle ---------- */
+.cv-hero { position: relative; isolation: isolate; padding: 130px 0 clamp(56px, 8vh, 96px); overflow: hidden; }
+.cv-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(40% 55% at 80% 40%, rgba(255, 138, 0, .16), transparent 70%); }
+/* the hero, centred: the name alone in the middle, the roles and contact beneath it */
+.cv-hero .wrap { text-align: center; }
+.cv-hero::before { background: radial-gradient(46% 60% at 50% 45%, rgba(255, 138, 0, .12), transparent 70%) !important; }
+.cv-name { font-weight: 600; font-size: clamp(64px, 14vw, 240px); line-height: .9; letter-spacing: -.05em; margin-top: 22px; }
+.cv-name .gold { color: var(--gold); }
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+.roles li { padding: 10px 18px; border-radius: 999px; font-weight: 500; font-size: 15px; background: rgba(16, 13, 11, .6); box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .16); }
+.contact-row { display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); justify-content: center; text-align: left; gap: 10px; margin-top: clamp(30px, 5vh, 48px); }
+.contact-row .pane { padding: 14px 18px 15px; gap: 3px; min-width: 200px; }
+.contact-row .pane .kicker { margin: 0; font-size: 10.5px; }
+.contact-row b, .contact-row a { font-weight: 500; font-size: 15px; }
+.contact-row a { color: var(--gold); }
+.contact-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Body: a sticky list of sections on the left, the record on the right ---------- */
+.cv-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding-top: clamp(40px, 6vh, 72px); padding-bottom: clamp(60px, 10vh, 120px); }
+.rail { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.rail a:not(.btn) { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--dim); font-weight: 500; font-size: 15px; transition: color .3s ease; }
+.rail a:not(.btn):hover { color: var(--cream); }
+/* the marker beside the current section: a slanted heat line that grows and warms */
+.rail a i { width: 18px; height: 2px; background: rgba(237, 230, 216, .2); transform: skewX(-30deg); transition: width .45s cubic-bezier(.2, .7, .2, 1), background-color .45s ease; }
+.rail a.is-active { color: var(--cream); }
+.rail a.is-active i { width: 36px; background: linear-gradient(90deg, #C25A00, #FF8A00 40%, #FFC247 80%, #FFE7A6); }
+.rail .btn { margin-top: 22px; justify-content: center; }
+
+.cv-sec { padding: clamp(36px, 6vh, 56px) 0; border-top: 1px solid rgba(237, 230, 216, .08); scroll-margin-top: 90px; }
+.cv-sec:first-child { border-top: 0; padding-top: 0; }
+.cv-sec > h2 .n { display: inline-block; margin-right: 16px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--gold); vertical-align: .9em; }
+.cv-sec > h2 { font-weight: 600; font-size: clamp(30px, 3.4vw, 52px); line-height: 1; letter-spacing: -.035em; margin-bottom: 28px; }
+.summary { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.5; color: var(--dim); max-width: 60ch; }
+.summary strong { color: var(--cream); font-weight: 500; }
+
+.item { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid rgba(237, 230, 216, .08); }
+.item:last-child { border-bottom: 0; }
+.item .when { color: var(--gold); font-weight: 600; font-size: 14px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+.item h3 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.item h3 small { display: block; font-size: 14px; font-weight: 500; color: var(--dim); margin-top: 4px; letter-spacing: 0; }
+.item ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.item li { color: var(--dim); padding-left: 18px; position: relative; max-width: 66ch; }
+.item li::before { content: ''; position: absolute; left: 0; top: .72em; width: 9px; height: 2px; background: var(--ember); transform: skewX(-30deg); }
+.item p { color: var(--dim); margin-top: 6px; }
+.item a.more { display: inline-block; margin-top: 10px; color: var(--gold); font-size: 14px; font-weight: 500; }
+.item a.more:hover, .item li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.item li a { color: var(--cream); }
+
+.awards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.award { padding: 8px; }
+.award .gm { aspect-ratio: 16 / 9; }
+.award .gm img { height: 100%; object-fit: cover; }
+.award .txt { padding: 16px 10px 10px; }
+.award .yr { color: var(--gold); font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+.award h3 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 8px; line-height: 1.2; }
+.award p { color: var(--dim); font-size: 14px; }
+
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.skills .pane { padding: 22px; gap: 0; }
+.skills .wide { grid-column: 1 / -1; }
+.skills h3 { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+.skills h3 + .chips, .skills h3 + .meter-row { margin-top: 0; }
+.skills .chips + h3 { margin-top: 24px; }
+.meter-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(237, 230, 216, .08); }
+.meter-row:last-child { border-bottom: 0; }
+.meter-row b { font-weight: 500; font-size: 16px; }
+.meter-row span { font-size: 13px; color: var(--dim); }
+.meter { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.meter i { height: 4px; border-radius: 2px; background: rgba(237, 230, 216, .1); position: relative; overflow: hidden; transform: skewX(-30deg); }
+.meter i.on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #FF8A00, #FFC247); transform-origin: left; }
+/* the meters heat up from the left, one segment after another, as the group arrives */
+.reveal-on .meter i.on::after { transform: scaleX(0); transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal-on .is-in .meter i.on::after { transform: scaleX(1); }
+.reveal-on .is-in .meter i:nth-child(2)::after { transition-delay: .18s; }
+.reveal-on .is-in .meter i:nth-child(3)::after { transition-delay: .36s; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 7px 13px; border-radius: 999px; font-size: 13px; color: var(--cream); background: rgba(237, 230, 216, .05); box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .14); }
+.note { margin-top: 14px; color: var(--dim); font-size: 13px; }
+
+.langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.langs .pane b { font-size: 20px; font-weight: 600; }
+.langs .pane span { color: var(--dim); }
+
+@media (max-width: 1100px) { .contact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-row .pane { min-width: 0; } }
+@media (max-width: 900px) {
+  .cv-body { grid-template-columns: 1fr; }
+  .rail { display: none; }
+  .awards, .skills { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cv-hero { padding-top: 104px; }
+  .contact-row { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 1fr; gap: 6px; }
+  .langs { grid-template-columns: 1fr; }
+}
+
+/* ---------- Printing the page gives a clean paper résumé ---------- */
+@media print {
+  .nav, .menu, .rail, .contact, .toast, .motion-bar, .viewer, .award .gm, .meter { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+  .cv-hero { padding: 0 0 12pt; }
+  .cv-hero::before { display: none; }
+  .cv-name { font-size: 40pt; color: #111; }
+  .cv-name .gold { color: #111; }
+  .roles li { box-shadow: inset 0 0 0 1px #bbb; background: none; padding: 2pt 8pt; font-size: 10pt; }
+  .pane, .gframe { background: none !important; box-shadow: none !important; padding: 0 !important; }
+  .contact-row a, .item .when, .award .yr, .kicker b, .cv-sec > h2 .n { color: #111 !important; }
+  .cv-body { display: block; padding: 0; }
+  .cv-sec { padding: 12pt 0; border-color: #ccc; break-inside: avoid; }
+  .summary, .summary strong, .item li, .item p, .item h3 small, .meter-row span, .award p, .langs .pane span, .chips li, .note, .kicker { color: #333 !important; }
+  .chips li { box-shadow: inset 0 0 0 1px #bbb; }
+  .reveal-on [data-rise], .reveal-on [data-in], .reveal-on .kicker[data-rise] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .reveal-on [data-heat] .ln > span, .reveal-on [data-heat] .gold { background: none !important; color: #111 !important; transform: none !important; }
+}
+
+/* Doomsday season (colours follow the drifting heat colours in forge2.css) */
+html.season .rail a.is-active i { background: linear-gradient(90deg, var(--t-deep), var(--t-ember) 40%, var(--t-gold) 80%, var(--t-pale)); }
+html.season .meter i.on::after { background: linear-gradient(90deg, var(--t-ember), var(--t-gold)); }
+</style>
 </head>
 <body>
-<!-- shared:top resume -->
-<a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-<!-- /shared:top -->
-
-<!-- shared:mark resume -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="heatG" gradientUnits="userSpaceOnUse" x1="2750" y1="80" x2="250" y2="2420">
-      <stop offset="0" stop-color="#FFE7A6"/><stop offset=".32" stop-color="#FFC247"/><stop offset=".62" stop-color="#FF8A00"/><stop offset=".86" stop-color="#7A3510"/><stop offset="1" stop-color="#2B2B2B"/>
-    </linearGradient>
-    <path id="mark-path" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/>
-    <symbol id="mark-solid" viewBox="0 0 2962 2488"><use href="#mark-path" fill="url(#heatG)"/></symbol>
-  </defs>
-</svg>
-<!-- /shared:mark -->
 
 <!-- shared:nav resume -->
-<header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="FORGE Studio. Home">
-    <svg viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-solid"/></svg>
-    <span class="brand-word"><b>FORGE</b> <span>Studio.</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="index.html">Home</a>
-    <a href="index.html#work">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="resume.html" class="is-active" aria-current="page">Resume</a>
-  </nav>
-  <div class="nav-right">
-  <span class="nav-sound" data-sound-slot></span>
-  <button class="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode">
-    <span class="ts-knob" aria-hidden="true"></span>
-    <svg class="ts-ico ts-flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.3 1.2c.4 2.6 3.5 4 3.5 7.6a3.8 3.8 0 0 1-7.6 0c0-1.6.7-2.7 1.6-3.6.1 1.1.6 1.8 1.3 2.1-.2-2.3.2-4.3 1.2-6.1Z"/></svg>
-    <svg class="ts-ico ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.3v1.9M8 12.8v1.9M1.3 8h1.9M12.8 8h1.9M3.3 3.3l1.3 1.3M11.4 11.4l1.3 1.3M3.300 12.7l1.3-1.3M11.4 4.600l1.3-1.3"/></svg>
-  </button>
-  <a class="nav-status" href="files/Thinura-Anjana-Resume-2026.pdf" download>Download PDF ↓</a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="mb-bar"></span><span class="mb-bar"></span><span class="mb-spark" aria-hidden="true"></span></button>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="files/Thinura-Anjana-Resume-2026.pdf" download>PDF <span aria-hidden="true">↓</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
   </div>
 </header>
 <!-- /shared:nav -->
 
 <!-- shared:menu resume -->
-<div class="menu" id="menu">
-  <div class="menu-heat" aria-hidden="true"></div>
-  <div class="menu-panel">
-    <svg class="menu-mark" viewBox="0 0 2962 2488" aria-hidden="true"><use href="#mark-path"/></svg>
-    <ul>
-      <li><a href="index.html"><span>01</span><b>Home</b></a></li>
-      <li><a href="index.html#work"><span>02</span><b>Work</b></a></li>
-      <li><a href="index.html#about"><span>03</span><b>About</b></a></li>
-      <li><a href="files/Thinura-Anjana-Resume-2026.pdf" download><span>04</span><b>Resume PDF</b></a></li>
-      <li><a href="#contact"><span>05</span><b>Contact</b></a></li>
-    </ul>
-    <div class="menu-foot">
-      <a data-mail data-mail-text href="#contact">Email</a>
-      <span><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a> · <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a> · <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a></span>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="index.html#work" style="--i:0">Work</a>
+    <a href="index.html#archive" style="--i:1">Archive</a>
+    <a href="index.html#about" style="--i:2">About</a>
+    <a href="#contact" style="--i:3">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
     </div>
   </div>
 </div>
 <!-- /shared:menu -->
 
 <main id="main">
-  <section class="cv-hero">
-    <svg class="cv-hero-mark" viewBox="0 0 2962 2488" aria-hidden="true">
-      <path class="cv-shard" data-from="700,-500,10" d="M2962,267L2499,0L1038,392L771,854L1234,1121L2695,729Z" fill="url(#heatG)"/>
-      <path class="cv-shard" data-from="-900,100,-8" d="M1234,1121L504,1317L0,2190L53,2220L2160,1656L2427,1193L1964,925Z" fill="url(#heatG)"/>
-      <path class="cv-shard" data-from="-400,700,12" d="M53,2220L516,2488L1162,2314L1430,1851Z" fill="url(#heatG)"/>
-    </svg>
-    <div class="wrap" style="position:relative">
-      <span class="label" data-reveal>Curriculum vitae <b>/</b> 2026</span>
-      <h1 class="display" data-lines style="margin-top:24px">Thinura<br>Anjana<span class="gold">.</span></h1>
-      <ul class="cv-role" data-reveal-group>
-        <li data-reveal-item>Marketing Executive</li>
-        <li data-reveal-item>Creative Designer</li>
-        <li data-reveal-item>MIS Undergraduate</li>
+  <section class="cv-hero" aria-labelledby="cv-h">
+    <div class="wrap">
+      <span class="kicker" data-rise>Curriculum vitae <b>/</b> 2026</span>
+      <h1 class="cv-name" id="cv-h" data-heat>Thinura<br>Anjana<span class="gold">.</span></h1>
+      <ul class="roles">
+        <li data-rise style="--i:1">Marketing Executive</li>
+        <li data-rise style="--i:2">Creative Designer</li>
+        <li data-rise style="--i:3">MIS Undergraduate</li>
       </ul>
-      <div class="cv-contact" data-reveal-group>
-        <div data-reveal-item><span class="label">Now</span><b>Marketing Executive, Jeewa Education</b></div>
-        <div data-reveal-item><span class="label">Studio</span><b>FORGE Studio, since 2020</b></div>
-        <div data-reveal-item><span class="label">Email</span><a data-mail data-mail-text href="#contact">Email</a></div>
-        <div data-reveal-item><span class="label">Phone</span><a data-tel href="#contact">Phone on request</a></div>
+      <div class="contact-row">
+        <div class="pane" data-rise style="--i:4"><span class="kicker">Now</span><b>Marketing Executive, Jeewa Education</b></div>
+        <div class="pane" data-rise style="--i:5"><span class="kicker">Studio</span><b>FORGE Studio, since 2020</b></div>
+        <div class="pane" data-rise style="--i:6"><span class="kicker">Email</span><a data-mail data-mail-text href="#contact">Email</a></div>
+        <div class="pane" data-rise style="--i:7"><span class="kicker">Phone</span><a data-tel href="#contact">Phone on request</a></div>
       </div>
     </div>
   </section>
 
   <div class="wrap cv-body">
-    <aside class="cv-rail" aria-label="Resume sections">
+    <aside class="rail" aria-label="Résumé sections">
       <a href="#summary"><i></i>Summary</a>
       <a href="#experience"><i></i>Experience</a>
       <a href="#leadership"><i></i>Leadership</a>
@@ -141,41 +224,37 @@
       <a href="#education"><i></i>Education</a>
       <a href="#certifications"><i></i>Certifications</a>
       <a href="#languages"><i></i>Languages</a>
-      <a class="btn" href="files/Thinura-Anjana-Resume-2026.pdf" download data-magnetic>Download PDF ↓</a>
+      <a class="btn primary glass-gold" href="files/Thinura-Anjana-Resume-2026.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
     </aside>
 
     <div class="cv-main">
-      <section class="cv-sec" id="summary">
-        <h2><span>01</span>Summary</h2>
-        <p class="cv-summary" data-reveal><strong>BBA undergraduate specialising in Management Information Systems</strong>, with client design work and an independent practice since 2020. Currently <strong>Marketing Executive at Jeewa Education</strong>. Experienced in independent event campaign design and Figma prototyping, with interests in creative marketing, UI/UX and applying business analysis to digital experiences.</p>
+      <section class="cv-sec" id="summary" aria-labelledby="s1">
+        <h2 id="s1" data-heat><span class="n">01</span>Summary</h2>
+        <p class="summary" data-rise><strong>BBA undergraduate specialising in Management Information Systems</strong>, with client design work and an independent practice since 2020. Currently <strong>Marketing Executive at Jeewa Education</strong>. Experienced in independent event campaign design and Figma prototyping, with interests in creative marketing, UI/UX and applying business analysis to digital experiences.</p>
       </section>
 
-      <section class="cv-sec" id="experience">
-        <h2><span>02</span>Work experience</h2>
-        <div class="cv-item" data-reveal>
+      <section class="cv-sec" id="experience" aria-labelledby="s2">
+        <h2 id="s2" data-heat><span class="n">02</span>Work experience</h2>
+        <div class="item" data-rise>
           <span class="when">Aug 2026 to now</span>
           <div>
             <h3>Marketing Executive<small>Jeewa Education</small></h3>
-            <ul>
-              <li>Support website content and usability improvements, and develop digital campaign materials that communicate information clearly and keep the brand consistent.</li>
-            </ul>
+            <ul><li>Support website content and usability improvements, and develop digital campaign materials that communicate information clearly and keep the brand consistent.</li></ul>
           </div>
         </div>
-        <div class="cv-item" data-reveal>
+        <div class="item" data-rise>
           <span class="when">2020 to now</span>
           <div>
             <h3>Freelance Graphic Designer<small>FORGE Studio, formerly Master Creations</small></h3>
-            <ul>
-              <li>Client design work and an independent design practice, including poster design, photo composition and visual branding.</li>
-            </ul>
-            <a class="link-u" href="index.html#work">See the studio's work →</a>
+            <ul><li>Client design work and an independent design practice, including poster design, photo composition and visual branding.</li></ul>
+            <a class="more" href="index.html#work">See the studio's work →</a>
           </div>
         </div>
       </section>
 
-      <section class="cv-sec" id="leadership">
-        <h2><span>03</span>Leadership</h2>
-        <div class="cv-item" data-reveal>
+      <section class="cv-sec" id="leadership" aria-labelledby="s3">
+        <h2 id="s3" data-heat><span class="n">03</span>Leadership</h2>
+        <div class="item" data-rise>
           <span class="when">Mar 2026 to now</span>
           <div>
             <h3>Co-Editor<small>SLIIT Business School Student Community</small></h3>
@@ -187,180 +266,142 @@
         </div>
       </section>
 
-      <section class="cv-sec" id="recognition">
-        <h2><span>04</span>Awards &amp; recognition</h2>
-        <div class="cv-awards" data-reveal-group>
-          <article class="cv-award" data-reveal-item>
-            <img src="assets/img/vijayism/indian-tv-recognition-cover.webp" width="1800" height="1013" alt="Thanthi TV broadcast showing the 30 Years of Vijayism poster" loading="lazy">
-            <div>
-              <span class="yr">2022 · Thanthi TV</span>
-              <h3>30 Years of Vijayism, featured on Indian television</h3>
-              <p>Original tribute artwork featured on Thanthi TV in the actor's anniversary coverage.</p>
-            </div>
+      <section class="cv-sec" id="recognition" aria-labelledby="s4">
+        <h2 id="s4" data-heat><span class="n">04</span>Awards &amp; recognition</h2>
+        <div class="awards">
+          <article class="gframe award" data-in style="--i:0">
+            <div class="gm" data-zoom data-title="Thanthi TV broadcast"><img src="assets/img/vijayism/indian-tv-recognition-cover.webp" width="1800" height="1013" alt="Thanthi TV broadcast showing the 30 Years of Vijayism poster" loading="lazy" decoding="async"></div>
+            <div class="txt"><span class="yr">2022 · Thanthi TV</span><h3>30 Years of Vijayism, featured on Indian television</h3><p>Original tribute artwork featured on Thanthi TV in the actor's anniversary coverage.</p></div>
           </article>
-          <article class="cv-award" data-reveal-item>
-            <img src="assets/img/rolex/rolex-process-board.webp" width="1800" height="1280" alt="Rolex Day-Date 40 process board" loading="lazy">
-            <div>
-              <span class="yr">2022 · 1st of 200</span>
-              <h3>First place, Academy of Graphics competition</h3>
-              <p>An illustrative study of a Rolex Day-Date 40 watch, ranked first of 200 entries.</p>
-            </div>
+          <article class="gframe award" data-in style="--i:1">
+            <div class="gm" data-zoom data-title="Rolex Day-Date 40 process board"><img src="assets/img/rolex/rolex-process-board-900.webp" width="900" height="640" alt="Rolex Day-Date 40 process board" loading="lazy" decoding="async"></div>
+            <div class="txt"><span class="yr">2022 · 1st of 200</span><h3>First place, Academy of Graphics competition</h3><p>An illustrative study of a Rolex Day-Date 40 watch, ranked first of 200 entries.</p></div>
           </article>
         </div>
       </section>
 
-      <section class="cv-sec" id="skills">
-        <h2><span>05</span>Skills</h2>
-        <div class="skill-groups">
-          <div class="skill-group" data-reveal>
+      <section class="cv-sec" id="skills" aria-labelledby="s5">
+        <h2 id="s5" data-heat><span class="n">05</span>Skills</h2>
+        <div class="skills">
+          <div class="pane" data-rise style="--i:0">
             <h3>Design tools</h3>
             <div class="meter-row"><b>Adobe Photoshop</b><span>Advanced</span><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
             <div class="meter-row"><b>Figma</b><span>Intermediate</span><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div></div>
             <div class="meter-row"><b>Adobe Illustrator</b><span>Intermediate</span><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div></div>
           </div>
-          <div class="skill-group" data-reveal>
+          <div class="pane" data-rise style="--i:1">
             <h3>Creative skills</h3>
-            <ul class="chips">
-              <li>Campaign design</li><li>Poster design</li><li>Photo composition</li>
-              <li>Branding</li><li>Typography</li><li>Interactive prototyping</li>
-            </ul>
-            <h3 style="margin-top:28px">Technical foundations</h3>
-            <ul class="chips">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>MySQL</li>
-            </ul>
-            <p class="skill-note">Coursework-based knowledge, plus AI-assisted website development.</p>
+            <ul class="chips"><li>Campaign design</li><li>Poster design</li><li>Photo composition</li><li>Branding</li><li>Typography</li><li>Interactive prototyping</li></ul>
+            <h3>Technical foundations</h3>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MySQL</li></ul>
+            <p class="note">Coursework-based knowledge, plus AI-assisted website development.</p>
           </div>
-          <div class="skill-group" data-reveal style="grid-column:1/-1">
+          <div class="pane wide" data-rise style="--i:2">
             <h3>Professional strengths</h3>
-            <ul class="chips">
-              <li>Visual communication</li><li>Attention to detail</li><li>Independent project delivery</li><li>Team collaboration</li>
-            </ul>
+            <ul class="chips"><li>Visual communication</li><li>Attention to detail</li><li>Independent project delivery</li><li>Team collaboration</li></ul>
           </div>
         </div>
       </section>
 
-      <section class="cv-sec" id="projects">
-        <h2><span>06</span>Selected projects</h2>
-        <div class="cv-item" data-reveal>
+      <section class="cv-sec" id="projects" aria-labelledby="s6">
+        <h2 id="s6" data-heat><span class="n">06</span>Selected projects</h2>
+        <div class="item" data-rise>
           <span class="when">University</span>
-          <div>
-            <h3>Front-end website project<small>HTML · CSS · JavaScript</small></h3>
-            <ul><li>Created a multi-page website with interactive navigation, graded 17/20 (85%) in the course assessment.</li></ul>
-          </div>
+          <div><h3>Front-end website project<small>HTML · CSS · JavaScript</small></h3><ul><li>Created a multi-page website with interactive navigation, graded 17/20 (85%) in the course assessment.</li></ul></div>
         </div>
-        <div class="cv-item" data-reveal>
+        <div class="item" data-rise>
           <span class="when">University</span>
-          <div>
-            <h3>UI/UX prototype project<small>Figma · group project</small></h3>
-            <ul><li>Completed the research and end-to-end Figma design, producing an interactive prototype with over 20 connected screens.</li></ul>
-          </div>
+          <div><h3>UI/UX prototype project<small>Figma · group project</small></h3><ul><li>Completed the research and end-to-end Figma design, producing an interactive prototype with over 20 connected screens.</li></ul></div>
         </div>
-        <div class="cv-item" data-reveal>
+        <div class="item" data-rise>
           <span class="when">Personal</span>
           <div>
             <h3>FORGE Studio portfolio website<small>AI-assisted development</small></h3>
             <ul><li>Built and published forgestudio.web.lk with AI-assisted development tools to showcase design and UI/UX work.</li></ul>
-            <a class="link-u" href="index.html">You're on it →</a>
+            <a class="more" href="index.html">You're on it →</a>
           </div>
         </div>
-        <div class="cv-item" data-reveal>
+        <div class="item" data-rise>
           <span class="when">Case studies</span>
           <div>
             <h3>Portfolio write-ups<small>Full process for each project</small></h3>
             <ul>
-              <li><a class="link-u" href="joey-mobile-case-study.html">Joey Clothing, mobile UX redesign</a></li>
-              <li><a class="link-u" href="seylune-frontend-case-study.html">Seylune, luxury fashion store</a></li>
-              <li><a class="link-u" href="vijayism-piece.html">30 Years of Vijayism, tribute portrait</a></li>
-              <li><a class="link-u" href="avengers-process.html">Avengers: Doomsday, poster process</a></li>
-              <li><a class="link-u" href="rolex-design.html">Rolex Day-Date 40, award-winning study</a></li>
-              <li><a class="link-u" href="forge-identity.html">FORGE Studio, brand identity</a></li>
+              <li><a href="joey-mobile-case-study.html">Joey Clothing, mobile UX redesign</a></li>
+              <li><a href="seylune-frontend-case-study.html">Seylune, luxury fashion store</a></li>
+              <li><a href="vijayism-piece.html">30 Years of Vijayism, tribute portrait</a></li>
+              <li><a href="avengers-process.html">Avengers: Doomsday, poster process</a></li>
+              <li><a href="rolex-design.html">Rolex Day-Date 40, award-winning study</a></li>
+              <li><a href="forge-identity.html">FORGE Studio, brand identity</a></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="cv-sec" id="education">
-        <h2><span>07</span>Education</h2>
-        <div class="cv-item" data-reveal>
-          <span class="when">Expected 2028</span>
-          <div><h3>BBA (Hons) specialising in Management Information Systems<small>SLIIT</small></h3></div>
-        </div>
-        <div class="cv-item" data-reveal>
-          <span class="when">2022</span>
-          <div><h3>G.C.E. Advanced Level, Commerce stream<small>Prince of Wales College, Moratuwa</small></h3></div>
-        </div>
-        <div class="cv-item" data-reveal>
-          <span class="when">2019</span>
-          <div>
-            <h3>G.C.E. Ordinary Level<small>Prince of Wales College, Moratuwa</small></h3>
-            <p>A passes in Mathematics and Commerce.</p>
-          </div>
-        </div>
+      <section class="cv-sec" id="education" aria-labelledby="s7">
+        <h2 id="s7" data-heat><span class="n">07</span>Education</h2>
+        <div class="item" data-rise><span class="when">Expected 2028</span><div><h3>BBA (Hons) specialising in Management Information Systems<small>SLIIT</small></h3></div></div>
+        <div class="item" data-rise><span class="when">2022</span><div><h3>G.C.E. Advanced Level, Commerce stream<small>Prince of Wales College, Moratuwa</small></h3></div></div>
+        <div class="item" data-rise><span class="when">2019</span><div><h3>G.C.E. Ordinary Level<small>Prince of Wales College, Moratuwa</small></h3><p>A passes in Mathematics and Commerce.</p></div></div>
       </section>
 
-      <section class="cv-sec" id="certifications">
-        <h2><span>08</span>Certifications</h2>
-        <div class="cv-item" data-reveal>
-          <span class="when">2023</span>
-          <div><h3>Advanced Photoshop Course<small>Mastor.lk</small></h3></div>
-        </div>
-        <div class="cv-item" data-reveal>
-          <span class="when">2021</span>
-          <div><h3>Photoshop and Illustrator Advanced Course<small>Academy of Graphics</small></h3></div>
-        </div>
+      <section class="cv-sec" id="certifications" aria-labelledby="s8">
+        <h2 id="s8" data-heat><span class="n">08</span>Certifications</h2>
+        <div class="item" data-rise><span class="when">2023</span><div><h3>Advanced Photoshop Course<small>Mastor.lk</small></h3></div></div>
+        <div class="item" data-rise><span class="when">2021</span><div><h3>Photoshop and Illustrator Advanced Course<small>Academy of Graphics</small></h3></div></div>
       </section>
 
-      <section class="cv-sec" id="languages">
-        <h2><span>09</span>Languages</h2>
-        <div class="lang" data-reveal-group>
-          <div data-reveal-item><b>Sinhala</b><span>Native</span></div>
-          <div data-reveal-item><b>English</b><span>Intermediate</span></div>
-          <div data-reveal-item><b>Tamil</b><span>Basic</span></div>
+      <section class="cv-sec" id="languages" aria-labelledby="s9">
+        <h2 id="s9" data-heat><span class="n">09</span>Languages</h2>
+        <div class="langs">
+          <div class="pane" data-rise style="--i:0"><b>Sinhala</b><span>Native</span></div>
+          <div class="pane" data-rise style="--i:1"><b>English</b><span>Intermediate</span></div>
+          <div class="pane" data-rise style="--i:2"><b>Tamil</b><span>Basic</span></div>
         </div>
-        <p class="skill-note" style="margin-top:28px">References available on request.</p>
+        <p class="note" style="margin-top:24px">References available on request.</p>
       </section>
     </div>
   </div>
+
+<!-- shared:contact resume -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#main">Back to the top ↑</a></div>
+    </div>
+  </footer>
+<!-- /shared:contact -->
 </main>
 
-<footer class="quench" id="contact">
-  <div class="wrap">
-    <div class="quench-head">
-      <span class="label" data-reveal>Next step</span>
-      <h2 class="display" data-lines>Want it<br>on paper?</h2>
-      <p class="lede" data-reveal>The PDF is print-ready. Or skip the paperwork and start a conversation.</p>
-      <div class="ignite-actions" data-reveal>
-        <a class="btn" href="files/Thinura-Anjana-Resume-2026.pdf" download data-magnetic>Download PDF ↓</a>
-        <a class="btn ghost" data-mail href="#contact" data-magnetic>Email me</a>
-        <button class="copy-btn" type="button" data-copy-email>Copy email</button>
-      </div>
-    </div>
-<!-- shared:footer-links resume -->
-    <div class="quench-cols">
-      <div><h3>FORGE Studio</h3><p>The design studio of Thinura Anjana. Cinematic posters, brand identity, campaigns and UI/UX, made in Sri Lanka.</p></div>
-      <div><h3>Pages</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#work">Selected work</a></li><li><a href="index.html#about">About</a></li></ul></div>
-      <div><h3>Elsewhere</h3><ul><li><a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X (Twitter) ↗</a></li><li><a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
-      <div><h3>Direct</h3><ul><li><a data-mail href="#contact">Email</a></li><li><a data-tel href="#contact">Phone on request</a></li><li>Sri Lanka</li></ul></div>
-    </div>
-<!-- /shared:footer-links -->
-  </div>
-<!-- shared:footer-end resume -->
-  <div class="foot-mark" aria-hidden="true"><span class="foot-word wrap">FORGE</span></div>
-  <div class="wrap foot-bottom">
-    <span>© <span data-year>2026</span> FORGE Studio · Thinura Anjana</span>
-    <a href="index.html" class="link-u">Back to the studio ↑</a>
-  </div>
-<!-- /shared:footer-end -->
-</footer>
+<p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts resume -->
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/forge-sound.js?v=20261115a" defer></script>
-<script src="assets/js/forge.js?v=20261115a" defer></script>
-<script src="assets/js/forge-fx.js?v=20261115a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261115a" defer></script>
+<script src="assets/js/site.js?v=20261130a"></script>
+<script src="assets/js/forge-motion.js?v=20261130a" defer></script>
 <!-- /shared:scripts -->
+<script>
+/* The section list: the marker follows the section in the middle of the screen */
+(() => {
+  const links = [...document.querySelectorAll('.rail a[href^="#"]')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((en) => en.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.cv-sec[id]').forEach((s) => io.observe(s));
+})();
+</script>
 </body>
 </html>

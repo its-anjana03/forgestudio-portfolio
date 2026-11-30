@@ -63,8 +63,10 @@ const wall = WALL.map((col) => {
 let index = read('index.html');
 const nl = index.includes('\r\n') ? '\r\n' : '\n';
 const wallRe = /( {2}<div class="ignite-wall" id="archive"[^>]*>\r?\n)[\s\S]*?(\r?\n {2}<\/div>\r?\n {2}<div class="ignite-shade")/;
-if (!wallRe.test(index)) throw new Error('Could not find the poster wall in index.html');
-const nextIndex = index.replace(wallRe, (all, open, close) => open + wall.replace(/\n/g, nl) + close);
+// Since 2026-11-30 the home page shows its archive as two hand-written rows of posters (section "The archive" in
+// index.html), not the generated wall, so there may be no wall to rewrite; the catalogue below is still refreshed.
+const hasWall = wallRe.test(index);
+const nextIndex = hasWall ? index.replace(wallRe, (all, open, close) => open + wall.replace(/\n/g, nl) + close) : index;
 const wallChanged = nextIndex !== index;
 if (wallChanged) fs.writeFileSync(path.join(ROOT, 'index.html'), nextIndex);
 
@@ -113,7 +115,7 @@ const total = POSTERS.length + ['film', 'events', 'concepts', 'social', 'print']
 
 const catalogue = {
   about: 'Machine-readable catalogue of FORGE Studio, the design practice of Thinura Anjana. Built from the site by tools/build-catalogue.js. A plain-language summary is at ' + SITE + 'llms.txt',
-  studio: { name: 'FORGE Studio', designer: 'Thinura Anjana', url: SITE, email: 'anjanathinura07 at gmail dot com' },
+  studio: { name: 'FORGE Studio', designer: 'Thinura Anjana', url: SITE, email: 'forgestudio.lk at gmail dot com' },
   notes: [
     'Movie posters are personal tribute and concept work, not official studio artwork. Film titles and characters belong to their owners.',
     'Campaign and client work is shown with thanks to the organisers and clients named on each collection.',
@@ -129,5 +131,5 @@ const catalogue = {
 };
 fs.writeFileSync(path.join(ROOT, 'work.json'), JSON.stringify(catalogue, null, 1) + '\n');
 
-console.log(`Home archive: ${POSTERS.length} posters, wall ${wallChanged ? 'REWRITTEN in index.html' : 'already up to date'}.`);
+console.log(`Home archive: ${POSTERS.length} posters, wall ${!hasWall ? 'not used by the home page (skipped)' : wallChanged ? 'REWRITTEN in index.html' : 'already up to date'}.`);
 console.log(`work.json: ${caseStudies.length} case studies, ${POSTERS.length} home posters, ${total - POSTERS.length} Foundry pieces.`);
