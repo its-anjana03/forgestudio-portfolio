@@ -125,6 +125,8 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
   change `new Date(2026, 11, 25)` (Christmas starts) or `new Date(2027, 0, 2)` (Christmas ends) in
   `tools/shared/head.html` and in `404.html`, then run `node tools/shared.js`.
 - **Preview:** add `?season=doom`, `?season=xmas` or `?season=off` to any address (`?season=on` = Doomsday).
+- **The dots** behind every page (and the storm dots under Selected Work) sit at a little over half their old strength
+  since 1 December 2026, so cards and text read clearly in every look.
 - **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) in `site.css`, one set per
   theme; everything that glows follows them. The nav mark and the browser tab icon change to the season's glass mark.
 - **Doomsday on the home page:** the hero becomes the artwork `FORGE X DOOMSDAY` (Doom before the stained-glass mark),
@@ -140,8 +142,18 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
   claw drags a bright scratch across the glass; the hand gives the globe a small shake (turning about the foot of its
   base), the snow inside swirls and the bell catches the light; FORGE × KRAMPUS. lands. Afterwards the snow inside
   keeps turning, the glow breathes, flakes of three kinds and sizes (specks, crystals, big soft ones) drift past, and
-  now and then a glint runs along the scratch. Phones show the same artwork cropped round the globe at the top, above
-  the words. Below the hero the storm in the dots becomes snow.
+  now and then a glint runs along the scratch, and the bright middle band of the mark glows in a slow loop (a soft
+  light breathing over it, and a small hot light flowing along it and back). Phones and upright tablets show the same
+  artwork cropped round the globe at the top, sized to stay above the words; on narrower wide screens the scene slides
+  right until the globe clears the words. Below the hero the storm in the dots becomes snow.
+- **Snow on every page (Christmas only):** `site.js` adds a `.snowfall` layer that drops soft snow from just under the
+  nav: tiny specks, soft uneven flakes, small clumps and a few turning crystals of two designs, each with its own size,
+  speed and sway. It never catches clicks, and it is off for computers that ask for less motion.
+- **Going live:** the Christmas version waits on `preview` under the tag `xmas-2026`. The GitHub Action
+  `.github/workflows/christmas.yml` (on `main`) merges that tag into `main` on 24 December at 12:00 UTC (Doomsday keeps
+  running until each visitor's own midnight), switches the share picture to the Krampus scene at midnight in Sri Lanka
+  going into 25 December, and back to the FORGE picture at midnight going into 2 January. If anything changes on
+  `preview` before then, move the tag to the new commit (`git tag -f xmas-2026 && git push -f origin xmas-2026`).
 - In both seasons the hero's heat mark and dot lattice do not run, and everything rests while the hero is off screen.
 - **Share picture:** share pictures cannot change by date on their own. The home page's share tags point at
   `assets/img/season/og-doomsday.jpg`; on 25 December switch them to `assets/img/season/og-xmas.jpg` (the Krampus scene), and after
@@ -289,7 +301,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261201a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261201b`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");

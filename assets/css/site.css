@@ -290,6 +290,8 @@ html.viewer-open { overflow: hidden; }
 @keyframes pool-b { 0% { transform: translate3d(82vw, 66vh, 0) scale(1); } 50% { transform: translate3d(60vw, 22vh, 0) scale(.85); } 100% { transform: translate3d(88vw, 48vh, 0) scale(1.1); } }
 @keyframes pool-c { 0% { transform: translate3d(56vw, 14vh, 0) scale(1); } 50% { transform: translate3d(24vw, 84vh, 0) scale(1.2); } 100% { transform: translate3d(70vw, 90vh, 0) scale(.95); } }
 @media print { .plate { display: none; } }
+/* (2026-12-01) the whole plate a little quieter, so cards and text on top read clearly in every look and season */
+.plate { opacity: .55; }
 
 /* =============== The heat colours, and the seasons ===============
    Four tracked colours carry the site's heat: pale, gold, ember, deep. Normally they are the FORGE golds.
@@ -344,3 +346,21 @@ html.season .gm::before { background: radial-gradient(130% 95% at 50% 115%, colo
 html.season.is-green .brand .glass-mark { opacity: 1; }
 html.season.is-green .brand img:not(.glass-mark) { opacity: 0; transition: opacity 2.4s ease; }
 
+
+/* =============== Christmas season: snow on every page (made by site.js) ===============
+   It falls from just under the nav, over everything but quietly: small, see-through, and never in the way of a click. */
+.snowfall { position: fixed; left: 0; right: 0; top: 66px; bottom: 0; z-index: 9; pointer-events: none; overflow: hidden; }
+@media (max-width: 820px) { .snowfall { top: 58px; } }
+.snowfall i { position: absolute; top: -14px; opacity: 0; }   /* each flake's fall is started by site.js */
+.snowfall b { display: block; width: var(--s); height: var(--s); opacity: var(--o); }
+.fl-speck { border-radius: 50%; background: #FFFFFF; }
+.fl-soft { border-radius: 46% 54% 52% 48%; background: radial-gradient(ellipse 58% 50% at 46% 54%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, 0) 72%); }
+.fl-clump { border-radius: 50%;
+  background: radial-gradient(circle at 35% 40%, rgba(255, 255, 255, .95) 0 20%, transparent 33%), radial-gradient(circle at 64% 56%, rgba(255, 255, 255, .85) 0 18%, transparent 31%),
+              radial-gradient(circle at 46% 70%, rgba(255, 255, 255, .7) 0 14%, transparent 27%), radial-gradient(closest-side, rgba(255, 255, 255, .3), transparent); }
+.fl-crystal { animation: snow-spin var(--sp) linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M0-9l-2-2M0-9l2-2M0 9l-2 2M0 9l2 2M-7.8-4.5l-.3-2.8M-7.8-4.5l-2.5 1.2M7.8 4.5l.3 2.8M7.8 4.5l2.5-1.2M7.8-4.5l.3-2.8M7.8-4.5l2.5 1.2M-7.8 4.5l-.3 2.8M-7.8 4.5l-2.5-1.2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.fl-crystal.v2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='none' stroke='%23fff' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M0-5l-2.5-2M0-5l2.5-2M0 5l-2.5 2M0 5l2.5 2M-4.3-2.5l-.5-3.2M-4.3-2.5l-3 .9M4.3 2.5l.5 3.2M4.3 2.5l3-.9M4.3-2.5l.5-3.2M4.3-2.5l3 .9M-4.3 2.5l-.5 3.2M-4.3 2.5l-3-.9'/%3E%3Ccircle r='1.4' fill='%23fff' stroke='none'/%3E%3C/g%3E%3C/svg%3E"); }
+@keyframes snow-spin { to { transform: rotate(360deg); } }
+@media print { .snowfall { display: none; } }

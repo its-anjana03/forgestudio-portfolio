@@ -36,7 +36,7 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261201a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201b">
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 <!-- /shared:head -->
 <script type="application/ld+json">
@@ -399,6 +399,7 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(5, 6, 10, .7) 0%, rgba(5, 6, 10, .38) 30%, rgba(5, 6, 10, 0) 52%), linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0) 20%); }
 .xmas-art { position: absolute; left: var(--ax, 0); top: var(--ay, 0); width: var(--aw, 100%); height: var(--ah, 100%); }
 .xmas[data-art="phone"] .xmas-art { -webkit-mask: linear-gradient(180deg, #000 78%, transparent); mask: linear-gradient(180deg, #000 78%, transparent); }
+.xmas.is-shifted .xmas-art { -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); }
 .xmas-art > *, .k-held > * { position: absolute; display: block; }
 .k-base { left: 0; top: 0; width: 100%; height: 100%; }
 /* the hand and globe move as one, turning about the foot of the globe's base */
@@ -415,6 +416,13 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
 .k-shade { inset: 0; background: #020309; opacity: 0; }
 .k-core { left: 43.542%; top: 35.667%; width: 29.167%; height: 46.667%; mix-blend-mode: screen; opacity: .3; }
 .k-core img { width: 100%; height: 100%; }
+/* the bright middle band of the FORGE mark inside the globe (it runs on the mark's diagonal): a soft light that
+   breathes over it, and a small hot light that flows slowly along it and back */
+.k-band { left: 52.778%; top: 50.556%; width: 13.889%; height: 7.778%; transform: rotate(-43.5deg); mix-blend-mode: screen; }
+.k-band b, .k-band em { position: absolute; display: block; border-radius: 50%; }
+.k-band b { inset: 0; opacity: .2; background: radial-gradient(closest-side, rgba(255, 238, 180, .85), rgba(255, 176, 70, .4) 48%, rgba(255, 120, 30, 0)); }
+.k-band em { left: 50%; top: 50%; width: 34%; height: 150%; margin: -75% 0 0 -17%; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 252, 230, .95), rgba(255, 214, 120, .5) 45%, rgba(255, 150, 50, 0)); }
 .k-bell { left: 87.2%; top: 74.2%; width: 4.4%; aspect-ratio: 1; margin: -2.2% 0 0 -2.2%; border-radius: 50%; mix-blend-mode: screen; opacity: 0;
   background: radial-gradient(closest-side, rgba(255, 246, 220, .95), rgba(255, 194, 71, .45) 45%, transparent); }
 /* snow: specks, soft out-of-focus flakes and a few crystals, inside the globe and drifting past outside */
@@ -440,11 +448,12 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
 .has-motion .xmas.is-on .k-scratch .glint { animation: k-glint 13s ease-in-out calc(var(--dur) + 4s) infinite; }
 .has-motion .xmas.is-on .k-held { animation: k-shake var(--dur) linear both; }
 .has-motion .xmas.is-on .k-bell { animation: k-bell var(--dur) linear both; }
+.has-motion .xmas.is-on .k-band b { animation: k-band-breathe 4.2s ease-in-out calc(var(--dur) * .7) infinite alternate; }
+.has-motion .xmas.is-on .k-band em { animation: k-band-flow 7.5s ease-in-out calc(var(--dur) * .75) infinite; }
 .has-motion .xmas.is-on .k-globe .ring { animation: k-swirl 7s cubic-bezier(.12, .7, .2, 1) calc(var(--dur) * .58) both; }
 .has-motion .xmas.is-on .k-globe .ring.ccw { animation-name: k-swirl-ccw; }
 .has-motion .xmas.is-on .k-globe .turn { animation: k-turn var(--t) linear calc(var(--dur) * .58 + 7s) infinite; }
 .has-motion .xmas.is-on .k-globe .turn.ccw { animation-direction: reverse; }
-.has-motion .xmas.is-on .k-snow i { animation: k-fall var(--d) linear calc(var(--dur) * .3 + var(--dl)) infinite; }
 .xmas.is-away * { animation-play-state: paused !important; }
 @keyframes k-shade { 0%, 10% { opacity: 1; } 30% { opacity: .9; } 58% { opacity: .14; } 72%, 100% { opacity: 0; } }
 @keyframes k-core { 0%, 6% { opacity: 0; } 26% { opacity: 1; } 56% { opacity: .9; } 74%, 100% { opacity: 1; } }
@@ -456,7 +465,8 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
 @keyframes k-swirl { from { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(320deg) translateY(-3%); } to { transform: rotate(540deg) translateY(0); } }
 @keyframes k-swirl-ccw { from { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-280deg) translateY(-2%); } to { transform: rotate(-460deg) translateY(0); } }
 @keyframes k-turn { to { transform: rotate(360deg); } }
-@keyframes k-fall { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate3d(var(--sw), 55vh, 0); } 92% { opacity: 1; } 100% { transform: translate3d(var(--sb), 112vh, 0); opacity: 0; } }
+@keyframes k-band-breathe { from { opacity: .12; transform: scale(.94); } to { opacity: .55; transform: scale(1.05); } }
+@keyframes k-band-flow { 0% { transform: translate3d(-150%, 0, 0); opacity: 0; } 15% { opacity: .85; } 50% { transform: translate3d(150%, 0, 0); opacity: .85; } 62% { opacity: 0; } 100% { transform: translate3d(150%, 0, 0); opacity: 0; } }
 
 /* =============== The storm follows down, through the dots ===============
    Below the hero the storm carries on as the page's own dots: a layer cut on exactly the same dot lattice as the
@@ -483,6 +493,7 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
 .has-motion .storm-dots.storm-on .pst-ember { animation: pst-ember var(--d) linear var(--dl) infinite; }
 .storm-dots.is-scrolling .pst { animation-play-state: paused; }
 @media print { .storm-dots { display: none; } }
+.storm-dots { opacity: .6; }   /* (2026-12-01) quieter, so the cards on top read clearly */
 @keyframes pst-drift { from { transform: translate3d(-6%, 2vh, 0); } to { transform: translate3d(6%, -3vh, 0); } }
 @keyframes pst-ash { from { transform: translate3d(0, -3vh, 0); } to { transform: translate3d(-3%, 4vh, 0); } }
 @keyframes pst-ember { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: 1; } 80% { opacity: .7; } 100% { transform: translate3d(var(--dx), -86vh, 0); opacity: 0; } }
@@ -592,6 +603,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
         <div class="k-held">
           <img class="k-hand" alt="" width="1214" height="810" data-src="assets/img/season/krampus-hand.webp">
           <span class="k-globe"></span>
+          <span class="k-band"><b></b><em></em></span>
           <svg class="k-scratch" viewBox="0 0 1440 900" preserveAspectRatio="none"><path class="halo" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="cut" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="glint" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/></svg>
         </div>
         <span class="k-shade"></span>
@@ -609,19 +621,31 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
       if (!xm || !root.classList.contains('theme-xmas')) return;
       const art = xm.querySelector('.xmas-art'), RATIO = 1440 / 900, FX = .58, FY = .5, tall = matchMedia('(max-aspect-ratio: 4/5)');
       const fit = () => {
+        const copy = hero.querySelector('.copy');   // (the words come after this script in the page)
         const w = hero.clientWidth, h = hero.clientHeight;
-        let aw, ah, ax, ay;
-        if (tall.matches) {   // the globe about three quarters of the screen's width, near the top
-          aw = w * 2; ah = aw / RATIO; ax = w / 2 - aw * FX; ay = Math.max(40, h * .05) - ah * .08;
+        let aw, ah, ax, ay, shift = false;
+        if (tall.matches) {
+          // the globe near the top, as large as fits above the words (about half the screen's height on a phone, a
+          // little more on an upright tablet), so the words below always sit on the dark ground
+          aw = Math.min(w * 2, h * (w < 600 ? .5 : .58) * RATIO); ah = aw / RATIO; ax = w / 2 - aw * FX; ay = Math.max(40, h * .05) - ah * .08;
         } else {
           aw = w; ah = w / RATIO; if (ah < h) { ah = h; aw = h * RATIO; }
           ax = Math.min(0, Math.max(w - aw, w / 2 - aw * FX)); ay = Math.min(0, Math.max(h - ah, h / 2 - ah * FY));
+          // on narrower wide screens (tablets on their side, small laptops) the scene slides right until the globe
+          // clears the words; its left edge then fades into the dark
+          if (copy) {
+            const textRight = copy.getBoundingClientRect().right - hero.getBoundingClientRect().left + 28;
+            const globeLeft = ax + aw * (564 / 1440);
+            if (globeLeft < textRight) { ax += textRight - globeLeft; shift = ax > 0; }
+          }
         }
         xm.dataset.art = tall.matches ? 'phone' : 'desk';
+        xm.classList.toggle('is-shifted', shift);
         art.style.setProperty('--aw', aw + 'px'); art.style.setProperty('--ah', ah + 'px');
         art.style.setProperty('--ax', ax + 'px'); art.style.setProperty('--ay', ay + 'px');
       };
       fit(); new ResizeObserver(fit).observe(hero); tall.addEventListener('change', fit);
+      addEventListener('DOMContentLoaded', fit); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
       // snow of three kinds and sizes: inside the globe in turning rings (each ring swirls after the shake, then keeps
       // turning slowly), outside drifting down at three depths
       const r = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
@@ -646,11 +670,24 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
       const imgs = [...xm.querySelectorAll('img[data-src]')];
       imgs.forEach((i) => { i.src = i.dataset.src; });
       let started = false;
-      const start = () => { if (started) return; started = true; xm.classList.add('is-on'); hero.classList.add('season-on', 'xmas-on'); };
+      // the flakes outside the globe fall by the Web Animations API in plain numbers (stylesheet animations reading
+      // custom properties ran on the main thread)
+      let falls = [];
+      const fall = () => {
+        if (!root.classList.contains('has-motion')) return;
+        const lead = (parseFloat(getComputedStyle(art).getPropertyValue('--dur')) || 5) * 300;
+        falls = [...xm.querySelectorAll('.k-snow i')].map((el) => {
+          const cs = el.style, d = parseFloat(cs.getPropertyValue('--d')) * 1000, dl = parseFloat(cs.getPropertyValue('--dl')) * 1000;
+          const sw = cs.getPropertyValue('--sw').trim(), sb = cs.getPropertyValue('--sb').trim();
+          return el.animate([{ transform: 'translate3d(0, 0, 0)', opacity: 0 }, { opacity: 1, offset: .08 }, { transform: 'translate3d(' + sw + ', 55vh, 0)', offset: .5 },
+            { opacity: 1, offset: .92 }, { transform: 'translate3d(' + sb + ', 112vh, 0)', opacity: 0 }], { duration: d, delay: lead + dl, iterations: Infinity });
+        });
+      };
+      const start = () => { if (started) return; started = true; xm.classList.add('is-on'); hero.classList.add('season-on', 'xmas-on'); fall(); };
       Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(start);
       setTimeout(start, 3000);   // a slow connection still gets the scene, in whatever state it has loaded
       // the living scene rests while the hero is off screen
-      if ('IntersectionObserver' in window) new IntersectionObserver((en) => xm.classList.toggle('is-away', !en[0].isIntersecting)).observe(hero);
+      if ('IntersectionObserver' in window) new IntersectionObserver((en) => { const away = !en[0].isIntersecting; xm.classList.toggle('is-away', away); falls.forEach((a) => (away ? a.pause() : a.play())); }).observe(hero);
     })();
     </script>
     <div class="lattice" data-paper-shader aria-hidden="true"></div>
@@ -803,9 +840,9 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts home -->
-<script src="assets/js/site.js?v=20261201a"></script>
-<script src="assets/js/portrait-burn.js?v=20261201a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261201a" defer></script>
+<script src="assets/js/site.js?v=20261201b"></script>
+<script src="assets/js/portrait-burn.js?v=20261201b" defer></script>
+<script src="assets/js/forge-motion.js?v=20261201b" defer></script>
 <!-- /shared:scripts -->
 <script>
 /* The season title (FORGE × DOOMSDAY. or FORGE × KRAMPUS.) is sized to fit the title's width at any screen size */
