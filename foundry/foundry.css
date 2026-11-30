@@ -160,6 +160,28 @@ html.pm-open .top > * { pointer-events: none; }
   -webkit-user-drag: none; pointer-events: none;
 }
 .tile img.is-loaded { opacity: 1; }
+
+/* Poured in: while a picture travels, its frame is an empty mould. A line of molten metal rises inside it (a
+   slow ease that never quite reaches the top, so a slow connection still looks alive), the metal running from
+   white-hot at its surface down to the piece's own colour. When the picture lands, the mould fills, the piece
+   shows glowing hot and cools to its true colours. Everything moves by transform and opacity only, on pseudo
+   elements, so it costs the same on any computer. */
+.tile-img::before, .tile-img::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.tile-img::before { z-index: 0; opacity: 0; transform: translateY(100%);
+  background: linear-gradient(180deg, #fff3d6 0, #ffc65a 2px, #e8892a 6px, #9a3f14 22px, color-mix(in srgb, #5a2410 60%, var(--tone, #1b1917)) 60px, color-mix(in srgb, var(--tone, #1b1917) 45%, #0c0b0a) 55%); }
+.tile-img::after { z-index: 2; opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 232, 186, .9), rgba(255, 168, 70, .78) 45%, rgba(214, 92, 26, .7)); }
+.tile img { position: relative; z-index: 1; }
+.tile-img.is-pouring { background: #100f0d; box-shadow: inset 0 0 0 1px rgba(241, 235, 225, .08), 0 1px 1px rgba(0, 0, 0, .35), 0 18px 30px -18px rgba(0, 0, 0, .8); }
+.tile-img.is-pouring::before { opacity: 1; transform: translateY(18%); }
+.has-motion .tile-img.is-pouring::before { animation: tile-pour 6s cubic-bezier(.15, .7, .3, 1) both; }
+@keyframes tile-pour { from { transform: translateY(100%); } to { transform: translateY(18%); } }
+.tile-img.is-cast::before { opacity: 1; transform: translateY(0); transition: transform .35s var(--out); }
+.tile-img.is-cast img.is-loaded { transition: opacity .25s .2s, transform .9s var(--out); }
+.has-motion .tile-img.is-cast::after { animation: tile-cool 1.6s ease-out .3s both; }
+@keyframes tile-cool { 0% { opacity: .85; } 100% { opacity: 0; } }
+/* without motion: the mould shows half full and still, and the piece simply appears */
+html:not(.has-motion) .tile-img.is-pouring::before { transform: translateY(45%); }
 .tile-cap {
   position: absolute; left: 0; right: -40px; top: calc(100% + 12px);
   display: flex; flex-direction: column; gap: 2px;

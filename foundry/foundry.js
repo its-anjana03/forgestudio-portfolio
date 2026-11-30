@@ -167,7 +167,7 @@
     clearTimeout(C.swapT);
     setHover(null);
     plane.textContent = '';
-    C.tiles = [];
+    C.tiles = []; C.sc = '';
     if (!list.length) return;
     const { cw, gx, gy } = dims();
     const vw = C.vw = innerWidth, vh = C.vh = innerHeight;
@@ -177,38 +177,53 @@
     if (C.px === 0 && C.py === 0) list = leadToCentre(list, cw, gx, gy, K, minH);
     C.list = list;
     const cols = hang(list, cw, gx, gy, K, minH);
-    const frag = document.createDocumentFragment();
+    // Every tile is planned, but a tile is only made when it first comes near the screen: a slow computer then
+    // builds about thirty pieces at the start instead of the whole wall, and keeps far fewer layers alive.
     for (const col of cols) for (const p of col.tiles) {
-      const n = names(p.item);
-      const a = document.createElement('a');
-      a.className = 'tile' + (arrive ? '' : ' is-in');
-      a.href = hashFor(p.item.coll, p.item.i);
-      a.draggable = false;
-      a.style.width = cw + 'px'; a.style.height = p.h + 'px';
-      a.style.setProperty('--tone', p.item.tone);
-      if (p.dup) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
-      a.innerHTML = `<span class="tile-img"><img alt="${esc(p.item.alt)}" draggable="false" decoding="async"></span>`
-        + `<span class="tile-cap"><b>${esc(n.main)}</b><span>${esc(n.sub)}</span></span>`;
-      frag.appendChild(a);
-      C.tiles.push({ el: a, img: a.querySelector('img'), item: p.item, x: col.x, y: p.y, w: cw, h: p.h, H: col.h, f: col.f, ph: col.ph, vis: null, loaded: false, cx: 0, cy: 0 });
+      C.tiles.push({ el: null, img: null, p, item: p.item, x: col.x, y: p.y, w: cw, h: p.h, H: col.h, f: col.f, ph: col.ph, vis: null, loaded: false, cx: 0, cy: 0 });
     }
-    plane.appendChild(frag);
+    C.arriving = arrive;
     place();
+    C.arriving = false;
     if (arrive) {
-      const mx = vw / 2, my = vh / 2;
-      for (const t of C.tiles) if (t.vis) t.el.style.transitionDelay = Math.min(900, Math.hypot(t.cx + t.w / 2 - mx, t.cy + t.h / 2 - my) * .75) + 'ms';
+      const mx = vw / 2, my = vh / 2, made = C.tiles.filter(t => t.el);
+      for (const t of made) if (t.vis) t.el.style.transitionDelay = Math.min(900, Math.hypot(t.cx + t.w / 2 - mx, t.cy + t.h / 2 - my) * .75) + 'ms';
       void plane.offsetWidth;
-      for (const t of C.tiles) t.el.classList.add('is-in');
-      C.swapT = setTimeout(() => C.tiles.forEach(t => { t.el.style.transitionDelay = ''; }), 2000);
+      for (const t of made) t.el.classList.add('is-in');
+      C.swapT = setTimeout(() => made.forEach(t => { t.el.style.transitionDelay = ''; }), 2000);
     }
   }
 
+  function make(t) {
+    const p = t.p, n = names(p.item);
+    const a = document.createElement('a');
+    a.className = 'tile' + (C.arriving ? '' : ' is-in');
+    a.href = hashFor(p.item.coll, p.item.i);
+    a.draggable = false;
+    a.style.width = t.w + 'px'; a.style.height = t.h + 'px';
+    a.style.setProperty('--tone', p.item.tone);
+    if (p.dup) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+    a.innerHTML = `<span class="tile-img"><img alt="${esc(p.item.alt)}" draggable="false" decoding="async"></span>`
+      + `<span class="tile-cap"><b>${esc(n.main)}</b><span>${esc(n.sub)}</span></span>`;
+    plane.appendChild(a);
+    t.el = a; t.img = a.querySelector('img');
+  }
+
+  // While a picture travels, its frame is an empty mould that slowly fills with molten metal; when the picture
+  // lands the piece is cast: it shows glowing hot and cools to its own colours. A picture that is already
+  // there (from the cache) skips the pour and just shows.
   function load(t) {
     t.loaded = true;
-    const img = t.img;
-    img.onload = () => img.classList.add('is-loaded');
+    const img = t.img, box = img.parentNode;
+    const cast = quick => {
+      img.classList.add('is-loaded');
+      if (!quick) box.classList.add('is-cast');
+      box.classList.remove('is-pouring');
+    };
+    img.onload = () => cast(false);
     img.src = t.item.thumb;
-    if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
+    if (img.complete && img.naturalWidth) cast(true);
+    else box.classList.add('is-pouring');
   }
 
   function place() {
@@ -218,8 +233,9 @@
       const y = mod(t.y + t.ph + C.py * t.f, t.H) - 420;
       const vis = x < vw + m && x + t.w > -m && y < vh + m && y + t.h > -m;
       if (vis !== t.vis) {
+        if (vis && !t.el) make(t);
         t.vis = vis;
-        t.el.style.visibility = vis ? '' : 'hidden';
+        if (t.el) t.el.style.visibility = vis ? '' : 'hidden';
         if (vis && !t.loaded) load(t);
       }
       if (vis) {
@@ -240,7 +256,8 @@
     }
     const target = motion ? 1 - Math.min(.07, Math.hypot(C.vx, C.vy) * .0032) : 1;
     C.s += (target - C.s) * ease(.08);
-    plane.style.transform = `scale(${C.s.toFixed(4)})`;
+    const sc = `scale(${C.s.toFixed(4)})`;
+    if (sc !== C.sc) { C.sc = sc; plane.style.transform = sc; }
     place();
     // Tiles drift under a still mouse: keep the hover honest.
     if (fine && !C.drag && ++C.frame % 8 === 0 && M.inside) {
@@ -271,7 +288,7 @@
     if (on && dock.scrollWidth > dock.clientWidth) dock.scrollTo({ left: on.offsetLeft - (dock.clientWidth - on.offsetWidth) / 2, behavior: motion ? 'smooth' : 'auto' });
     const list = listFor(f);
     if (!C.tiles.length || !motion) { C.px = C.py = 0; build(list, arrive && motion); return; }
-    C.tiles.forEach(t => t.el.classList.add('is-out'));
+    C.tiles.forEach(t => t.el && t.el.classList.add('is-out'));
     clearTimeout(C.swapT);
     C.swapT = setTimeout(() => { C.px = C.py = 0; C.vx = C.vy = 0; build(list, true); }, 340);
   }
