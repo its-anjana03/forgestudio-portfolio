@@ -122,8 +122,8 @@ back to gold by itself.
   (and in `404.html`), then run `node tools/shared.js`.
 - **Preview:** add `?season=off` to any address to see the normal site, or `?season=on` to see the season after it ends.
 - **How it plays:** every page opens straight in the Doomsday greens. The home hero becomes the artwork
-   (Doom before the stained-glass mark), built from the PSD's layers into
-  : it opens in black, green lightning strikes twice behind the mark (each flash
+  `FORGE X DOOMSDAY` (Doom before the stained-glass mark), built from the PSD's layers into
+  `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice behind the mark (each flash
   shows the scene for a moment), the glass then lights from behind with Doom standing dark against it, and the world
   comes up around him as the title FORGE × DOOMSDAY. lands. Afterwards the glass breathes, a veil of atmosphere
   drifts and embers rise; all of it rests while the hero is off screen. The hero's heat and dot lattice do not run
