@@ -142,13 +142,19 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
   claw drags a bright scratch across the glass; the hand gives the globe a small shake (turning about the foot of its
   base), the snow inside swirls and the bell catches the light; FORGE × KRAMPUS. lands. Afterwards the snow inside
   keeps turning, the glow breathes, flakes of three kinds and sizes (specks, crystals, big soft ones) drift past, and
-  now and then a glint runs along the scratch, and the bright middle band of the mark glows in a slow loop (a soft
-  light breathing over it, and a small hot light flowing along it and back). Phones and upright tablets show the same
-  artwork cropped round the globe at the top, sized to stay above the words; on narrower wide screens the scene slides
-  right until the globe clears the words. Below the hero the storm in the dots becomes snow.
-- **Snow on every page (Christmas only):** `site.js` adds a `.snowfall` layer that drops soft snow from just under the
-  nav: tiny specks, soft uneven flakes, small clumps and a few turning crystals of two designs, each with its own size,
-  speed and sway. It never catches clicks, and it is off for computers that ask for less motion.
+  now and then a glint runs along the scratch, and the golden glass ribbon through the middle of the mark glows in a
+  slow loop: a warm light breathes in it, and a small hot light runs down it from top right to bottom left. Both stay
+  inside the gold glass only (`krampus-gold-mask.png`, the ribbon traced from the PSD). Below the hero the storm in the
+  dots becomes snow.
+- **Fitting the Krampus scene:** the script in `index.html` keeps the hand, the globe and the bell (a window of the
+  artwork, `WIN` in the script) fully on screen at every size. Phones and upright tablets show the artwork at the top,
+  scaled so the whole window fits the width and stays above the words. Wide screens keep the full-bleed scene when it
+  fits beside the words; otherwise it measures where the words end and slides (or, on narrow ones, shrinks) the scene
+  so the window sits in the space to their right, with soft faded edges.
+- **Snow on every page (Christmas only):** `assets/js/snow.js` (loaded on every page, the 404 and the Foundry) drops soft
+  snow from just under the nav: tiny specks, soft uneven flakes, small clumps and a few turning crystals of two designs,
+  each with its own size, speed and sway (38 flakes, 22 on phones). It never catches clicks, and it is off for computers
+  that ask for less motion. The Foundry's own head script turns on the Christmas look in the same dates.
 - **Going live:** the Christmas version waits on `preview` under the tag `xmas-2026`. The GitHub Action
   `.github/workflows/christmas.yml` (on `main`) merges that tag into `main` on 24 December at 12:00 UTC (Doomsday keeps
   running until each visitor's own midnight), switches the share picture to the Krampus scene at midnight in Sri Lanka
@@ -301,7 +307,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261201b`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261201c`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");

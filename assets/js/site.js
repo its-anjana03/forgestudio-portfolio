@@ -172,35 +172,3 @@ window.forgeTrack = (name, label) => {
   setTimeout(turn, wait);
 })();
 
-/* Christmas season: soft snow falls from just under the nav on every page. Four kinds, so no two look alike: tiny
-   sharp specks, soft uneven flakes, small clumps, and a few slowly turning crystals of two designs. Each falls at its
-   own size, speed and sway (transform and opacity only, plain numbers, so it all runs off the main thread). */
-(() => {
-  const root = document.documentElement;
-  if (!root.classList.contains('theme-xmas') || !root.classList.contains('has-motion')) return;
-  const r = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-  const N = innerWidth < 700 ? 22 : 38;
-  let h = '';
-  for (let i = 0; i < N; i++) {
-    const depth = r(i, 1);                                   // 0 = far (small, slow, faint), 1 = near (bigger, quicker, softer)
-    const k = r(i, 2), kind = k < .38 ? 'fl-speck' : k < .74 ? 'fl-soft' : k < .9 ? 'fl-clump' : (r(i, 3) < .5 ? 'fl-crystal' : 'fl-crystal v2');
-    const size = kind === 'fl-speck' ? 1.2 + depth * 1.8 : kind === 'fl-soft' ? 3 + depth * 6 : kind === 'fl-clump' ? 5 + depth * 5 : 6 + depth * 5;
-    const op = (kind === 'fl-soft' ? .45 : .6) + r(i, 4) * .3 - depth * .15;
-    const dur = 22 - depth * 11 + r(i, 5) * 4, sway = 18 + depth * 46;
-    const a = Math.round((r(i, 6) - .5) * 2 * sway), b = Math.round((r(i, 7) - .5) * 2 * sway), c = Math.round((r(i, 8) - .5) * 2 * sway), e = Math.round((r(i, 9) - .5) * 2 * sway);
-    h += '<i style="left:' + (r(i, 10) * 100).toFixed(1) + '%" data-f="' + [dur.toFixed(1), (r(i, 11) * dur).toFixed(1), a, b, c, e].join(',') + '">' +
-      '<b class="' + kind + '" style="--s:' + size.toFixed(1) + 'px;--o:' + Math.max(.25, Math.min(.9, op)).toFixed(2) + ';--sp:' + (9 + r(i, 12) * 12).toFixed(1) + 's"></b></i>';
-  }
-  const layer = document.createElement('div');
-  layer.className = 'snowfall'; layer.setAttribute('aria-hidden', 'true'); layer.innerHTML = h;
-  document.body.appendChild(layer);
-  // each flake's fall, in plain numbers (as stylesheet animations reading custom properties they ran on the main thread)
-  layer.querySelectorAll('i').forEach((el) => {
-    const [d, dl, a, b, c, e] = el.dataset.f.split(',').map(Number);
-    el.animate([
-      { transform: 'translate3d(0, 0, 0)', opacity: 0 }, { opacity: 1, offset: .06 },
-      { transform: 'translate3d(' + a + 'px, 25vh, 0)', offset: .25 }, { transform: 'translate3d(' + b + 'px, 50vh, 0)', offset: .5 },
-      { transform: 'translate3d(' + c + 'px, 75vh, 0)', offset: .75 }, { opacity: 1, offset: .94 },
-      { transform: 'translate3d(' + e + 'px, 102vh, 0)', opacity: 0 }], { duration: d * 1000, delay: -dl * 1000, iterations: Infinity, easing: 'ease-in-out' });
-  });
-})();

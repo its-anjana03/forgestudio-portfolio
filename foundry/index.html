@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/foundry.jpg">
 <link rel="icon" type="image/svg+xml" href="../assets/img/forge-mark.svg">
-<link rel="stylesheet" href="foundry.css?v=20261201b">
+<link rel="stylesheet" href="foundry.css?v=20261201c">
 <script>
   document.documentElement.classList.add('js');
   // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
@@ -25,6 +25,16 @@
   try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
   if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
   if (!calm || forced) document.documentElement.classList.add('has-motion');
+  // Christmas season, as on the rest of the site: 25 December to the end of 1 January on the visitor's own clock
+  // (?season=xmas / ?season=off to preview). The Foundry keeps its own look; it takes the ruby-glass tab icon and the snow.
+  (function () {
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
+    var xmas = now >= new Date(2026, 11, 25).getTime() && now < new Date(2027, 0, 2).getTime();
+    if (m) xmas = m[1] === 'xmas';
+    if (!xmas) return;
+    document.documentElement.classList.add('theme-xmas');
+    var icon = document.querySelector('link[rel="icon"]'); if (icon) { icon.type = 'image/png'; icon.href = '../assets/img/season/forge-xmas-icon-64.png'; }
+  })();
 </script>
 </head>
 <body>
@@ -105,9 +115,10 @@
 
 <div class="cur" aria-hidden="true"><span class="cur-ring"></span><span class="cur-label"></span></div>
 
-<script src="../assets/js/forge-sound.js?v=20261201b" defer></script>
-<script src="../assets/js/forge-motion.js?v=20261201b" defer></script>
-<script src="data.js?v=20261201b"></script>
-<script src="foundry.js?v=20261201b"></script>
+<script src="../assets/js/forge-sound.js?v=20261201c" defer></script>
+<script src="../assets/js/forge-motion.js?v=20261201c" defer></script>
+<script src="data.js?v=20261201c"></script>
+<script src="foundry.js?v=20261201c"></script>
+<script src="../assets/js/snow.js?v=20261201c" defer></script>
 </body>
 </html>
