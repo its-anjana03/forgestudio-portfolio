@@ -119,7 +119,7 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
 | Season | On | Look |
 |---|---|---|
 | **Doomsday** (Avengers: Doomsday, in cinemas 18 December) | until the end of 24 December 2026 | the green of the stained-glass mark |
-| **Christmas** (FORGE × XMAS: the Nutcracker, forged) | 25 December 2026 to the end of 1 January 2027 | FORGE gold over crimson heat, the ruby-glass mark |
+| **Christmas** (FORGE × KRAMPUS) | 25 December 2026 to the end of 1 January 2027 | FORGE gold over crimson heat, the ruby-glass mark |
 
 - **When:** each page's `<head>` script adds `season` plus `theme-doom` or `theme-xmas` to the page. To move a date,
   change `new Date(2026, 11, 25)` (Christmas starts) or `new Date(2027, 0, 2)` (Christmas ends) in
@@ -131,18 +131,20 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
   built from the PSD's layers into `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice
   behind the mark, the glass lights from behind with Doom standing dark against it, and the world comes up as the
   title FORGE × DOOMSDAY. lands. The storm then carries on below the hero, in the page's dots.
-- **Christmas on the home page:** the hero becomes the artwork `FORGE x XMAS` (a steel-and-gold Nutcracker before the
-  ruby stained-glass mark in a snowy forge yard), built from the two PSDs (`D:FORGE x XMAS.psd` 1440 x 900 and
-  `FORGE x XMAS 2.psd` 1024 x 1536 for tall phone screens) into `assets/img/season/xmas-*.webp`. It opens in the dark;
-  a hammer strikes three times, each strike a flash that shows the Nutcracker as a dark shape against the glass, which
-  heats more each time; on the third he is forged: he glows hot and cools to steel while the strike's sparks cool from
-  gold to white and fall as snow, and FORGE × CHRISTMAS. lands. Afterwards the glass breathes, fog drifts and snow falls;
-  below the hero the storm in the dots becomes snow. The sparks are started from the script with their distances in
-  pixels, so they run off the main thread (as stylesheet animations sized from the scene they slowed a slow computer
-  to about 10 frames a second).
+- **Christmas on the home page:** the hero becomes the artwork `FORGE x Krampus` (`D:FORGE x Krampus.psd`, 1440 x 900):
+  Krampus's clawed, shackled and belled hand holds a snow globe on a blacksmith's bench, with the ruby-glass FORGE mark
+  inside. Built from the PSD into `assets/img/season/krampus-*`: the workshop with its embers, glow and snow but no hand
+  (`krampus-base`, rebuilt from the PSD's layers), the hand and globe cut from the finished picture (`krampus-hand`),
+  the ruby glow (`krampus-core`) and a mask of the inside of the glass that leaves out the claws in front of it
+  (`krampus-globe-mask`). "The shake": it opens in the dark with only the ruby glow; moonlight comes up on the hand; a
+  claw drags a bright scratch across the glass; the hand gives the globe a small shake (turning about the foot of its
+  base), the snow inside swirls and the bell catches the light; FORGE × KRAMPUS. lands. Afterwards the snow inside
+  keeps turning, the glow breathes, flakes of three kinds and sizes (specks, crystals, big soft ones) drift past, and
+  now and then a glint runs along the scratch. Phones show the same artwork cropped round the globe at the top, above
+  the words. Below the hero the storm in the dots becomes snow.
 - In both seasons the hero's heat mark and dot lattice do not run, and everything rests while the hero is off screen.
 - **Share picture:** share pictures cannot change by date on their own. The home page's share tags point at
-  `assets/img/season/og-doomsday.jpg`; on 25 December switch them to `assets/img/season/og-xmas.jpg`, and after
+  `assets/img/season/og-doomsday.jpg`; on 25 December switch them to `assets/img/season/og-xmas.jpg` (the Krampus scene), and after
   1 January back to `assets/img/og/home.jpg` (two lines in `index.html`: `og:image` and `twitter:image`).
 
 ## The Foundry (`/foundry/`)
@@ -287,7 +289,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261130c`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261201a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");
