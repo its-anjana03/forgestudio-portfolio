@@ -33,6 +33,13 @@
 - [Rolex Day-Date 40](https://forgestudio.web.lk/rolex-design.html): the Illustrator watch study that placed first of 200
 - [FORGE Studio identity](https://forgestudio.web.lk/forge-identity.html): the lightning mark with a hidden F, its grid, colour and type
 
+## Side Forge: websites he builds for himself
+
+- [Side Forge](https://forgestudio.web.lk/side-forge.html): three of his own website projects, designed by him and built with AI as a coding partner. Not client work, and websites are not a service he sells.
+- Nextshore (https://nextshore-ib17.vercel.app/): a free planner for Sri Lankan students going abroad to study; one dated checklist where every step links to its official source
+- WanderLanka (https://its-anjana03.github.io/wanderlanka/): a concept travel site for Sri Lanka with twelve places, ready routes and a day on the island hour by hour; the hero video was made with AI
+- First Show (https://first-show-pi.vercel.app/): a guide to films in Colombo theatres, with what opens next and seat prices by hall; film data from TMDB
+
 ## More
 
 - [Home and poster archive](https://forgestudio.web.lk/)

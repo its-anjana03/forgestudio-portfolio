@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side Forge, sites I build for myself · FORGE Studio</title>
+<meta name="description" content="Side Forge: three websites Thinura Anjana designed and built for himself, with AI as a coding partner. Nextshore, WanderLanka and First Show, all live.">
+<meta name="theme-color" content="#0A0908">
+<link rel="canonical" href="https://forgestudio.web.lk/side-forge.html">
+<meta property="og:title" content="Side Forge, sites I build for myself · FORGE Studio">
+<meta property="og:description" content="Three websites I designed and built for myself, with AI as my coding partner: Nextshore, WanderLanka and First Show. Not client work, and all three are live.">
+<meta property="og:image" content="https://forgestudio.web.lk/assets/img/og/side-forge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://forgestudio.web.lk/side-forge.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://forgestudio.web.lk/assets/img/og/side-forge.jpg">
+<!-- shared:head side -->
+<script>
+  // Motion is on unless the computer asks for less. A computer that asks for less gets the still page plus the offer
+  // to turn it on (forge-motion.js), and keeps that choice. Hidden-until-revealed states hang off .reveal-on, which only
+  // the page script adds, so with no script (or a failed one) everything is simply visible.
+  (function () {
+    var root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, forced = false, seen = false;
+    try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
+    if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
+    if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
+    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
+    if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
+  })();
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261202b">
+<!-- /shared:head -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Side Forge, sites I build for myself","description":"Three websites Thinura Anjana designed and built for himself: Nextshore, WanderLanka and First Show.","url":"https://forgestudio.web.lk/side-forge.html","image":"https://forgestudio.web.lk/assets/img/og/side-forge.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","url":"https://forgestudio.web.lk/"},"isPartOf":{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/"},"hasPart":[{"@type":"WebSite","name":"Nextshore","url":"https://nextshore-ib17.vercel.app/"},{"@type":"WebSite","name":"WanderLanka","url":"https://its-anjana03.github.io/wanderlanka/"},{"@type":"WebSite","name":"First Show","url":"https://first-show-pi.vercel.app/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FORGE Studio","item":"https://forgestudio.web.lk/"},{"@type":"ListItem","position":2,"name":"Side Forge","item":"https://forgestudio.web.lk/side-forge.html"}]}]}
+</script>
+<style>
+/* Side Forge: the websites he builds for himself. One screen per site, three short lines, no case study.
+   Each site's whole homepage scrolls slowly inside its window while the visitor scrolls past (motion only). */
+
+.sf-hero { position: relative; padding: 130px 0 clamp(40px, 7vh, 80px); }
+.sf-hero .lede { max-width: 36em; }
+.sf-index { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 34px 0 0; padding: 0; list-style: none; }
+.sf-index a { font-weight: 600; font-size: 15px; color: var(--cream); transition: color .3s; }
+.sf-index a:hover { color: var(--gold); }
+.sf-index b { margin-right: 8px; font-weight: 500; color: var(--gold); }
+
+/* one site */
+.site { position: relative; isolation: isolate; padding: clamp(60px, 10vh, 120px) 0; border-top: 1px solid var(--line); }
+.site::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(38% 46% at 68% 58%, color-mix(in srgb, var(--tone) 24%, transparent), transparent 72%); }
+.site.flip::before { background: radial-gradient(38% 46% at 32% 58%, color-mix(in srgb, var(--tone) 24%, transparent), transparent 72%); }
+
+.site-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px 40px; margin-bottom: clamp(30px, 5vh, 52px); }
+.site-name { font-weight: 600; font-size: clamp(56px, 9.5vw, 156px); line-height: .88; letter-spacing: -.05em; }
+.site-line { margin-top: 14px; max-width: 24em; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.35; color: var(--dim); }
+.site-head .acts { margin: 0 0 6px; }
+
+/* the site itself: a browser window, with the phone view leaning on it */
+.site-show { position: relative; padding-right: 13%; }
+.site.flip .site-show { padding: 0 0 0 13%; }
+/* With motion, the window holds in the middle of the screen while the homepage inside it scrolls
+   (the run-space under it is the scroll it takes); it is sized so the whole window fits the screen. */
+.has-motion .site-show { position: sticky; top: max(84px, calc(50vh - var(--show-h, 600px) / 2)); max-width: calc((100vh - 170px) / .544); margin-inline: auto; }
+.has-motion .run-space { height: var(--run, 150vh); }
+.browser .gm { display: flex; flex-direction: column; }
+.browser .gm::before { display: none; }
+.browser .bar { display: flex; align-items: center; gap: 14px; height: 38px; padding: 0 14px; background: #161411; border-bottom: 1px solid rgba(237, 230, 216, .08); }
+.browser .dots { display: flex; gap: 6px; }
+.browser .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(237, 230, 216, .18); }
+.browser .url { flex: 1; max-width: 360px; height: 22px; padding: 0 12px; border-radius: 999px; background: #0A0908; box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .1);
+  display: flex; align-items: center; font-size: 11px; letter-spacing: .04em; color: var(--dim); overflow: hidden; white-space: nowrap; }
+/* the windows: a long capture of the homepage, showing its top until the scroll moves it */
+.scroll-shot { position: relative; overflow: hidden; background: #0A0908; }
+.browser .scroll-shot { aspect-ratio: 1800 / 1125; }
+.scroll-shot img { display: block; width: 100%; height: auto; max-width: none; will-change: transform; }
+.site-show .phone { position: absolute; right: 0; bottom: -9%; width: 21%; z-index: 1; padding: 5px; border-radius: 24px; }
+.site.flip .site-show .phone { right: auto; left: 0; }
+.site-show .phone .gm { border-radius: 19px; }
+.site-show .phone .scroll-shot { aspect-ratio: 780 / 1688; }
+.site-show figcaption { margin-top: 10px; font-size: 12px; color: var(--dim); }
+
+/* the three lines */
+.site-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(56px, 9vh, 100px); }
+.site-facts .pane p { font-size: 15px; line-height: 1.5; color: var(--cream); }
+.site-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.site-meta li { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--cream); background: rgba(237, 230, 216, .05); box-shadow: inset 0 0 0 1px rgba(237, 230, 216, .14); }
+.site-meta .live { color: var(--gold); box-shadow: inset 0 0 0 1px rgba(255, 194, 71, .35); }
+.site-meta .live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--gold); vertical-align: 1px; }
+
+.sf-end { padding: clamp(40px, 7vh, 80px) 0 clamp(60px, 9vh, 100px); border-top: 1px solid var(--line); }
+.sf-end p { max-width: 34em; color: var(--dim); }
+
+@media (max-width: 900px) {
+  .site-head { grid-template-columns: 1fr; }
+  .site-facts { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 560px) {
+  .sf-hero { padding-top: 104px; }
+  /* on a phone, the phone view leads (large), with the desktop window layered behind it */
+  .site-show, .site.flip .site-show { display: grid; align-items: center; padding: 0; }
+  .site-show > * { grid-area: 1 / 1; }
+  .site-show .browser { width: 84%; justify-self: start; }
+  .site.flip .site-show .browser { justify-self: end; }
+  .site-show .phone, .site.flip .site-show .phone { position: relative; inset: auto; justify-self: end; width: 48%; padding: 4px; border-radius: 22px; }
+  .site.flip .site-show .phone { justify-self: start; }
+  .site-show .phone .gm { border-radius: 18px; }
+  .site-show figcaption { grid-area: 2 / 1; }
+  .has-motion .run-space { height: var(--run, 110vh); }
+  .browser .bar { height: 26px; gap: 8px; padding: 0 10px; }
+  .browser .dots i { width: 7px; height: 7px; }
+  .browser .url { max-width: 170px; height: 16px; font-size: 9px; }
+  .site-facts { margin-top: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- shared:nav side -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
+  <nav class="links" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#archive">Archive</a><a href="side-forge.html" aria-current="true">Side Forge</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="end">
+    <a class="plate-btn glass-gold" href="resume.html">Résumé <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><i></i><i></i></button>
+  </div>
+</header>
+<!-- /shared:nav -->
+
+<!-- shared:menu side -->
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu">
+    <a href="index.html#work" style="--i:0">Work</a>
+    <a href="index.html#archive" style="--i:1">Archive</a>
+    <a href="side-forge.html" style="--i:2">Side Forge</a>
+    <a href="index.html#about" style="--i:3">About</a>
+    <a href="#contact" style="--i:4">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span class="kicker">Follow <b>/</b> FORGE Studio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+</div>
+<!-- /shared:menu -->
+
+<main id="main">
+  <section class="sf-hero" aria-labelledby="sf-h">
+    <div class="wrap">
+      <span class="kicker" data-rise>Side Forge <b>/</b> Websites I build for myself</span>
+      <h1 class="h1" id="sf-h" data-heat>Side Forge.<br><span class="gold">Sites I build for myself.</span></h1>
+      <p class="lede" data-rise style="--i:1">Websites aren't a service I sell. These are my own projects: ideas I wanted to see working, designed by me and built with AI as my coding partner. All three are live, and still getting small updates.</p>
+      <ul class="sf-index" data-rise style="--i:2">
+        <li><a href="#nextshore"><b>01</b>Nextshore</a></li>
+        <li><a href="#wanderlanka"><b>02</b>WanderLanka</a></li>
+        <li><a href="#firstshow"><b>03</b>First Show</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 01 Nextshore -->
+  <article class="site" id="nextshore" style="--tone:#087F8C" aria-labelledby="ns-h">
+    <div class="wrap">
+      <div class="site-head">
+        <div>
+          <span class="kicker" data-rise>01 <b>/</b> Study-abroad planner</span>
+          <h2 class="site-name" id="ns-h" data-heat>Nextshore</h2>
+          <p class="site-line" data-rise style="--i:1">A free planner for Sri Lankan students going abroad to study.</p>
+        </div>
+        <div class="acts" data-rise style="--i:2"><a class="btn primary glass-gold" href="https://nextshore-ib17.vercel.app/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="site-run">
+      <div class="site-show">
+        <figure class="gframe browser" data-in>
+          <div class="gm">
+            <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">nextshore-ib17.vercel.app</span></div>
+            <div class="scroll-shot"><img src="assets/img/sites/nextshore-desk-1800.webp" srcset="assets/img/sites/nextshore-desk-900.webp 900w, assets/img/sites/nextshore-desk-1800.webp 1800w" sizes="(max-width: 560px) 92vw, 82vw" width="1800" height="5625" alt="The Nextshore homepage from top to bottom: the dated plan, eight countries, the five stages and the university finder" decoding="async"></div>
+          </div>
+        </figure>
+        <figure class="gframe phone" data-in style="--i:1"><div class="gm scroll-shot"><img src="assets/img/sites/nextshore-phone-480.webp" width="480" height="6233" alt="The Nextshore homepage on a phone" decoding="async"></div></figure>
+      </div>
+      <div class="run-space" aria-hidden="true"></div>
+      </div>
+      <div class="site-facts">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">What it is</span><p>One dated checklist for the student visa, from the English test at home to the first week on campus.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Who it's for</span><p>Sri Lankan students heading abroad to study, and the parents who pay for the move.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">How it works</span><p>Pick where, when and what you'll study. It builds your plan, and every step links to its official source.</p></div>
+      </div>
+      <ul class="site-meta" data-rise style="--i:3"><li class="live">Live, small updates ongoing</li><li>Next.js</li><li>Supabase</li><li>Built with AI</li></ul>
+    </div>
+  </article>
+
+  <!-- 02 WanderLanka -->
+  <article class="site flip" id="wanderlanka" style="--tone:#6A4C8C" aria-labelledby="wl-h">
+    <div class="wrap">
+      <div class="site-head">
+        <div>
+          <span class="kicker" data-rise>02 <b>/</b> Concept travel site</span>
+          <h2 class="site-name" id="wl-h" data-heat>WanderLanka</h2>
+          <p class="site-line" data-rise style="--i:1">Sri Lanka, planned as an adventure.</p>
+        </div>
+        <div class="acts" data-rise style="--i:2"><a class="btn primary glass-gold" href="https://its-anjana03.github.io/wanderlanka/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="site-run">
+      <div class="site-show">
+        <figure class="gframe browser" data-in>
+          <div class="gm">
+            <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">its-anjana03.github.io/wanderlanka</span></div>
+            <div class="scroll-shot"><img src="assets/img/sites/wanderlanka-desk-1800.webp" srcset="assets/img/sites/wanderlanka-desk-900.webp 900w, assets/img/sites/wanderlanka-desk-1800.webp 1800w" sizes="(max-width: 560px) 92vw, 82vw" width="1800" height="5625" alt="The WanderLanka homepage from top to bottom: Sri Lanka at dusk, four kinds of wonder, 24 hours on the island and the twelve places" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <figure class="gframe phone" data-in style="--i:1"><div class="gm scroll-shot"><img src="assets/img/sites/wanderlanka-phone-480.webp" width="480" height="6233" alt="The WanderLanka homepage on a phone" loading="lazy" decoding="async"></div></figure>
+      </div>
+      <div class="run-space" aria-hidden="true"></div>
+      </div>
+      <div class="site-facts">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">What it is</span><p>A concept travel site: twelve places, and the culture and people behind them.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Who it's for</span><p>Travellers planning a first trip to the island.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">How it works</span><p>Choose a week, ten days or two weeks for a ready route, or follow one day on the island hour by hour.</p></div>
+      </div>
+      <ul class="site-meta" data-rise style="--i:3"><li class="live">Live, small updates ongoing</li><li>HTML, CSS, JS</li><li>Hero video made with AI</li></ul>
+    </div>
+  </article>
+
+  <!-- 03 First Show -->
+  <article class="site" id="firstshow" style="--tone:#C99A3E" aria-labelledby="fs-h">
+    <div class="wrap">
+      <div class="site-head">
+        <div>
+          <span class="kicker" data-rise>03 <b>/</b> Film guide</span>
+          <h2 class="site-name" id="fs-h" data-heat>First Show</h2>
+          <p class="site-line" data-rise style="--i:1">Every film in Colombo theatres, in one place.</p>
+        </div>
+        <div class="acts" data-rise style="--i:2"><a class="btn primary glass-gold" href="https://first-show-pi.vercel.app/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="site-run">
+      <div class="site-show">
+        <figure class="gframe browser" data-in>
+          <div class="gm">
+            <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">first-show-pi.vercel.app</span></div>
+            <div class="scroll-shot"><img src="assets/img/sites/firstshow-desk-1800.webp" srcset="assets/img/sites/firstshow-desk-900.webp 900w, assets/img/sites/firstshow-desk-1800.webp 1800w" sizes="(max-width: 560px) 92vw, 82vw" width="1800" height="5625" alt="The First Show homepage from top to bottom: the next film to open, now showing, most awaited, coming soon and ticket prices by theatre" loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <figure class="gframe phone" data-in style="--i:1"><div class="gm scroll-shot"><img src="assets/img/sites/firstshow-phone-480.webp" width="480" height="6233" alt="The First Show homepage on a phone" loading="lazy" decoding="async"></div></figure>
+        <figcaption>Film images and details come from TMDB.</figcaption>
+      </div>
+      <div class="run-space" aria-hidden="true"></div>
+      </div>
+      <div class="site-facts">
+        <div class="pane" data-rise style="--i:0"><span class="kicker">What it is</span><p>A film guide for Colombo: what's showing, what opens next, and what a seat costs.</p></div>
+        <div class="pane" data-rise style="--i:1"><span class="kicker">Who it's for</span><p>Film fans who follow new releases in English, Tamil, Hindi, Korean and more.</p></div>
+        <div class="pane" data-rise style="--i:2"><span class="kicker">How it works</span><p>Release dates lead. Compare each theatre's halls, times and prices, then book on the theatre's own site.</p></div>
+      </div>
+      <ul class="site-meta" data-rise style="--i:3"><li class="live">Live, small updates ongoing</li><li>Next.js</li><li>TMDB data</li><li>Built with AI</li></ul>
+    </div>
+  </article>
+
+  <section class="sf-end" aria-label="The paid work">
+    <div class="wrap">
+      <span class="kicker" data-rise>The paid work</span>
+      <p data-rise style="--i:1">What I make for clients is film posters, event campaigns, brand identity and social media. These sites are where I try new things.</p>
+      <div class="acts" data-rise style="--i:2"><a class="btn ghost" href="index.html#work">See the selected work <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+<!-- shared:contact side -->
+  <footer class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <span class="kicker" data-rise>Contact</span>
+      <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
+      <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
+      <div class="acts" data-rise>
+        <a class="btn primary glass-gold" data-mail href="#contact">Email me <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="socials-row" data-rise>
+        <a href="https://www.instagram.com/forgestudio_lk/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.behance.net/thinuraanjana3" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/thinura-anjana-7a4060306" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=100092078202061" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/forgestudio_lk" target="_blank" rel="noopener">X</a>
+      </div>
+      <div class="foot foot-bottom"><span>© 2026 FORGE Studio · Thinura Anjana · Made by hand in Sri Lanka</span><a href="#main">Back to the top ↑</a></div>
+    </div>
+  </footer>
+<!-- /shared:contact -->
+</main>
+
+<p class="toast" role="status" aria-live="polite"></p>
+
+<!-- shared:scripts side -->
+<script src="assets/js/site.js?v=20261202b"></script>
+<script src="assets/js/snow.js?v=20261202b" defer></script>
+<script src="assets/js/forge-motion.js?v=20261202b" defer></script>
+<!-- /shared:scripts -->
+<script>
+/* The windows: each site's window holds in the middle of the screen (CSS sticky over its run-space) while
+   its whole homepage scrolls inside the browser window and the phone, eased so it glides rather than jumps.
+   It rests on the hero first and on the end last; the phone trails a little behind. Motion only: without it
+   the windows are ordinary pictures showing the top of each page. */
+(() => {
+  if (!document.documentElement.classList.contains('has-motion')) return;
+  const shows = [...document.querySelectorAll('.site-run')].map((run) => {
+    const show = run.querySelector('.site-show');
+    return {
+      run, show, live: false, top: 0,
+      wins: [...show.querySelectorAll('.scroll-shot')].map((box) => ({ box, img: box.querySelector('img'), rate: box.closest('.phone') ? 3.4 : 5, p: 0, max: 0 })),
+    };
+  });
+  const measure = () => shows.forEach((s) => {
+    s.show.style.setProperty('--show-h', s.show.offsetHeight + 'px');
+    s.top = parseFloat(getComputedStyle(s.show).top) || 0;
+    s.wins.forEach((w) => { w.max = Math.max(0, w.img.getBoundingClientRect().height - w.box.clientHeight); });
+  });
+  // 0 when the window arrives at its resting place, 1 when it is about to leave; a short rest at each end
+  const target = (s) => {
+    const r = s.run.getBoundingClientRect(), span = r.height - s.show.offsetHeight;
+    const t = span > 0 ? (s.top - r.top) / span : 0;
+    return Math.min(1, Math.max(0, (t - 0.07) / 0.86));
+  };
+  let raf = 0, last = 0;
+  const frame = (now) => {
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    let moving = false;
+    for (const s of shows) {
+      if (!s.live) continue;
+      const t = target(s);
+      for (const w of s.wins) {
+        w.p += (t - w.p) * (1 - Math.exp(-dt * w.rate));
+        if (Math.abs(t - w.p) > 0.0004) moving = true; else w.p = t;
+        w.img.style.transform = `translate3d(0, ${(-w.p * w.max).toFixed(1)}px, 0)`;
+      }
+    }
+    raf = moving ? requestAnimationFrame(frame) : 0;
+    if (!raf) last = 0;
+  };
+  const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { const s = shows.find((x) => x.run === e.target); if (s) s.live = e.isIntersecting; });
+    wake();
+  }, { rootMargin: '10% 0px' });
+  shows.forEach((s) => { io.observe(s.run); s.wins.forEach((w) => w.img.addEventListener('load', () => { measure(); wake(); })); });
+  measure();
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', () => { measure(); wake(); });
+})();
+</script>
+</body>
+</html>
