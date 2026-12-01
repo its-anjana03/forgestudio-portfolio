@@ -139,7 +139,9 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
 - **Christmas on the home page:** the hero becomes the artwork `FORGE x Krampus` (`D:FORGE x Krampus.psd`, 1440 x 900):
   Krampus's clawed, shackled and belled hand holds a snow globe on a blacksmith's bench, with the ruby-glass FORGE mark
   inside. Built from the PSD into `assets/img/season/krampus-*`: the workshop with its embers, glow and snow but no hand
-  (`krampus-base`, rebuilt from the PSD's layers), the hand and globe cut from the finished picture (`krampus-hand`),
+  (`krampus-base`, rebuilt from the PSD's layers), the hand and globe cut from the finished picture (`krampus-hand`;
+  both also at twice the size, `-2x`, from the 2880 x 1800 PSD, chosen by the head script for screens at least 600 wide
+  with 1500 or more device pixels across, so tablets, retina laptops and big monitors are sharp and phones stay light),
   the ruby glow (`krampus-core`) and a mask of the inside of the glass that leaves out the claws in front of it
   (`krampus-globe-mask`). "The shake": it opens in the dark with only the ruby glow; moonlight comes up on the hand; a
   claw drags a bright scratch across the glass; the hand gives the globe a small shake (turning about the foot of its

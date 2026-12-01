@@ -34,7 +34,10 @@
     if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
     // the season's main pictures start downloading now, not when the hero's script finds them
     // (out of season the heat shader's code is fetched early instead)
-    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: ['krampus-base', 'krampus-hand'] }[theme] || [];
+    // big and retina screens (not phones) get the Christmas art at twice the size
+    var big = theme === 'xmas' && innerWidth >= 600 && innerWidth * (window.devicePixelRatio || 1) >= 1500;
+    if (big) root.dataset.art2x = '';
+    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
     pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
       l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
     if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
@@ -611,9 +614,9 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
     <!-- Christmas season: FORGE × KRAMPUS (pictures load only in the season) -->
     <div class="xmas" aria-hidden="true">
       <div class="xmas-art">
-        <img class="k-base" alt="" width="1440" height="900" data-src="assets/img/season/krampus-base.webp">
+        <img class="k-base" alt="" width="1440" height="900" data-src="assets/img/season/krampus-base.webp" data-src2x="assets/img/season/krampus-base-2x.webp">
         <div class="k-held">
-          <img class="k-hand" alt="" width="1214" height="810" data-src="assets/img/season/krampus-hand.webp">
+          <img class="k-hand" alt="" width="1214" height="810" data-src="assets/img/season/krampus-hand.webp" data-src2x="assets/img/season/krampus-hand-2x.webp">
           <span class="k-globe"></span>
           <span class="k-gold"><b></b><em></em></span>
           <svg class="k-scratch" viewBox="0 0 1440 900" preserveAspectRatio="none"><path class="halo" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="cut" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="glint" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/></svg>
@@ -710,8 +713,8 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
       xm.querySelector('.k-snow').innerHTML = out;
       // (the title comes later in the page, so its label is changed once the page has been read)
       addEventListener('DOMContentLoaded', () => { const h1 = hero.querySelector('h1[data-label-xmas]'); if (h1) h1.setAttribute('aria-label', h1.dataset.labelXmas); });
-      const imgs = [...xm.querySelectorAll('img[data-src]')];
-      imgs.forEach((i) => { i.src = i.dataset.src; });
+      const imgs = [...xm.querySelectorAll('img[data-src]')], art2x = 'art2x' in root.dataset;   // (set by the head script)
+      imgs.forEach((i) => { i.src = art2x && i.dataset.src2x || i.dataset.src; });
       let started = false;
       // the flakes outside the globe fall by the Web Animations API in plain numbers (stylesheet animations reading
       // custom properties ran on the main thread)
