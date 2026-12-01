@@ -149,6 +149,64 @@ h1 .gold { color: var(--gold); }
 
 
 /* =============== The archive: posters drifting past, the door to the Foundry =============== */
+/* ---------- 02 In colour: a depth gallery ----------
+   After Codrops' "Atmospheric Depth Gallery" by Houmahani Kane (2026), rebuilt for FORGE without WebGL: seven pieces
+   hang one behind the other in the dark; scrolling glides you toward each in turn (the camera follows the scroll
+   softly, so it never jolts), the room takes on the colours of the piece in front of you, and a colour chip gives
+   that piece's own colour in HEX, RGB and CMYK. Scroll faster and the pieces tilt and breathe; the mouse leans them.
+   Run by assets/js/depth.js, loaded only near the section and only with motion; otherwise the seven pieces stand in
+   a grid, each with its chip. */
+.dg { position: relative; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px); }
+.dg-head h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 76px); line-height: .98; letter-spacing: -.035em; }
+.dg-head h2 .gold { color: var(--gold); }
+.dg-head p { color: var(--dim); max-width: 24em; margin-top: 16px; }
+.dg-world { margin-top: clamp(32px, 5vh, 56px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.dg-p { margin: 0; }
+.dg-p img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.dg-p figcaption { display: flex; align-items: center; gap: 10px; padding: 12px 4px 0; font-size: 13px; color: var(--dim); }
+.dg-p figcaption i { width: 14px; height: 14px; border-radius: 3px; background: var(--c); flex: none; }
+.dg-p figcaption b { color: var(--cream); font-weight: 600; }
+.dg-mood, .dg-label, .dg-chip { display: none; }
+@media (max-width: 760px) { .dg-world { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* the gallery (depth.js adds .dg-live) */
+.dg.dg-live { padding: 0; height: calc(var(--dg-n, 7) * 78vh + 60vh); }
+.dg-live .dg-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
+  --bg: 13, 13, 13; --b1: 110, 110, 110; --b2: 42, 42, 42; background: rgb(var(--bg)); }
+.dg-live .dg-mood { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dg-live .dg-mood i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; opacity: .55; }
+.dg-live .dg-mood .m1 { left: -30vmax; top: -40vmax; background: radial-gradient(closest-side, rgba(var(--b1), .9), rgba(var(--b1), 0)); animation: dg-drift1 22s ease-in-out infinite alternate; }
+.dg-live .dg-mood .m2 { right: -36vmax; bottom: -46vmax; background: radial-gradient(closest-side, rgba(var(--b2), .55), rgba(var(--b2), 0)); animation: dg-drift2 26s ease-in-out infinite alternate; }
+.dg-live .dg-mood::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(5, 4, 3, .72)); }
+.dg-live .dg-mood::after { content: ''; position: absolute; inset: 0; opacity: .1; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes dg-drift1 { to { transform: translate(14vmax, 10vmax) scale(1.1); } }
+@keyframes dg-drift2 { to { transform: translate(-12vmax, -8vmax) scale(.92); } }
+.dg-live .dg-head { position: absolute; left: clamp(18px, 3vw, 44px); top: calc(66px + clamp(20px, 4vh, 44px)); z-index: 3; }
+.dg-live .dg-head h2 { font-size: clamp(30px, 3.4vw, 56px); }
+.dg-live .dg-world { position: absolute; inset: 0; margin: 0; display: block; perspective: 900px; perspective-origin: 50% 50%; }
+.dg-live .dg-p { position: absolute; left: 50%; top: 50%; height: min(60vh, 640px); height: min(60svh, 640px); aspect-ratio: var(--ar); width: auto;
+  will-change: transform, opacity; opacity: 0; backface-visibility: hidden; }
+.dg-live .dg-p img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9); }
+.dg-live .dg-p figcaption { display: none; }
+.dg-live .dg-label { display: block; position: absolute; left: clamp(18px, 3vw, 44px); bottom: clamp(22px, 5vh, 52px); z-index: 3; }
+.dg-live .dg-chip { display: grid; position: absolute; right: clamp(18px, 3vw, 44px); bottom: clamp(22px, 5vh, 52px); z-index: 3;
+  grid-template-columns: auto auto; gap: 4px 18px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(237, 230, 216, .72); }
+.dg-label .dg-n { display: block; font-size: 12px; letter-spacing: .14em; color: rgba(237, 230, 216, .6); }
+.dg-label .dg-t { display: block; margin-top: 8px; font-size: clamp(22px, 2.2vw, 34px); font-weight: 600; letter-spacing: -.02em; color: var(--cream); }
+.dg-label .dg-k { display: block; margin-top: 4px; font-size: 14px; color: var(--dim); }
+.dg-chip .sw { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-bottom: 6px; color: var(--cream); letter-spacing: .1em; }
+.dg-chip .sw i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 0 24px var(--c); transition: background .6s ease, box-shadow .6s ease; }
+.dg-chip span:nth-child(even) { color: rgba(237, 230, 216, .45); }
+.dg-live .dg-label > *, .dg-live .dg-chip .v { transition: opacity .35s ease, transform .45s cubic-bezier(.2, .7, .2, 1); }
+.dg-live.is-swap .dg-label > *, .dg-live.is-swap .dg-chip .v { opacity: 0; transform: translateY(8px); }
+@media (max-width: 760px) {
+  .dg-live .dg-p { height: min(50svh, 520px); top: 56%; }
+  .dg-live .dg-head h2 { font-size: clamp(28px, 8vw, 38px); }
+  .dg-live .dg-head p { display: none; }
+  .dg-live .dg-chip { font-size: 11px; gap: 3px 12px; }
+}
+
 .archive { position: relative; padding: clamp(72px, 11vh, 130px) 0; overflow: hidden; }
 .archive-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px;
   padding: 0 clamp(18px, 3vw, 44px); margin-bottom: clamp(32px, 5vh, 56px); }
@@ -832,10 +890,54 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
     </div>
   </section>
 
+  <section class="dg" id="palette" aria-labelledby="dg-h" style="--dg-n:7">
+    <div class="dg-stage">
+      <div class="dg-mood" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
+      <div class="dg-head">
+        <span class="kicker" data-rise>02 <b>/</b> In colour</span>
+        <h2 id="dg-h" data-heat>Seven pieces.<br><span class="gold">Seven palettes.</span></h2>
+        <p data-rise>Scroll through the work. Each piece lights the room in its own colours.</p>
+      </div>
+      <div class="dg-world">
+        <figure class="dg-p" style="--ar:1067 / 1600; --c:#AA4B43" data-x="0.13" data-c="#AA4B43" data-n="Blood red" data-bg="#1A0B0A" data-b1="#AA4B43" data-b2="#E8DCD2" data-t="Jana Nayagan" data-k="Tribute poster · 2026">
+          <img src="foundry/img/movies/jana-nayagan/jana-nayagan-roaring.webp" width="1067" height="1600" alt="Jana Nayagan tribute poster: two blood-streaked faces roaring at each other" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>Jana Nayagan</b> · Blood red #AA4B43</span></figcaption>
+        </figure>
+        <figure class="dg-p" style="--ar:1023 / 1600; --c:#107B9C" data-x="-0.15" data-c="#107B9C" data-n="Continental teal" data-bg="#03161D" data-b1="#107B9C" data-b2="#C2451C" data-t="John Wick: Chapter 4" data-k="Tribute poster · 2024">
+          <img src="foundry/img/movies/john-wick/john-wick-main-01.webp" width="1023" height="1600" alt="John Wick: Chapter 4 tribute poster in teal and orange" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>John Wick: Chapter 4</b> · Continental teal #107B9C</span></figcaption>
+        </figure>
+        <figure class="dg-p" style="--ar:1080 / 1350; --c:#505050" data-x="0.12" data-c="#505050" data-n="Graphite" data-bg="#0D0D0D" data-b1="#6E6E6E" data-b2="#2A2A2A" data-t="Oppenheimer" data-k="Tribute poster · 2023">
+          <img src="foundry/img/movies/oppenheimer/oppenheimer-main-01.webp" width="1080" height="1350" alt="Oppenheimer tribute poster in black and white" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>Oppenheimer</b> · Graphite #505050</span></figcaption>
+        </figure>
+        <figure class="dg-p" style="--ar:1030 / 1600; --c:#359CB1" data-x="-0.14" data-c="#359CB1" data-n="Deep sea" data-bg="#04202A" data-b1="#359CB1" data-b2="#D8B98A" data-t="Whale Dance" data-k="Concept art">
+          <img src="foundry/img/concepts/concept-whale-dance.webp" width="1030" height="1600" alt="Whale Dance concept art: a whale beneath the sea surface, birds in the sky above" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>Whale Dance</b> · Deep sea #359CB1</span></figcaption>
+        </figure>
+        <figure class="dg-p" style="--ar:1120 / 1600; --c:#A86A3B" data-x="0.15" data-c="#A86A3B" data-n="Desert amber" data-bg="#1E0F07" data-b1="#D08A45" data-b2="#5A2F1A" data-t="Kalki 2898 AD" data-k="Tribute poster · 2024">
+          <img src="foundry/img/movies/kalki/kalki-main-01.webp" width="1120" height="1600" alt="Kalki 2898 AD tribute poster in desert amber" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>Kalki 2898 AD</b> · Desert amber #A86A3B</span></figcaption>
+        </figure>
+        <figure class="dg-p" style="--ar:1130 / 1600; --c:#BB9D76" data-x="-0.13" data-c="#BB9D76" data-n="Day-Date gold" data-bg="#1A130B" data-b1="#D9B77E" data-b2="#EED4B3" data-t="Rolex Day-Date 40" data-k="Product illustration · first of 200">
+          <img src="foundry/img/concepts/concept-rolex-day-date.webp" width="1130" height="1600" alt="Rolex Day-Date 40 illustration in gold" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>Rolex Day-Date 40</b> · Day-Date gold #BB9D76</span></figcaption>
+        </figure>
+        <figure class="dg-p" style="--ar:1200 / 1800; --c:#68A53F" data-x="0" data-c="#68A53F" data-n="Doom green" data-bg="#03140D" data-b1="#2E7D46" data-b2="#7E5BA8" data-t="Avengers: Doomsday" data-k="Tribute poster · 2025">
+          <img src="assets/img/avengers-doomsday/avengers-doomsday-v2.webp" width="1200" height="1800" alt="Avengers: Doomsday tribute poster, green lightning and the cast" loading="lazy" decoding="async">
+          <figcaption><i></i><span><b>Avengers: Doomsday</b> · Doom green #68A53F</span></figcaption>
+        </figure>
+      </div>
+      <div class="dg-label" aria-hidden="true"><span class="dg-n">01 / 07</span><b class="dg-t">Jana Nayagan</b><span class="dg-k">Tribute poster · 2026</span></div>
+      <div class="dg-chip" aria-hidden="true"><span class="sw"><i style="--c:#AA4B43"></i><span class="v dg-cn">Blood red</span></span>
+        <span>Hex</span><span class="v dg-hex">#AA4B43</span><span>RGB</span><span class="v dg-rgb"></span><span>CMYK</span><span class="v dg-cmyk"></span></div>
+    </div>
+  </section>
+
   <section class="archive" id="archive" aria-labelledby="archive-h">
     <div class="archive-head">
       <div>
-        <span class="kicker" data-rise>02 <b>/</b> The archive</span>
+        <span class="kicker" data-rise>03 <b>/</b> The archive</span>
         <h2 id="archive-h" data-heat>200+ designs.<br><span class="gold">One forge.</span></h2>
       </div>
       <div>
@@ -857,7 +959,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
         <figcaption data-rise>Thinura Anjana · FORGE Studio</figcaption>
       </figure>
       <div class="about-copy">
-        <span class="kicker" data-rise>03 <b>/</b> About</span>
+        <span class="kicker" data-rise>04 <b>/</b> About</span>
         <h2 id="about-h" data-heat>I taught myself design in 2019 with free YouTube tutorials and a copy of Photoshop.</h2>
         <p data-rise>I'm <strong>Thinura Anjana</strong>, Marketing Executive at <strong>Jeewa Education</strong> and the designer behind FORGE Studio. I started designing the year I finished my O/Ls and took on my first client work in 2020.</p>
         <p data-rise><span data-since="2019">Seven</span> years on, my work has aired on Indian television, placed first out of two hundred entries, and grown into <strong>FORGE Studio</strong>: a practice where cinematic design meets campaigns and digital product thinking.</p>
@@ -899,7 +1001,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <!-- shared:contact home -->
   <footer class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-inner">
-      <span class="kicker" data-rise>04 <b>/</b> Contact</span>
+      <span class="kicker" data-rise>05 <b>/</b> Contact</span>
       <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
       <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
       <div class="acts" data-rise>
@@ -922,6 +1024,17 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
 <p class="toast" role="status" aria-live="polite"></p>
 
+<script>
+  /* 02 In colour: the depth gallery's script (assets/js/depth.js) loads only when the section is near, and only when
+     the visitor's computer allows motion; otherwise the seven pieces simply stand in a grid. */
+  (() => {
+    const sec = document.getElementById('palette');
+    if (!sec || !document.documentElement.classList.contains('has-motion')) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect();
+      const sc = document.createElement('script'); sc.src = 'assets/js/depth.js?v=20261202b'; document.body.appendChild(sc); } }, { rootMargin: '200% 0px' });
+    io.observe(sec);
+  })();
+</script>
 <!-- shared:scripts home -->
 <script src="assets/js/site.js?v=20261202b"></script>
 <script src="assets/js/snow.js?v=20261202b" defer></script>
