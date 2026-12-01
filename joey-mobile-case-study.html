@@ -26,15 +26,19 @@
     try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
     if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
     if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
-    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
-    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
-    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
-    if (season) root.classList.add('season', 'is-green', 'green-now');   // the season opens green on every page
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
+    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
+    if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Joey Clothing, mobile UX redesign","description":"Case study: a mobile e-commerce redesign for Joey Clothing focused on trust, product clarity and a simpler checkout. Figma prototype by Thinura Anjana, FORGE Studio.","genre":"Mobile UX design","url":"https://forgestudio.web.lk/joey-mobile-case-study.html","image":"https://forgestudio.web.lk/assets/img/og/joey.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","url":"https://forgestudio.web.lk/"},"isPartOf":{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FORGE Studio","item":"https://forgestudio.web.lk/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://forgestudio.web.lk/#work"},{"@type":"ListItem","position":3,"name":"Joey Clothing, mobile UX redesign","item":"https://forgestudio.web.lk/joey-mobile-case-study.html"}]}]}
@@ -50,7 +54,7 @@
 .cs-hero .lede { max-width: 32em; }
 .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 34px; }
 .meta .pane { padding: 14px 14px 15px; gap: 2px; }
-.meta .pane .kicker { margin: 0 0 2px; font-size: 10.5px; }
+.meta .pane .kicker { margin: 0 0 2px; font-size: 11px; }
 .meta .pane b { font-weight: 600; font-size: 14px; line-height: 1.3; }
 
 .phones { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(8px, 1.2vw, 18px); perspective: 1400px; }
@@ -133,6 +137,7 @@
 <body>
 
 <!-- shared:nav work -->
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="index.html" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
   <nav class="links" aria-label="Main"><a href="index.html#work" aria-current="true">Work</a><a href="index.html#archive">Archive</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
@@ -338,8 +343,9 @@
 <p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts work -->
-<script src="assets/js/site.js?v=20261130b"></script>
-<script src="assets/js/forge-motion.js?v=20261130b" defer></script>
+<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/snow.js?v=20261202a" defer></script>
+<script src="assets/js/forge-motion.js?v=20261202a" defer></script>
 <!-- /shared:scripts -->
 <script>
 /* The outcome sentence: each word lights as it is read (tied to the scroll where the browser can; otherwise it simply shows) */

@@ -7,15 +7,27 @@
     try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
     if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
     if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
-    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
-    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
-    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
-    if (season) root.classList.add('season', 'is-green', 'green-now');   // the season opens green on every page
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
+    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
+    if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
+{{#home}}
+    // the season's main pictures start downloading now, not when the hero's script finds them
+    // (out of season the heat shader's code is fetched early instead)
+    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: ['krampus-base', 'krampus-hand'] }[theme] || [];
+    pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
+      l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
+    if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
+{{/home}}
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 {{#home}}
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 {{/home}}

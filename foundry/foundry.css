@@ -91,6 +91,9 @@ img { display: block; }
   transition: color .25s;
 }
 .snd:hover, .snd[aria-pressed="true"] { color: var(--ink); }
+/* thumb-sized hit areas for the small top-bar links, without moving them */
+.snd { padding: 16px 15px; margin: -8px -15px; }
+.top-exit, .top-mark { padding-block: 12px; margin-block: -12px; }
 .snd-bars { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
 .snd-bars i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; }
 .snd[aria-pressed="true"] .snd-bars i { animation: sndEq 1.3s ease-in-out infinite alternate; }
@@ -115,7 +118,7 @@ img { display: block; }
   padding: 8px 0;
 }
 .top-index:hover, .top-index[aria-expanded="true"] { color: var(--ink); }
-.top-index sup { font-size: 10px; color: var(--faint); }
+.top-index sup { font-size: 11px; color: var(--faint); }
 .ti-close { display: none; }
 .top-index[aria-expanded="true"] .ti-open { display: none; }
 .top-index[aria-expanded="true"] .ti-close { display: inline; }
@@ -190,7 +193,7 @@ html:not(.has-motion) .tile-img.is-pouring::before { transform: translateY(45%);
   pointer-events: none;
 }
 .tile-cap b { font: italic 400 17px/1.1 var(--serif); }
-.tile-cap span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.tile-cap span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 
 /* Arriving and leaving (filters, first load) */
 .has-motion .tile { opacity: 0; scale: .86; transition: opacity .7s var(--out), scale 1s var(--out); }
@@ -230,7 +233,7 @@ html:not(.has-motion) .tile.is-out { opacity: 0; }
 }
 .dock a:hover { color: var(--ink); }
 .dock a:active { transform: scale(.97); }
-.dock a sup { font-size: 9px; letter-spacing: .04em; opacity: .7; margin-top: -1px; }
+.dock a sup { font-size: 11px; letter-spacing: .04em; opacity: .7; margin-top: -1px; }
 .dock a[aria-current="true"] { background: var(--ink); color: var(--bg); }
 html.pm-open .dock, html.ix-open .dock { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
 
@@ -460,7 +463,7 @@ a.pm-tag:hover { background: rgba(255, 255, 255, .14); }
 }
 .ix-room h3 a { text-decoration: none; }
 .ix-room h3 a:hover { color: var(--ink); }
-.ix-room h3 sup { font-size: 9px; color: var(--faint); }
+.ix-room h3 sup { font-size: 11px; color: var(--faint); }
 .ix-room ul { list-style: none; margin: 0; padding: 0; }
 .ix-room li { border-top: 1px solid var(--line); }
 .ix-room li a {
@@ -504,7 +507,7 @@ a.pm-tag:hover { background: rgba(255, 255, 255, .14); }
 }
 .cur-label {
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
-  font-size: 10px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap;
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap;
   opacity: 0; transition: opacity .25s;
 }
 .cur.is-drag .cur-ring { transform: scale(1); background: transparent; }
@@ -540,7 +543,7 @@ html:not(.js) .dock, html:not(.js) .hint, html:not(.js) .top-index { display: no
   .pm-top { grid-template-columns: auto 1fr auto; gap: 12px; }
   .pm-close span:last-child { display: none; }
   .pm-close { width: 40px; padding: 0; justify-content: center; }
-  .pm-room { font-size: 10px; letter-spacing: .18em; }
+  .pm-room { font-size: 11px; letter-spacing: .18em; }
   .pm-count b { font-size: 30px; }
   .pm-count span { font-size: 13px; }
   .pm-info { left: 16px; right: 16px; width: auto; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 76px); }
@@ -562,3 +565,8 @@ html:not(.js) .dock, html:not(.js) .hint, html:not(.js) .top-index { display: no
   html:not(.motion-forced) .pm-piece, html:not(.motion-forced) .pm-tilt, html:not(.motion-forced) .pm-amb, html:not(.motion-forced) .tile img { transition-duration: .01ms !important; }
   html:not(.motion-forced) .pm-piece.is-entering .pm-tilt { clip-path: none !important; }
 }
+
+/* "Skip to the posters": the first stop for keyboard users, out of sight until it has focus */
+.skip { position: fixed; top: 10px; left: 10px; z-index: 300; padding: 12px 18px; border-radius: 999px; background: #FFC247; color: #0A0908;
+  font: 600 15px/1 var(--sans); text-decoration: none; transform: translateY(-160%); transition: transform .3s ease; }
+.skip:focus, .skip:focus-visible { transform: none; }

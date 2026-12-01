@@ -109,7 +109,7 @@ window.forgeTrack = (name, label) => {
   const show = (i) => {
     at = (i + items.length) % items.length;
     const src = items[at].querySelector('img');
-    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    img.src = src.closest('picture') ? src.src : src.currentSrc || src.src;   // (the viewer always shows the full-size poster) img.alt = src.alt;
     title.textContent = items[at].dataset.title || src.alt;
     count.textContent = (at + 1) + ' / ' + items.length;
   };
@@ -142,20 +142,25 @@ window.forgeTrack = (name, label) => {
   }, { passive: true });
 })();
 
-/* Doomsday season: the page opens in the FORGE golds, then turns to the greens of the stained-glass mark.
+/* Seasons (Doomsday, then Christmas): the season's glass mark and tab icon. Originally the page opened in the FORGE
+   golds and turned to the season's colours; since 2026-11-30 every season opens in its colours at once.
    The first page of a visit turns slowly (after data-green-delay ms, set by the page; quicker for returning visitors);
    later pages in the same visit open green at once. A 'forge:green' event lets the page join in (the home hero). */
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('season')) return;
+  // each season has its own glass mark in the nav and its own tab icon (Doomsday: green glass; Christmas: ruby glass)
+  const XMAS = root.classList.contains('theme-xmas');
+  const MARK = XMAS ? 'assets/img/season/forge-xmas-mark-96.webp' : 'assets/img/season/forge-doomsday-mark-96.webp';
+  const ICON = XMAS ? 'assets/img/season/forge-xmas-icon-64.png' : 'assets/img/season/forge-doomsday-icon-64.png';
   document.querySelectorAll('.brand').forEach((b) => {
     const g = new Image(); g.className = 'glass-mark'; g.alt = ''; g.width = 30; g.height = 25;
-    g.src = FORGE_BASE + 'assets/img/season/forge-doomsday-mark-96.webp'; b.prepend(g);
+    g.src = FORGE_BASE + MARK; b.prepend(g);
   });
   const turn = () => {
     root.classList.add('is-green');
     const icon = document.querySelector('link[rel="icon"]');
-    if (icon) { icon.type = 'image/png'; icon.href = FORGE_BASE + 'assets/img/season/forge-doomsday-icon-64.png'; }
+    if (icon) { icon.type = 'image/png'; icon.href = FORGE_BASE + ICON; }
     try { sessionStorage.setItem('forge-green', '1'); } catch (e) { /* every page turns slowly instead */ }
     dispatchEvent(new Event('forge:green'));
   };
@@ -166,3 +171,4 @@ window.forgeTrack = (name, label) => {
   const wait = +(root.dataset.greenDelay || 1400) * (root.classList.contains('intro-quick') ? 0.6 : 1);
   setTimeout(turn, wait);
 })();
+

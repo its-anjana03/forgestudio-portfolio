@@ -26,21 +26,30 @@
     try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
     if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
     if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
-    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
-    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
-    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
-    if (season) root.classList.add('season', 'is-green', 'green-now');   // the season opens green on every page
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
+    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
+    if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
+    // the season's main pictures start downloading now, not when the hero's script finds them
+    // (out of season the heat shader's code is fetched early instead)
+    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: ['krampus-base', 'krampus-hand'] }[theme] || [];
+    pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
+      l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
+    if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261130b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 <!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","jobTitle":"Marketing Executive & Creative Designer","description":"Designer behind FORGE Studio: cinematic posters, brand identity, campaign design and UI/UX.","worksFor":{"@type":"Organization","name":"Jeewa Education"},"url":"https://forgestudio.web.lk/","image":"https://forgestudio.web.lk/assets/img/og/home.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"SLIIT"},"knowsAbout":["Poster design","Brand identity","Campaign design","UI/UX design","Graphic design"],"award":["Featured on Thanthi TV, 2022","First place of 200, Best Watch Design, Academy of Graphics, 2022"],"sameAs":["https://www.behance.net/thinuraanjana3","https://www.linkedin.com/in/thinura-anjana-7a4060306"]},{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/","inLanguage":"en","author":{"@id":"https://forgestudio.web.lk/#thinura"}},{"@type":"Organization","@id":"https://forgestudio.web.lk/#studio","name":"FORGE Studio","alternateName":"Master Creations","url":"https://forgestudio.web.lk/","logo":"https://forgestudio.web.lk/assets/img/forge-mark.svg","foundingDate":"2020","founder":{"@id":"https://forgestudio.web.lk/#thinura"},"sameAs":["https://www.instagram.com/forgestudio_lk/","https://www.facebook.com/profile.php?id=100092078202061","https://x.com/forgestudio_lk"]}]}
 </script>
-<link rel="modulepreload" href="assets/vendor/paper-shaders/shader-mount.js">
 <style>
 /* The home page. The hero: the FORGE mark with heat running through it.
    Effect: Paper Shaders "Heatmap" (Apache-2.0), self-hosted in assets/vendor/paper-shaders, only the files it needs.
@@ -278,13 +287,13 @@ h1 .gold { color: var(--gold); }
   .facts { grid-template-columns: 1fr; }
 }
 
-/* =============== Doomsday season: the hero is the scene of Doom before the stained-glass mark ===============
+/* =============== Doomsday season (until the end of 24 December): the hero is the scene of Doom before the stained-glass mark ===============
    It opens in black; green lightning strikes twice, each flash showing the scene for a moment; then the glass ignites
    from behind with Doom standing dark against it, and the world comes up around him. Afterwards it keeps living:
    the glass breathes, smoke drifts, embers rise (all transform and opacity; paused while the hero is off screen).
    The heat mark and its dot lattice are not used in the season. Without motion the finished scene simply shows. */
 .doom { display: none; }
-html.season .doom { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #050805; }
+html.theme-doom .doom { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #050805; }
 html.season .hero .heat, html.season .hero .lattice { display: none; }
 /* the artwork's own box (1440 x 900), sized by the script below the hero to cover the hero with Doom kept in view;
    every layer is placed inside it in the artwork's own proportions, so they always line up */
@@ -309,7 +318,7 @@ html.season .hero .heat, html.season .hero .lattice { display: none; }
 .d-embers i { position: absolute; left: var(--x); bottom: -2%; width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
   background: #FFC46A; box-shadow: 0 0 6px 1px rgba(255, 150, 40, .8); }
 /* the words stay readable over the art: a dark veil on the left, and the scene fades into the page at its foot */
-html.season .doom::after { content: ''; position: absolute; inset: 0;
+html.theme-doom .doom::after { content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(5, 8, 5, .82) 0%, rgba(5, 8, 5, .55) 30%, rgba(5, 8, 5, 0) 58%), linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0) 22%); }
 html.season .hero { background: none; }
 html.season .hero .copy { z-index: 2; }
@@ -342,43 +351,133 @@ html.season .hero .copy { z-index: 2; }
 @keyframes d-ember { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 12% { opacity: .95; } 80% { opacity: .5; } 100% { transform: translate3d(var(--dx), -62vh, 0); opacity: 0; } }
 /* leaving the hero, the scene sinks back a little */
 @supports (animation-timeline: view()) {
-  html.season.has-motion .hero .doom { animation: doom-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-doom.has-motion .hero .doom, html.theme-xmas.has-motion .hero .xmas { animation: doom-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   @keyframes doom-out { to { translate: 0 10vh; scale: 1.05; opacity: .55; } }
 }
 
-/* ---------- the title: FORGE × DOOMSDAY. from the start; it lands as the scene settles ---------- */
+/* ---------- the season title: FORGE × DOOMSDAY. or FORGE × KRAMPUS. It lands as the scene settles ---------- */
 h1 { position: relative; }
 .hl-alt { display: none; font-size: calc(.9em * var(--fit, 1)); }
-.hl-alt .hl > span { white-space: nowrap; }   /* the letters are separate boxes; keep DOOMSDAY. on one line */
+.hl-alt .hl > span { white-space: nowrap; }   /* the letters are separate boxes; keep the season word on one line */
 .hl-alt .x { color: var(--dim); font-weight: 500; }
-.doom-word i { display: inline-block; font-style: normal; }
+.season-word i { display: inline-block; font-style: normal; }
 html.season h1 > .hl { display: none; }
-html.season .hl-alt { display: block; }
-.has-motion .hl-alt .hl > span, .has-motion .doom-word i { animation: none; }
-html.season.has-motion .hero:not(.doom-on) .hl-alt .hl > span { transform: translateY(110%); }
-html.season.has-motion .hero:not(.doom-on) .doom-word i { opacity: 0; }
-html.season.has-motion .hero.doom-on .hl-alt .hl > span { animation: line-up 1.2s cubic-bezier(.2, .8, .2, 1) 2.75s both; }
-html.season.has-motion .hero.doom-on .hl-alt .hl:nth-child(2) > span { animation-delay: 2.9s; }
-html.season.has-motion .hero.doom-on .doom-word i { animation: letter-up 1.1s cubic-bezier(.2, .8, .2, 1) both, letter-warm 1.6s ease both; animation-delay: calc(3.2s + var(--k) * .07s); }
+html.theme-doom .hl-alt.alt-doom, html.theme-xmas .hl-alt.alt-xmas { display: block; }
+.has-motion .hl-alt .hl > span, .has-motion .season-word i { animation: none; }
+html.season.has-motion .hero:not(.season-on) .hl-alt .hl > span { transform: translateY(110%); }
+html.season.has-motion .hero:not(.season-on) .season-word i { opacity: 0; }
+html.season.has-motion .hero.season-on .hl-alt .hl > span { animation: line-up 1.2s cubic-bezier(.2, .8, .2, 1) 2.75s both; }
+html.season.has-motion .hero.season-on .hl-alt .hl:nth-child(2) > span { animation-delay: 2.9s; }
+html.season.has-motion .hero.season-on .season-word i { animation: letter-up 1.1s cubic-bezier(.2, .8, .2, 1) both, letter-warm 1.6s ease both; animation-delay: calc(3.2s + var(--k) * .07s); }
 /* the other words wait for the scene, then follow the title */
-html.season.has-motion .hero:not(.doom-on) .kicker, html.season.has-motion .hero:not(.doom-on) .lede,
-html.season.has-motion .hero:not(.doom-on) .acts, html.season.has-motion .hero:not(.doom-on) .proof { animation-play-state: paused; }
+html.season.has-motion .hero:not(.season-on) .kicker, html.season.has-motion .hero:not(.season-on) .lede,
+html.season.has-motion .hero:not(.season-on) .acts, html.season.has-motion .hero:not(.season-on) .proof { animation-play-state: paused; }
 html.season.has-motion .hero .kicker { animation-delay: 2.6s; }
 html.season.has-motion .hero .lede { animation-delay: 3.4s; }
 html.season.has-motion .hero .acts { animation-delay: 3.65s; }
 html.season.has-motion .hero .proof { animation-delay: 3.85s; }
-html.season.intro-quick .hero.doom-on .hl-alt .hl > span { animation-duration: .8s; animation-delay: 1.05s; }
-html.season.intro-quick .hero.doom-on .hl-alt .hl:nth-child(2) > span { animation-delay: 1.15s; }
-html.season.intro-quick .hero.doom-on .doom-word i { animation-duration: .8s, 1s; animation-delay: calc(1.3s + var(--k) * .04s); }
+html.season.intro-quick .hero.season-on .hl-alt .hl > span { animation-duration: .8s; animation-delay: 1.05s; }
+html.season.intro-quick .hero.season-on .hl-alt .hl:nth-child(2) > span { animation-delay: 1.15s; }
+html.season.intro-quick .hero.season-on .season-word i { animation-duration: .8s, 1s; animation-delay: calc(1.3s + var(--k) * .04s); }
 html.season.intro-quick .hero .kicker { animation-delay: 1s; }
 html.season.intro-quick .hero .lede { animation-delay: 1.5s; }
 html.season.intro-quick .hero .acts { animation-delay: 1.6s; }
 html.season.intro-quick .hero .proof { animation-delay: 1.7s; }
-@media (max-width: 820px) {
-  /* on phones the words sit low, over the darker ground, with Doom above them */
+@media (max-width: 820px), (max-aspect-ratio: 4/5) {
+  /* on phones and upright tablets the words sit low, over the darker ground, with the figure above them */
   html.season .hero { align-content: end; padding-bottom: 36px; }
-  html.season .doom::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, .86) 32%, rgba(10, 9, 8, 0) 62%); }
+  html.theme-doom .doom::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, .86) 32%, rgba(10, 9, 8, 0) 62%); }
+  html.theme-xmas .xmas::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, .86) 36%, rgba(10, 9, 8, 0) 56%); }
 }
+
+/* =============== Christmas season (25 December to the end of 1 January): FORGE × KRAMPUS ===============
+   The scene from the FORGE x Krampus artwork: Krampus's clawed hand, shackled and belled, holds a snow globe on a
+   blacksmith's bench; inside it the ruby-glass FORGE mark stands in a tiny snowy forge yard. Built from the PSD:
+   the workshop with its embers, glow and snow but no hand (krampus-base), the hand and globe as you see them
+   (krampus-hand), the globe's inside (a mask that leaves out the claws in front of the glass) and the ruby glow.
+   "The shake": it opens in the dark with only the mark's ruby glow; moonlight comes up on the hand; one claw drags a
+   bright scratch across the glass; the hand gives the globe a small shake, the snow inside swirls round the mark
+   and the bell catches the light; the title lands. Afterwards the snow inside keeps turning and settling, the glow
+   breathes, flakes of three sizes drift past outside, and now and then a glint runs along the scratch. Transform and
+   opacity only; paused while the hero is off screen. Phones show the same artwork, cropped round the globe. */
+.xmas { display: none; }
+html.theme-xmas .xmas { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #05060a; }
+html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(5, 6, 10, .7) 0%, rgba(5, 6, 10, .38) 30%, rgba(5, 6, 10, 0) 52%), linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0) 20%); }
+.xmas-art { position: absolute; left: var(--ax, 0); top: var(--ay, 0); width: var(--aw, 100%); height: var(--ah, 100%); }
+.xmas[data-art="phone"] .xmas-art { -webkit-mask: linear-gradient(180deg, #000 78%, transparent); mask: linear-gradient(180deg, #000 78%, transparent); }
+.xmas.is-shifted .xmas-art { -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); }
+.xmas.is-fitted .xmas-art { -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
+.xmas-art > *, .k-held > * { position: absolute; display: block; }
+.k-base { left: 0; top: 0; width: 100%; height: 100%; }
+/* the hand and globe move as one, turning about the foot of the globe's base */
+.k-held { inset: 0; transform-origin: 58.125% 96.667%; }
+.k-hand { left: 15.694%; top: 10%; width: 84.306%; height: 90%; }
+.k-globe { left: 39.167%; top: 27.556%; width: 37.917%; height: 60.667%;
+  -webkit-mask: url('assets/img/season/krampus-globe-mask.png') 0 0 / 100% 100% no-repeat; mask: url('assets/img/season/krampus-globe-mask.png') 0 0 / 100% 100% no-repeat; }
+.k-globe .ring, .k-globe .turn { position: absolute; inset: 0; }
+.k-scratch { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.k-scratch path { fill: none; stroke-linecap: round; }
+.k-scratch .halo { stroke: rgba(200, 225, 255, .35); stroke-width: 9; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .5; }
+.k-scratch .cut { stroke: #FFFFFF; stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .7; }
+.k-scratch .glint { stroke: #FFFFFF; stroke-width: 5; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; }
+.k-shade { inset: 0; background: #020309; opacity: 0; }
+.k-core { left: 43.542%; top: 35.667%; width: 29.167%; height: 46.667%; mix-blend-mode: screen; opacity: .3; }
+.k-core img { width: 100%; height: 100%; }
+/* the golden glass in the middle of the FORGE mark (the yellow ribbon that runs down its diagonal) glows in a slow
+   loop: the light is cut to that glass alone (krampus-gold-mask, made from the artwork), so the red panes and the
+   frame stay as they are. A warm light breathes over it, and a small brighter light slides along it, end to end. */
+.k-gold { left: 51.389%; top: 42.778%; width: 15.972%; height: 20.556%; mix-blend-mode: screen; overflow: hidden;
+  -webkit-mask: url('assets/img/season/krampus-gold-mask.png') 0 0 / 100% 100% no-repeat; mask: url('assets/img/season/krampus-gold-mask.png') 0 0 / 100% 100% no-repeat; }
+.k-gold b, .k-gold em { position: absolute; display: block; }
+.k-gold b { inset: 0; opacity: .25; background: linear-gradient(225deg, #FFF3C8, #FFD36B 50%, #FFB040); }
+.k-gold em { left: 62.4%; top: -6.2%; width: 30%; height: 37.3%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, #FFFFFF, rgba(255, 246, 210, .85) 40%, rgba(255, 214, 120, 0)); }
+.k-bell { left: 87.2%; top: 74.2%; width: 4.4%; aspect-ratio: 1; margin: -2.2% 0 0 -2.2%; border-radius: 50%; mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 246, 220, .95), rgba(255, 194, 71, .45) 45%, transparent); }
+/* snow: specks, soft out-of-focus flakes and a few crystals, inside the globe and drifting past outside */
+.k-globe i, .k-snow b { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: var(--o); }
+/* outside, each flake falls in a wrapper that only moves and fades (plain numbers, worked out in the script), so the
+   falling runs off the main thread; the flake inside keeps its own size and strength */
+.k-snow i { position: absolute; left: var(--x); top: -4%; opacity: 0; }
+.k-snow b { left: 0; top: 0; }
+.speck { border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 2px rgba(255, 255, 255, .6); }
+.soft { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(255, 255, 255, .45) 45%, rgba(255, 255, 255, 0)); }
+.crystal { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M0-9l-2.2-2.2M0-9l2.2-2.2M0 9l-2.2 2.2M0 9l2.2 2.2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 2px rgba(255, 255, 255, .7)); }
+.k-snow { inset: 0; overflow: hidden; }
+
+/* ---------- the opening (first visit 5 s; a returning visitor 2.6 s) ---------- */
+.has-motion .xmas-art { --dur: 5s; }
+.intro-quick .xmas-art { --dur: 2.6s; }
+.has-motion .xmas:not(.is-on) .xmas-art { visibility: hidden; }
+.has-motion .xmas.is-on .k-shade { animation: k-shade var(--dur) linear both; }
+.has-motion .xmas.is-on .k-core img { animation: k-core var(--dur) linear both; }
+/* (the opening is on the picture and the breathing on its wrapper: two animations of one property on one element kept the page recalculating its styles) */
+.has-motion .xmas.is-on .k-core { animation: k-breathe 6s ease-in-out var(--dur) infinite alternate; }
+.has-motion .xmas.is-on .k-scratch .cut, .has-motion .xmas.is-on .k-scratch .halo { animation: k-cut var(--dur) linear both; }
+.has-motion .xmas.is-on .k-scratch .glint { animation: k-glint 13s ease-in-out calc(var(--dur) + 4s) infinite; }
+.has-motion .xmas.is-on .k-held { animation: k-shake var(--dur) linear both; }
+.has-motion .xmas.is-on .k-bell { animation: k-bell var(--dur) linear both; }
+.has-motion .xmas.is-on .k-gold b { animation: k-gold-breathe 4.2s ease-in-out calc(var(--dur) * .7) infinite alternate; }
+.has-motion .xmas.is-on .k-gold em { animation: k-gold-flow 7s ease-in-out calc(var(--dur) * .75) infinite; }
+.has-motion .xmas.is-on .k-globe .ring { animation: k-swirl 7s cubic-bezier(.12, .7, .2, 1) calc(var(--dur) * .58) both; }
+.has-motion .xmas.is-on .k-globe .ring.ccw { animation-name: k-swirl-ccw; }
+.has-motion .xmas.is-on .k-globe .turn { animation: k-turn var(--t) linear calc(var(--dur) * .58 + 7s) infinite; }
+.has-motion .xmas.is-on .k-globe .turn.ccw { animation-direction: reverse; }
+.xmas.is-away * { animation-play-state: paused !important; }
+@keyframes k-shade { 0%, 10% { opacity: 1; } 30% { opacity: .9; } 58% { opacity: .14; } 72%, 100% { opacity: 0; } }
+@keyframes k-core { 0%, 6% { opacity: 0; } 26% { opacity: 1; } 56% { opacity: .9; } 74%, 100% { opacity: 1; } }
+@keyframes k-breathe { from { opacity: .3; } to { opacity: .55; } }
+@keyframes k-cut { 0%, 40% { stroke-dashoffset: 1; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 78%, 100% { stroke-dashoffset: 0; opacity: .65; } }
+@keyframes k-glint { 0% { stroke-dashoffset: .1; opacity: 0; } 4% { opacity: .9; } 14% { stroke-dashoffset: -1.1; opacity: .9; } 16%, 100% { stroke-dashoffset: -1.1; opacity: 0; } }
+@keyframes k-shake { 0%, 57% { transform: none; } 60% { transform: translateX(-3px) rotate(-1.3deg); } 63.5% { transform: translateX(2px) rotate(1deg); } 67% { transform: rotate(-.55deg); } 70.5% { transform: rotate(.22deg); } 74%, 100% { transform: none; } }
+@keyframes k-bell { 0%, 58% { opacity: 0; } 60.5% { opacity: .9; } 64% { opacity: .2; } 66.5% { opacity: .7; } 76%, 100% { opacity: 0; } }
+@keyframes k-swirl { from { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(320deg) translateY(-3%); } to { transform: rotate(540deg) translateY(0); } }
+@keyframes k-swirl-ccw { from { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-280deg) translateY(-2%); } to { transform: rotate(-460deg) translateY(0); } }
+@keyframes k-turn { to { transform: rotate(360deg); } }
+@keyframes k-gold-breathe { from { opacity: .1; } to { opacity: .62; } }
+@keyframes k-gold-flow { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: .95; } 45% { transform: translate3d(-183%, 188%, 0); opacity: .95; } 55% { transform: translate3d(-183%, 188%, 0); opacity: 0; } 100% { transform: translate3d(0, 0, 0); opacity: 0; } }
 
 /* =============== The storm follows down, through the dots ===============
    Below the hero the storm carries on as the page's own dots: a layer cut on exactly the same dot lattice as the
@@ -405,9 +504,19 @@ html.season.intro-quick .hero .proof { animation-delay: 1.7s; }
 .has-motion .storm-dots.storm-on .pst-ember { animation: pst-ember var(--d) linear var(--dl) infinite; }
 .storm-dots.is-scrolling .pst { animation-play-state: paused; }
 @media print { .storm-dots { display: none; } }
+.storm-dots { opacity: .6; }   /* (2026-12-01) quieter, so the cards on top read clearly */
 @keyframes pst-drift { from { transform: translate3d(-6%, 2vh, 0); } to { transform: translate3d(6%, -3vh, 0); } }
 @keyframes pst-ash { from { transform: translate3d(0, -3vh, 0); } to { transform: translate3d(-3%, 4vh, 0); } }
 @keyframes pst-ember { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: 1; } 80% { opacity: .7; } 100% { transform: translate3d(var(--dx), -86vh, 0); opacity: 0; } }
+/* Christmas: the same layer carries snow instead - cold mist, white flecks drifting down, and flakes that light the dots as they fall */
+html.theme-xmas .pst-smoke { background: linear-gradient(90deg, #9FB3D1, #EEF3FB 45%, #FFFFFF 80%, #CDD8EA); --o: .36; }
+html.theme-xmas .pst-smoke.pst-2 { --o: .24; }
+html.theme-xmas .pst-ash { background: #F4F8FF; --o: .85; }
+html.theme-xmas .pst-ember { bottom: auto; top: -6vh; width: 26px; height: 26px; margin-left: -13px; background: radial-gradient(closest-side, #FFFFFF, #FFFFFF 40%, transparent); }
+html.theme-xmas.has-motion .storm-dots.storm-on .pst-ember { animation-name: pst-flake; }
+html.theme-xmas.has-motion .storm-dots.storm-on .pst-ash { animation-name: pst-snowfall; }
+@keyframes pst-flake { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: .8; } 100% { transform: translate3d(var(--dx), 104vh, 0); opacity: 0; } }
+@keyframes pst-snowfall { from { transform: translate3d(0, -4vh, 0); } to { transform: translate3d(2%, 5vh, 0); } }
 
 /* =============== Doomsday season on the home page (colours follow the drifting heat colours in forge2.css) =============== */
 html.season .card::after { background: linear-gradient(150deg, var(--t-pale), color-mix(in srgb, var(--t-gold) 50%, transparent) 30%, color-mix(in srgb, var(--t-ember) 15%, transparent) 60%, var(--t-ember)); }
@@ -422,6 +531,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <body>
 
 <!-- shared:nav home -->
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#top" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
   <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -453,7 +563,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 </div>
 <!-- /shared:menu -->
 
-<main>
+<main id="main">
   <section class="hero" id="top" aria-label="Introduction">
     <!-- Doomsday season: the scene of Doom before the stained-glass mark (pictures load only in the season) -->
     <div class="doom" aria-hidden="true">
@@ -476,7 +586,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
        (the focus point is his position in the artwork), and the opening starts once the pictures are ready. */
     (() => {
       const root = document.documentElement, doom = document.querySelector('.doom'), hero = doom && doom.closest('.hero');
-      if (!doom || !root.classList.contains('season')) return;
+      if (!doom || !root.classList.contains('theme-doom')) return;
       const art = doom.querySelector('.doom-art'), FX = .62, FY = .48, RATIO = 1440 / 900;
       const fit = () => {
         const w = hero.clientWidth, h = hero.clientHeight;
@@ -487,15 +597,140 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
       };
       fit(); new ResizeObserver(fit).observe(hero);
       // (the title comes later in the page, so its label is changed once the page has been read)
-      addEventListener('DOMContentLoaded', () => { const h1 = hero.querySelector('h1[data-season-label]'); if (h1) h1.setAttribute('aria-label', h1.dataset.seasonLabel); });
+      addEventListener('DOMContentLoaded', () => { const h1 = hero.querySelector('h1[data-label-doom]'); if (h1) h1.setAttribute('aria-label', h1.dataset.labelDoom); });
       const imgs = [...doom.querySelectorAll('img[data-src]')];
       imgs.forEach((i) => { i.src = i.dataset.src; });
       let started = false;
-      const start = () => { if (started) return; started = true; doom.classList.add('is-on'); hero.classList.add('doom-on'); };
+      const start = () => { if (started) return; started = true; doom.classList.add('is-on'); hero.classList.add('doom-on', 'season-on'); };
       Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(start);
       setTimeout(start, 3000);   // a slow connection still gets the scene, in whatever state it has loaded
       // the living scene rests while the hero is off screen
       if ('IntersectionObserver' in window) new IntersectionObserver((en) => doom.classList.toggle('is-away', !en[0].isIntersecting)).observe(hero);
+    })();
+    </script>
+    <!-- Christmas season: FORGE × KRAMPUS (pictures load only in the season) -->
+    <div class="xmas" aria-hidden="true">
+      <div class="xmas-art">
+        <img class="k-base" alt="" width="1440" height="900" data-src="assets/img/season/krampus-base.webp">
+        <div class="k-held">
+          <img class="k-hand" alt="" width="1214" height="810" data-src="assets/img/season/krampus-hand.webp">
+          <span class="k-globe"></span>
+          <span class="k-gold"><b></b><em></em></span>
+          <svg class="k-scratch" viewBox="0 0 1440 900" preserveAspectRatio="none"><path class="halo" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="cut" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="glint" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/></svg>
+        </div>
+        <span class="k-shade"></span>
+        <span class="k-core"><img alt="" width="420" height="420" data-src="assets/img/season/krampus-core.webp"></span>
+        <span class="k-bell"></span>
+        <span class="k-snow"></span>
+      </div>
+    </div>
+    <script>
+    /* The Christmas scene: sized like the Doomsday scene to cover the hero with the globe kept in view (on a tall
+       phone screen the artwork is cropped round the globe at the top, above the words); the snow is made here;
+       the opening starts once the pictures are ready. */
+    (() => {
+      const root = document.documentElement, xm = document.querySelector('.xmas'), hero = xm && xm.closest('.hero');
+      if (!xm || !root.classList.contains('theme-xmas')) return;
+      const art = xm.querySelector('.xmas-art'), RATIO = 1440 / 900, FX = .58, FY = .5, tall = matchMedia('(max-aspect-ratio: 4/5), (max-width: 820px) and (max-aspect-ratio: 5/4)');
+      // The part of the artwork that must always be in view: from the left claws to the bell, and from the top
+      // claws to the foot of the globe's base (in the artwork's own 1440 x 900 pixels).
+      const WIN = { l: 500, r: 1330, t: 85, b: 885 };
+      // how far the words reach to the right (their real text, not their box)
+      const textRight = () => {
+        const copy = hero.querySelector('.copy');   // (the words come after this script in the page)
+        if (!copy) return 0;
+        const left = hero.getBoundingClientRect().left; let right = 0;
+        copy.querySelectorAll('.kicker, h1 .hl-alt.alt-xmas .hl > span, .lede, .acts > *, .proof').forEach((el) => {
+          const rg = document.createRange(); rg.selectNodeContents(el);
+          right = Math.max(right, rg.getBoundingClientRect().right - left);
+        });
+        return right;
+      };
+      const fit = () => {
+        const w = hero.clientWidth, h = hero.clientHeight;
+        let aw, ah, ax, ay, mode = 'cover';
+        if (tall.matches) {
+          // phones and upright tablets: the whole hand, globe and bell across the screen near the top, no larger than
+          // fits above the words (about half the screen's height on a phone, a little more on a tablet)
+          const top = Math.max(40, h * .05), most = w * 1440 / (WIN.r - WIN.l + 40);
+          aw = Math.min(most, h * (w < 600 ? .5 : .58) * RATIO);
+          // tablets: grow the art until the globe's foot nears the words, so it fills the screen edge to edge
+          const copy = hero.querySelector('.copy');
+          if (w >= 600 && copy) {
+            const words = copy.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+            aw = Math.max(aw, Math.min(most, (words - 32 - top) * 900 / (WIN.b - WIN.t + 30) * RATIO));
+          }
+          ah = aw / RATIO;
+          ax = w / 2 - aw * ((WIN.l + WIN.r) / 2 / 1440); ay = top - ah * (WIN.t - 30) / 900;
+          // if it still ends before the right edge, slide it right (the hand and bell stay in view)
+          if (ax + aw < w) ax = w - aw;
+          mode = 'phone';
+        } else {
+          // wide screens: cover the hero if the hand, globe and bell then fit between the words and the right edge;
+          // otherwise the scene shrinks to fit there, and its edges fade into the dark
+          const from = textRight() + 24, room = w - 16 - from;
+          aw = w; ah = w / RATIO; if (ah < h) { ah = h; aw = h * RATIO; }
+          const winW = (WIN.r - WIN.l) / 1440 * aw;
+          if (winW > room) { aw = room * 1440 / (WIN.r - WIN.l); ah = aw / RATIO; mode = 'fit'; }
+          // the window sits in the room on the right of the words; within that the art covers the screen where it can
+          const k = aw / 1440, lo = from - WIN.l * k, hi = w - 16 - WIN.r * k;
+          const centred = from + (room - (WIN.r - WIN.l) * k) / 2 - WIN.l * k;
+          ax = Math.min(hi, Math.max(lo, mode === 'cover' ? Math.min(0, Math.max(w - aw, centred)) : centred));
+          ay = h / 2 - ah * ((WIN.t + WIN.b) / 2 / 900);
+          if (ah >= h) ay = Math.min(0, Math.max(h - ah, ay));
+          if (mode === 'cover' && (ax > 0 || ax + aw < w)) mode = 'shifted';
+          if (mode === 'fit' && ah >= h) mode = 'shifted';
+        }
+        xm.dataset.art = mode === 'phone' ? 'phone' : 'desk';
+        xm.classList.toggle('is-shifted', mode === 'shifted');
+        xm.classList.toggle('is-fitted', mode === 'fit');
+        art.style.setProperty('--aw', aw + 'px'); art.style.setProperty('--ah', ah + 'px');
+        art.style.setProperty('--ax', ax + 'px'); art.style.setProperty('--ay', ay + 'px');
+      };
+      fit(); new ResizeObserver(fit).observe(hero); tall.addEventListener('change', fit);
+      addEventListener('DOMContentLoaded', fit); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+      // snow of three kinds and sizes: inside the globe in turning rings (each ring swirls after the shake, then keeps
+      // turning slowly), outside drifting down at three depths
+      const r = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+      const flake = (i, kind, size, op, extra) => '<i class="' + kind + '" style="--s:' + size.toFixed(1) + 'px;--o:' + op.toFixed(2) + ';' + extra + '"></i>';
+      const inside = (i0, n) => { let h = ''; for (let i = i0; i < i0 + n; i++) { const a = r(i, 1) * 6.283, d = Math.sqrt(r(i, 2)) * 46, k = r(i, 3);
+        const kind = k < .55 ? 'speck' : k < .85 ? 'soft' : 'crystal', size = kind === 'speck' ? 1.8 + r(i, 4) * 1.8 : kind === 'soft' ? 5 + r(i, 4) * 6 : 8 + r(i, 4) * 6;
+        h += flake(i, kind, size, kind === 'soft' ? .45 + r(i, 5) * .3 : .7 + r(i, 5) * .3, '--x:' + (50 + Math.cos(a) * d).toFixed(1) + '%;--y:' + (50 + Math.sin(a) * d).toFixed(1) + '%'); } return h; };
+      xm.querySelector('.k-globe').innerHTML =
+        '<span class="ring"><span class="turn" style="--t:70s">' + inside(0, 34) + '</span></span>' +
+        '<span class="ring ccw"><span class="turn ccw" style="--t:95s">' + inside(40, 26) + '</span></span>' +
+        '<span class="ring"><span class="turn" style="--t:120s">' + inside(80, 18) + '</span></span>';
+      let out = '';
+      const layer = (i0, n, kind, s0, s1, o0, o1, d0, d1, sway) => { for (let i = i0; i < i0 + n; i++) { const sw = Math.round((r(i, 11) - .5) * sway);
+        out += '<i style="--x:' + (r(i, 8) * 100).toFixed(1) + '%;--d:' + (d0 + r(i, 9) * (d1 - d0)).toFixed(1) + 's;--dl:-' + (r(i, 10) * d1).toFixed(1) + 's;--sw:' + sw + 'px;--sb:' + Math.round(sw * -.5) + 'px">' +
+          '<b class="' + kind + '" style="--s:' + (s0 + r(i, 6) * (s1 - s0)).toFixed(1) + 'px;--o:' + (o0 + r(i, 7) * (o1 - o0)).toFixed(2) + '"></b></i>'; } };
+      layer(200, 26, 'speck', 1, 1.8, .3, .6, 15, 24, 60);     // far: fine specks, slow
+      layer(300, 12, 'crystal', 5, 8, .45, .75, 10, 15, 110);  // middle: small crystals
+      layer(400, 6, 'soft', 12, 22, .14, .26, 6, 9, 180);      // near: big soft flakes, out of focus, quick
+      xm.querySelector('.k-snow').innerHTML = out;
+      // (the title comes later in the page, so its label is changed once the page has been read)
+      addEventListener('DOMContentLoaded', () => { const h1 = hero.querySelector('h1[data-label-xmas]'); if (h1) h1.setAttribute('aria-label', h1.dataset.labelXmas); });
+      const imgs = [...xm.querySelectorAll('img[data-src]')];
+      imgs.forEach((i) => { i.src = i.dataset.src; });
+      let started = false;
+      // the flakes outside the globe fall by the Web Animations API in plain numbers (stylesheet animations reading
+      // custom properties ran on the main thread)
+      let falls = [];
+      const fall = () => {
+        if (!root.classList.contains('has-motion')) return;
+        const lead = (parseFloat(getComputedStyle(art).getPropertyValue('--dur')) || 5) * 300;
+        falls = [...xm.querySelectorAll('.k-snow i')].map((el) => {
+          const cs = el.style, d = parseFloat(cs.getPropertyValue('--d')) * 1000, dl = parseFloat(cs.getPropertyValue('--dl')) * 1000;
+          const sw = cs.getPropertyValue('--sw').trim(), sb = cs.getPropertyValue('--sb').trim();
+          return el.animate([{ transform: 'translate3d(0, 0, 0)', opacity: 0 }, { opacity: 1, offset: .08 }, { transform: 'translate3d(' + sw + ', 55vh, 0)', offset: .5 },
+            { opacity: 1, offset: .92 }, { transform: 'translate3d(' + sb + ', 112vh, 0)', opacity: 0 }], { duration: d, delay: lead + dl, iterations: Infinity });
+        });
+      };
+      const start = () => { if (started) return; started = true; xm.classList.add('is-on'); hero.classList.add('season-on', 'xmas-on'); fall(); };
+      Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(start);
+      setTimeout(start, 3000);   // a slow connection still gets the scene, in whatever state it has loaded
+      // the living scene rests while the hero is off screen
+      if ('IntersectionObserver' in window) new IntersectionObserver((en) => { const away = !en[0].isIntersecting; xm.classList.toggle('is-away', away); falls.forEach((a) => (away ? a.pause() : a.play())); }).observe(hero);
     })();
     </script>
     <div class="lattice" data-paper-shader aria-hidden="true"></div>
@@ -506,7 +741,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
     <div class="copy">
       <span class="kicker">Thinura Anjana <b>/</b> FORGE Studio</span>
-      <h1 aria-label="Enter the world of FORGE." data-season-label="FORGE × Doomsday."><span class="hl" aria-hidden="true"><span>Enter the world</span></span><span class="hl" aria-hidden="true"><span>of <span class="gold forge-word"><i style="--k:0">F</i><i style="--k:1">O</i><i style="--k:2">R</i><i style="--k:3">G</i><i style="--k:4">E</i><i style="--k:5">.</i></span></span></span><span class="hl-alt" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold doom-word"><i style="--k:0">D</i><i style="--k:1">O</i><i style="--k:2">O</i><i style="--k:3">M</i><i style="--k:4">S</i><i style="--k:5">D</i><i style="--k:6">A</i><i style="--k:7">Y</i><i style="--k:8">.</i></span></span></span></span></h1>
+      <h1 aria-label="Enter the world of FORGE." data-label-doom="FORGE × Doomsday." data-label-xmas="FORGE × Krampus."><span class="hl" aria-hidden="true"><span>Enter the world</span></span><span class="hl" aria-hidden="true"><span>of <span class="gold forge-word"><i style="--k:0">F</i><i style="--k:1">O</i><i style="--k:2">R</i><i style="--k:3">G</i><i style="--k:4">E</i><i style="--k:5">.</i></span></span></span><span class="hl-alt alt-doom" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold doom-word season-word"><i style="--k:0">D</i><i style="--k:1">O</i><i style="--k:2">O</i><i style="--k:3">M</i><i style="--k:4">S</i><i style="--k:5">D</i><i style="--k:6">A</i><i style="--k:7">Y</i><i style="--k:8">.</i></span></span></span></span><span class="hl-alt alt-xmas" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold xmas-word season-word"><i style="--k:0">K</i><i style="--k:1">R</i><i style="--k:2">A</i><i style="--k:3">M</i><i style="--k:4">P</i><i style="--k:5">U</i><i style="--k:6">S</i><i style="--k:7">.</i></span></span></span></span></h1>
       <p class="lede"><b>Film posters, campaigns and brand identity</b>, designed by hand since 2019. Seven years, 200+ designs.</p>
       <div class="acts">
         <a class="btn primary glass-gold" href="#work">See the work <span aria-hidden="true">→</span></a>
@@ -648,15 +883,17 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts home -->
-<script src="assets/js/site.js?v=20261130b"></script>
-<script src="assets/js/portrait-burn.js?v=20261130b" defer></script>
-<script src="assets/js/forge-motion.js?v=20261130b" defer></script>
+<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/snow.js?v=20261202a" defer></script>
+<script src="assets/js/portrait-burn.js?v=20261202a" defer></script>
+<script src="assets/js/forge-motion.js?v=20261202a" defer></script>
 <!-- /shared:scripts -->
 <script>
-/* FORGE × DOOMSDAY. is sized to fit the title's width at any screen size (only matters in the season) */
+/* The season title (FORGE × DOOMSDAY. or FORGE × KRAMPUS.) is sized to fit the title's width at any screen size */
 (() => {
-  const alt = document.querySelector('.hl-alt'), h1 = alt && alt.closest('h1');
-  if (!alt || !document.documentElement.classList.contains('season')) return;
+  const root = document.documentElement;
+  const alt = document.querySelector(root.classList.contains('theme-xmas') ? '.hl-alt.alt-xmas' : '.hl-alt.alt-doom'), h1 = alt && alt.closest('h1');
+  if (!alt || !root.classList.contains('season')) return;
   const fit = () => {
     const line = alt.querySelector('.hl:nth-child(2) > span');
     alt.style.setProperty('--fit', 1);
@@ -675,7 +912,8 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
   if (!plate || !work || !('IntersectionObserver' in window)) return;
   const r = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
   let html = '<span class="pst pst-smoke"></span><span class="pst pst-smoke pst-2"></span><span class="pst pst-ash"></span>';
-  for (let i = 0; i < 9; i++) {
+  const flakes = document.documentElement.classList.contains('theme-xmas') ? 16 : 9;   // Christmas: snowflakes instead of embers
+  for (let i = 0; i < flakes; i++) {
     html += '<span class="pst pst-ember" style="--x:' + (6 + r(i, 1) * 88).toFixed(1) + '%;--d:' + (9 + r(i, 3) * 8).toFixed(1) + 's;--dl:-' + (r(i, 4) * 14).toFixed(1) + 's;--dx:' + Math.round((r(i, 5) - .5) * 160) + 'px"></span>';
   }
   const storm = document.createElement('div');
@@ -737,8 +975,9 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
 </script>
 <script type="module">
-import { ShaderMount } from './assets/vendor/paper-shaders/shader-mount.js';
-import { heatmapFragmentShader } from './assets/vendor/paper-shaders/shaders/heatmap.js';
+// (in a season the heat and the grid never start, so their shader code is not even downloaded)
+const [{ ShaderMount }, { heatmapFragmentShader }] = document.documentElement.classList.contains('season') ? [{}, {}]
+  : await Promise.all([import('./assets/vendor/paper-shaders/shader-mount.js'), import('./assets/vendor/paper-shaders/shaders/heatmap.js')]);
 
 const box = document.querySelector('.heat');
 const still = !document.documentElement.classList.contains('has-motion');

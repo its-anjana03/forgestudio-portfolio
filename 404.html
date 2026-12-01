@@ -15,14 +15,17 @@
     try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
     if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
     if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
-    // Doomsday season: on until the end of 24 December on the visitor's own clock (?season=off / ?season=on to preview)
-    var q = location.search, season = Date.now() < new Date(2026, 11, 25).getTime();
-    if (/season=off/.test(q)) season = false; if (/season=on/.test(q)) season = true;
-    if (season) root.classList.add('season', 'is-green', 'green-now');
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
+    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
+    if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="/assets/img/forge-mark.svg">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261130b">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261202a">
 <!-- (paths start at / so this page works at any address that does not exist) -->
 <style>
 .nf { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 48px clamp(18px, 3vw, 44px); text-align: center; position: relative; overflow: hidden; }
@@ -52,6 +55,7 @@
   </div>
 </main>
 <p class="toast" role="status" aria-live="polite"></p>
-<script src="/assets/js/site.js?v=20261130b"></script>
+<script src="/assets/js/site.js?v=20261202a"></script>
+<script src="/assets/js/snow.js?v=20261202a" defer></script>
 </body>
 </html>

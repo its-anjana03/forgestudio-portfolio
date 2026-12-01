@@ -36,14 +36,17 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 │   ├── js/forge-motion.js             The motion switch for computers that ask for less motion
 │   ├── vendor/paper-shaders/          The hero's heat (Paper Shaders, Apache-2.0), only the files it needs
 │   ├── fonts/                         General Sans, plus Instrument Sans and Serif for the Foundry
-│   ├── img/                           Optimised WebP images, grouped by project
+│   ├── img/                           Optimised WebP images, grouped by project (big posters also have -800 phone copies)
 │   │   ├── hero/                      The mark's heat map, prepared once so visitors' computers never do it
 │   │   ├── work/                      The six project cards on the home page
-│   │   ├── season/                    The Doomsday season: stained-glass mark, tab icon, share picture
+│   │   ├── season/                    The seasons (Doomsday, Christmas): scene layers, glass marks, tab icons, share pictures
 │   │   ├── og/                        1200x630 social share cards
+│   │   ├── icon-192.png, icon-512.png  Home-screen icons (site.webmanifest)
 │   │   └── forge-mark.svg             The FORGE mark (also the favicon)
 │   └── video/thanthi-tv-vijayism.mp4  Thanthi TV broadcast clip
 ├── files/Thinura-Anjana-Resume-2026.pdf
+├── favicon.ico, apple-touch-icon.png  The tab icon for older browsers and apps, and the iPhone home-screen icon
+├── site.webmanifest                   Name, colours and icons for "Add to Home Screen"
 ├── CNAME                              Custom domain: forgestudio.web.lk
 ├── .nojekyll                          Serve files as-is on GitHub Pages
 ├── robots.txt, sitemap.xml            Search engines
@@ -112,26 +115,63 @@ unless a page is named.
 Only `transform`, `opacity` and `clip-path` move, apart from the short heat pass on headings; anything tied to the
 scroll is run by the browser itself where it can (`animation-timeline`), so a slow computer only pays while things land.
 
-## The Doomsday season (until the end of 24 December 2026)
+## The seasons: Doomsday, then Christmas
 
-For Avengers: Doomsday (in cinemas 18 December) the site takes on the green of the stained-glass mark, then goes
-back to gold by itself.
+Two seasons take over the site in turn, each on the visitor's own clock, then it goes back to the FORGE golds by itself:
 
-- **When:** each page's `<head>` script adds `season` to the page while the visitor's own clock is before
-  25 December 2026. To end it early, or move the date, change `new Date(2026, 11, 25)` in `tools/shared/head.html`
-  (and in `404.html`), then run `node tools/shared.js`.
-- **Preview:** add `?season=off` to any address to see the normal site, or `?season=on` to see the season after it ends.
-- **How it plays:** every page opens straight in the Doomsday greens. The home hero becomes the artwork
-  `FORGE X DOOMSDAY` (Doom before the stained-glass mark), built from the PSD's layers into
-  `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice behind the mark (each flash
-  shows the scene for a moment), the glass then lights from behind with Doom standing dark against it, and the world
-  comes up around him as the title FORGE × DOOMSDAY. lands. Afterwards the glass breathes, a veil of atmosphere
-  drifts and embers rise; all of it rests while the hero is off screen. The hero's heat and dot lattice do not run
-  in the season. The nav mark and the browser tab icon change too.
-- **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) at the end of `site.css`.
-- **Share picture:** the home page's share tags point at `assets/img/season/og-doomsday.jpg` for the season.
-  **After the season, switch them back** to `assets/img/og/home.jpg` in `index.html` (two lines: `og:image` and
-  `twitter:image`); share pictures cannot change by date on their own.
+| Season | On | Look |
+|---|---|---|
+| **Doomsday** (Avengers: Doomsday, in cinemas 18 December) | until the end of 24 December 2026 | the green of the stained-glass mark |
+| **Christmas** (FORGE × KRAMPUS) | 25 December 2026 to the end of 1 January 2027 | FORGE gold over crimson heat, the ruby-glass mark |
+
+- **When:** each page's `<head>` script adds `season` plus `theme-doom` or `theme-xmas` to the page. To move a date,
+  change `new Date(2026, 11, 25)` (Christmas starts) or `new Date(2027, 0, 2)` (Christmas ends) in
+  `tools/shared/head.html` and in `404.html`, then run `node tools/shared.js`.
+- **Preview:** add `?season=doom`, `?season=xmas` or `?season=off` to any address (`?season=on` = Doomsday).
+- **The dots** behind every page (and the storm dots under Selected Work) sit at a little over half their old strength
+  since 1 December 2026, so cards and text read clearly in every look.
+- **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) in `site.css`, one set per
+  theme; everything that glows follows them. The nav mark and the browser tab icon change to the season's glass mark.
+- **Doomsday on the home page:** the hero becomes the artwork `FORGE X DOOMSDAY` (Doom before the stained-glass mark),
+  built from the PSD's layers into `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice
+  behind the mark, the glass lights from behind with Doom standing dark against it, and the world comes up as the
+  title FORGE × DOOMSDAY. lands. The storm then carries on below the hero, in the page's dots.
+- **Christmas on the home page:** the hero becomes the artwork `FORGE x Krampus` (`D:FORGE x Krampus.psd`, 1440 x 900):
+  Krampus's clawed, shackled and belled hand holds a snow globe on a blacksmith's bench, with the ruby-glass FORGE mark
+  inside. Built from the PSD into `assets/img/season/krampus-*`: the workshop with its embers, glow and snow but no hand
+  (`krampus-base`, rebuilt from the PSD's layers), the hand and globe cut from the finished picture (`krampus-hand`),
+  the ruby glow (`krampus-core`) and a mask of the inside of the glass that leaves out the claws in front of it
+  (`krampus-globe-mask`). "The shake": it opens in the dark with only the ruby glow; moonlight comes up on the hand; a
+  claw drags a bright scratch across the glass; the hand gives the globe a small shake (turning about the foot of its
+  base), the snow inside swirls and the bell catches the light; FORGE × KRAMPUS. lands. Afterwards the snow inside
+  keeps turning, the glow breathes, flakes of three kinds and sizes (specks, crystals, big soft ones) drift past, and
+  now and then a glint runs along the scratch, and the golden glass ribbon through the middle of the mark glows in a
+  slow loop: a warm light breathes in it, and a small hot light runs down it from top right to bottom left. Both stay
+  inside the gold glass only (`krampus-gold-mask.png`, the ribbon traced from the PSD). Below the hero the storm in the
+  dots becomes snow.
+- **Fitting the Krampus scene:** the script in `index.html` keeps the hand, the globe and the bell (a window of the
+  artwork, `WIN` in the script) fully on screen at every size. Phones and upright tablets (any screen taller than 4:5,
+  and screens up to 820 wide that are not landscape) show the artwork at the top with the words low on the screen. On
+  phones the whole window fits the width; on tablets the art grows until the globe's foot nears the words, so it
+  reaches both screen edges with no empty band. Wide screens keep the full-bleed scene when it
+  fits beside the words; otherwise it measures where the words end and slides (or, on narrow ones, shrinks) the scene
+  so the window sits in the space to their right, with soft faded edges.
+- **Snow on every page (Christmas only):** `assets/js/snow.js` (loaded on every page, the 404 and the Foundry) drops soft
+  snow from just under the nav: tiny specks, soft uneven flakes, small clumps and a few turning crystals of two designs,
+  each with its own size, speed and sway (38 flakes, 22 on phones). It never catches clicks, and it is off for computers
+  that ask for less motion. The Foundry's own head script turns on the Christmas look in the same dates.
+- **Going live:** the Christmas version waits on `preview` under the tag `xmas-2026`. The GitHub Action
+  `.github/workflows/christmas.yml` (on `main`) merges that tag into `main` on 24 December at 12:00 UTC (Doomsday keeps
+  running until each visitor's own midnight), switches the share picture to the Krampus scene at midnight in Sri Lanka
+  going into 25 December, and back to the FORGE picture at midnight going into 2 January. Each step has a back-up time
+  later the same day (GitHub can delay or drop scheduled runs) and is safe to run twice; run it by hand with step
+  `skip` to check that GitHub still accepts the job. If anything changes on
+  `preview` before then, move the tag to the new commit (`git tag -f xmas-2026 && git push -f origin xmas-2026`).
+- In both seasons the hero's heat mark and dot lattice do not run (their shader code is not even downloaded), the
+  season's main pictures are preloaded from the head script, and everything rests while the hero is off screen.
+- **Share picture:** share pictures cannot change by date on their own. The home page's share tags point at
+  `assets/img/season/og-doomsday.jpg`; on 25 December switch them to `assets/img/season/og-xmas.jpg` (the Krampus scene), and after
+  1 January back to `assets/img/og/home.jpg` (two lines in `index.html`: `og:image` and `twitter:image`).
 
 ## The Foundry (`/foundry/`)
 
@@ -275,7 +315,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261130b`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261202a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");
