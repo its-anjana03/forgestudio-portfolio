@@ -13,11 +13,21 @@
     var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
     if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
     if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
+{{#home}}
+    // the season's main pictures start downloading now, not when the hero's script finds them
+    // (out of season the heat shader's code is fetched early instead)
+    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: ['krampus-base', 'krampus-hand'] }[theme] || [];
+    pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
+      l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
+    if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
+{{/home}}
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 {{#home}}
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 {{/home}}

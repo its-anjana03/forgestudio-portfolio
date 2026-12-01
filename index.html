@@ -32,17 +32,24 @@
     var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
     if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
     if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
+    // the season's main pictures start downloading now, not when the hero's script finds them
+    // (out of season the heat shader's code is fetched early instead)
+    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: ['krampus-base', 'krampus-hand'] }[theme] || [];
+    pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
+      l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
+    if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/forge-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261201c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 <!-- /shared:head -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://forgestudio.web.lk/#thinura","name":"Thinura Anjana","jobTitle":"Marketing Executive & Creative Designer","description":"Designer behind FORGE Studio: cinematic posters, brand identity, campaign design and UI/UX.","worksFor":{"@type":"Organization","name":"Jeewa Education"},"url":"https://forgestudio.web.lk/","image":"https://forgestudio.web.lk/assets/img/og/home.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"SLIIT"},"knowsAbout":["Poster design","Brand identity","Campaign design","UI/UX design","Graphic design"],"award":["Featured on Thanthi TV, 2022","First place of 200, Best Watch Design, Academy of Graphics, 2022"],"sameAs":["https://www.behance.net/thinuraanjana3","https://www.linkedin.com/in/thinura-anjana-7a4060306"]},{"@type":"WebSite","@id":"https://forgestudio.web.lk/#site","name":"FORGE Studio","url":"https://forgestudio.web.lk/","inLanguage":"en","author":{"@id":"https://forgestudio.web.lk/#thinura"}},{"@type":"Organization","@id":"https://forgestudio.web.lk/#studio","name":"FORGE Studio","alternateName":"Master Creations","url":"https://forgestudio.web.lk/","logo":"https://forgestudio.web.lk/assets/img/forge-mark.svg","foundingDate":"2020","founder":{"@id":"https://forgestudio.web.lk/#thinura"},"sameAs":["https://www.instagram.com/forgestudio_lk/","https://www.facebook.com/profile.php?id=100092078202061","https://x.com/forgestudio_lk"]}]}
 </script>
-<link rel="modulepreload" href="assets/vendor/paper-shaders/shader-mount.js">
 <style>
 /* The home page. The hero: the FORGE mark with heat running through it.
    Effect: Paper Shaders "Heatmap" (Apache-2.0), self-hosted in assets/vendor/paper-shaders, only the files it needs.
@@ -376,8 +383,8 @@ html.season.intro-quick .hero .kicker { animation-delay: 1s; }
 html.season.intro-quick .hero .lede { animation-delay: 1.5s; }
 html.season.intro-quick .hero .acts { animation-delay: 1.6s; }
 html.season.intro-quick .hero .proof { animation-delay: 1.7s; }
-@media (max-width: 820px) {
-  /* on phones the words sit low, over the darker ground, with the figure above them */
+@media (max-width: 820px), (max-aspect-ratio: 4/5) {
+  /* on phones and upright tablets the words sit low, over the darker ground, with the figure above them */
   html.season .hero { align-content: end; padding-bottom: 36px; }
   html.theme-doom .doom::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, .86) 32%, rgba(10, 9, 8, 0) 62%); }
   html.theme-xmas .xmas::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, .86) 36%, rgba(10, 9, 8, 0) 56%); }
@@ -524,6 +531,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <body>
 
 <!-- shared:nav home -->
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#top" aria-label="FORGE Studio, home"><img src="assets/img/forge-mark.svg" alt="" width="28" height="24"><span><b>FORGE</b> Studio</span></a>
   <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -555,7 +563,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 </div>
 <!-- /shared:menu -->
 
-<main>
+<main id="main">
   <section class="hero" id="top" aria-label="Introduction">
     <!-- Doomsday season: the scene of Doom before the stained-glass mark (pictures load only in the season) -->
     <div class="doom" aria-hidden="true">
@@ -623,7 +631,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
     (() => {
       const root = document.documentElement, xm = document.querySelector('.xmas'), hero = xm && xm.closest('.hero');
       if (!xm || !root.classList.contains('theme-xmas')) return;
-      const art = xm.querySelector('.xmas-art'), RATIO = 1440 / 900, FX = .58, FY = .5, tall = matchMedia('(max-aspect-ratio: 4/5)');
+      const art = xm.querySelector('.xmas-art'), RATIO = 1440 / 900, FX = .58, FY = .5, tall = matchMedia('(max-aspect-ratio: 4/5), (max-width: 820px) and (max-aspect-ratio: 5/4)');
       // The part of the artwork that must always be in view: from the left claws to the bell, and from the top
       // claws to the foot of the globe's base (in the artwork's own 1440 x 900 pixels).
       const WIN = { l: 500, r: 1330, t: 85, b: 885 };
@@ -644,8 +652,18 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
         if (tall.matches) {
           // phones and upright tablets: the whole hand, globe and bell across the screen near the top, no larger than
           // fits above the words (about half the screen's height on a phone, a little more on a tablet)
-          aw = Math.min(w * 1440 / (WIN.r - WIN.l + 40), h * (w < 600 ? .5 : .58) * RATIO); ah = aw / RATIO;
-          ax = w / 2 - aw * ((WIN.l + WIN.r) / 2 / 1440); ay = Math.max(40, h * .05) - ah * (WIN.t - 30) / 900;
+          const top = Math.max(40, h * .05), most = w * 1440 / (WIN.r - WIN.l + 40);
+          aw = Math.min(most, h * (w < 600 ? .5 : .58) * RATIO);
+          // tablets: grow the art until the globe's foot nears the words, so it fills the screen edge to edge
+          const copy = hero.querySelector('.copy');
+          if (w >= 600 && copy) {
+            const words = copy.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+            aw = Math.max(aw, Math.min(most, (words - 32 - top) * 900 / (WIN.b - WIN.t + 30) * RATIO));
+          }
+          ah = aw / RATIO;
+          ax = w / 2 - aw * ((WIN.l + WIN.r) / 2 / 1440); ay = top - ah * (WIN.t - 30) / 900;
+          // if it still ends before the right edge, slide it right (the hand and bell stay in view)
+          if (ax + aw < w) ax = w - aw;
           mode = 'phone';
         } else {
           // wide screens: cover the hero if the hand, globe and bell then fit between the words and the right edge;
@@ -865,10 +883,10 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts home -->
-<script src="assets/js/site.js?v=20261201c"></script>
-<script src="assets/js/snow.js?v=20261201c" defer></script>
-<script src="assets/js/portrait-burn.js?v=20261201c" defer></script>
-<script src="assets/js/forge-motion.js?v=20261201c" defer></script>
+<script src="assets/js/site.js?v=20261202a"></script>
+<script src="assets/js/snow.js?v=20261202a" defer></script>
+<script src="assets/js/portrait-burn.js?v=20261202a" defer></script>
+<script src="assets/js/forge-motion.js?v=20261202a" defer></script>
 <!-- /shared:scripts -->
 <script>
 /* The season title (FORGE × DOOMSDAY. or FORGE × KRAMPUS.) is sized to fit the title's width at any screen size */
@@ -957,8 +975,9 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
 </script>
 <script type="module">
-import { ShaderMount } from './assets/vendor/paper-shaders/shader-mount.js';
-import { heatmapFragmentShader } from './assets/vendor/paper-shaders/shaders/heatmap.js';
+// (in a season the heat and the grid never start, so their shader code is not even downloaded)
+const [{ ShaderMount }, { heatmapFragmentShader }] = document.documentElement.classList.contains('season') ? [{}, {}]
+  : await Promise.all([import('./assets/vendor/paper-shaders/shader-mount.js'), import('./assets/vendor/paper-shaders/shaders/heatmap.js')]);
 
 const box = document.querySelector('.heat');
 const still = !document.documentElement.classList.contains('has-motion');

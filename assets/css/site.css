@@ -347,3 +347,15 @@ html.season.is-green .brand .glass-mark { opacity: 1; }
 html.season.is-green .brand img:not(.glass-mark) { opacity: 0; transition: opacity 2.4s ease; }
 
 
+
+/* Touch areas: links set in small type get a hit area about 44px high (and wide enough for a thumb) without moving
+   anything: the padding reaches past the words and the negative margin takes the same space back. */
+.socials-row a, .back-row a, .foot-bottom a, .pane > a { padding: 11px 12px; margin: -11px -12px; }
+.socials-row a[href*="x.com"] { padding-inline: 17px; margin-inline: -17px; }   /* the one-letter "X" */
+.brand { padding-block: 10px; margin-block: -10px; }
+/* phone-sized copies of the big posters come through <picture>; the wrapper itself takes no part in the layout */
+picture { display: contents; }
+/* "Skip to content": the first stop for keyboard users, out of sight until it has focus */
+.skip { position: fixed; top: 10px; left: 10px; z-index: 300; padding: 12px 18px; border-radius: 999px; background: #FFC247; color: #0A0908;
+  font-weight: 600; font-size: 15px; transform: translateY(-160%); transition: transform .3s ease; }
+.skip:focus, .skip:focus-visible { transform: none; }

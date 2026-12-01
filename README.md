@@ -36,14 +36,17 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 │   ├── js/forge-motion.js             The motion switch for computers that ask for less motion
 │   ├── vendor/paper-shaders/          The hero's heat (Paper Shaders, Apache-2.0), only the files it needs
 │   ├── fonts/                         General Sans, plus Instrument Sans and Serif for the Foundry
-│   ├── img/                           Optimised WebP images, grouped by project
+│   ├── img/                           Optimised WebP images, grouped by project (big posters also have -800 phone copies)
 │   │   ├── hero/                      The mark's heat map, prepared once so visitors' computers never do it
 │   │   ├── work/                      The six project cards on the home page
 │   │   ├── season/                    The seasons (Doomsday, Christmas): scene layers, glass marks, tab icons, share pictures
 │   │   ├── og/                        1200x630 social share cards
+│   │   ├── icon-192.png, icon-512.png  Home-screen icons (site.webmanifest)
 │   │   └── forge-mark.svg             The FORGE mark (also the favicon)
 │   └── video/thanthi-tv-vijayism.mp4  Thanthi TV broadcast clip
 ├── files/Thinura-Anjana-Resume-2026.pdf
+├── favicon.ico, apple-touch-icon.png  The tab icon for older browsers and apps, and the iPhone home-screen icon
+├── site.webmanifest                   Name, colours and icons for "Add to Home Screen"
 ├── CNAME                              Custom domain: forgestudio.web.lk
 ├── .nojekyll                          Serve files as-is on GitHub Pages
 ├── robots.txt, sitemap.xml            Search engines
@@ -147,8 +150,10 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
   inside the gold glass only (`krampus-gold-mask.png`, the ribbon traced from the PSD). Below the hero the storm in the
   dots becomes snow.
 - **Fitting the Krampus scene:** the script in `index.html` keeps the hand, the globe and the bell (a window of the
-  artwork, `WIN` in the script) fully on screen at every size. Phones and upright tablets show the artwork at the top,
-  scaled so the whole window fits the width and stays above the words. Wide screens keep the full-bleed scene when it
+  artwork, `WIN` in the script) fully on screen at every size. Phones and upright tablets (any screen taller than 4:5,
+  and screens up to 820 wide that are not landscape) show the artwork at the top with the words low on the screen. On
+  phones the whole window fits the width; on tablets the art grows until the globe's foot nears the words, so it
+  reaches both screen edges with no empty band. Wide screens keep the full-bleed scene when it
   fits beside the words; otherwise it measures where the words end and slides (or, on narrow ones, shrinks) the scene
   so the window sits in the space to their right, with soft faded edges.
 - **Snow on every page (Christmas only):** `assets/js/snow.js` (loaded on every page, the 404 and the Foundry) drops soft
@@ -158,9 +163,12 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
 - **Going live:** the Christmas version waits on `preview` under the tag `xmas-2026`. The GitHub Action
   `.github/workflows/christmas.yml` (on `main`) merges that tag into `main` on 24 December at 12:00 UTC (Doomsday keeps
   running until each visitor's own midnight), switches the share picture to the Krampus scene at midnight in Sri Lanka
-  going into 25 December, and back to the FORGE picture at midnight going into 2 January. If anything changes on
+  going into 25 December, and back to the FORGE picture at midnight going into 2 January. Each step has a back-up time
+  later the same day (GitHub can delay or drop scheduled runs) and is safe to run twice; run it by hand with step
+  `skip` to check that GitHub still accepts the job. If anything changes on
   `preview` before then, move the tag to the new commit (`git tag -f xmas-2026 && git push -f origin xmas-2026`).
-- In both seasons the hero's heat mark and dot lattice do not run, and everything rests while the hero is off screen.
+- In both seasons the hero's heat mark and dot lattice do not run (their shader code is not even downloaded), the
+  season's main pictures are preloaded from the head script, and everything rests while the hero is off screen.
 - **Share picture:** share pictures cannot change by date on their own. The home page's share tags point at
   `assets/img/season/og-doomsday.jpg`; on 25 December switch them to `assets/img/season/og-xmas.jpg` (the Krampus scene), and after
   1 January back to `assets/img/og/home.jpg` (two lines in `index.html`: `og:image` and `twitter:image`).
@@ -307,7 +315,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261201c`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261202a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");

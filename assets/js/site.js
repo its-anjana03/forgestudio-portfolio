@@ -109,7 +109,7 @@ window.forgeTrack = (name, label) => {
   const show = (i) => {
     at = (i + items.length) % items.length;
     const src = items[at].querySelector('img');
-    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    img.src = src.closest('picture') ? src.src : src.currentSrc || src.src;   // (the viewer always shows the full-size poster) img.alt = src.alt;
     title.textContent = items[at].dataset.title || src.alt;
     count.textContent = (at + 1) + ' / ' + items.length;
   };
