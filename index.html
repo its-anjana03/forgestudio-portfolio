@@ -37,7 +37,7 @@
     // big and retina screens (not phones) get the Christmas art at twice the size
     var big = theme === 'xmas' && innerWidth >= 600 && innerWidth * (window.devicePixelRatio || 1) >= 1500;
     if (big) root.dataset.art2x = '';
-    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
+    var pics = { doom: ['doom-back-1440', 'doom-mark', 'doom-front'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
     pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
       l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
     if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
@@ -47,7 +47,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202b">
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 <!-- /shared:head -->
 <script type="application/ld+json">
@@ -301,7 +301,14 @@ html.season .hero .heat, html.season .hero .lattice { display: none; }
 /* the artwork's own box (1440 x 900), sized by the script below the hero to cover the hero with Doom kept in view;
    every layer is placed inside it in the artwork's own proportions, so they always line up */
 .doom-art { position: absolute; left: var(--ax, 0); top: var(--ay, 0); width: var(--aw, 100%); height: var(--ah, 100%); }
-.doom-art > * { position: absolute; display: block; }
+.doom-art > *, .doom-art .d-px > * { position: absolute; display: block; }
+/* depth layers (cut from the PSD with the finished grade): the clean plate, the glass mark, Doom. Each sits in a
+   full-size wrapper so it can move at its own speed when the page scrolls (see "Tied to the scroll" below). */
+.doom-art .d-px { inset: 0; }
+/* Doom's cut-out ends in a straight line at the foot of the artwork: feather it, so it never shows as he rises */
+.doom-art .d-pd { -webkit-mask: linear-gradient(180deg, #000 88%, transparent 100%); mask: linear-gradient(180deg, #000 88%, transparent 100%); }
+.d-mark { left: 39.17%; top: 6.11%; width: 50.35%; height: 67.67%; }
+.d-doom { left: 44.86%; top: 29.22%; width: 42.64%; height: 70.78%; }
 .d-base { left: 0; top: 0; width: 100%; height: 100%; }
 .d-atmo { left: -.07%; top: -21.78%; width: 100.14%; height: 121.78%; mix-blend-mode: screen; opacity: .28; }
 .d-shade { inset: 0; background: #020402; opacity: 0; }
@@ -354,8 +361,29 @@ html.season .hero .copy { z-index: 2; }
 @keyframes d-ember { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 12% { opacity: .95; } 80% { opacity: .5; } 100% { transform: translate3d(var(--dx), -62vh, 0); opacity: 0; } }
 /* leaving the hero, the scene sinks back a little */
 @supports (animation-timeline: view()) {
-  html.theme-doom.has-motion .hero .doom, html.theme-xmas.has-motion .hero .xmas { animation: doom-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-  @keyframes doom-out { to { translate: 0 10vh; scale: 1.05; opacity: .55; } }
+  /* Krampus parallax: the workshop lags far behind the page, the hand with its globe hardly at all, so the globe
+     rises out of the room; the words drift down and fade; the scene sinks into black */
+  html.theme-xmas.has-motion .hero .xmas { animation: doom-fade linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-xmas.has-motion .xmas .k-pb { animation: dpx-back linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-xmas.has-motion .xmas .k-pf { animation: dpx-doom linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-xmas.has-motion .hero .copy { animation: dpx-copy linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+  /* Doomsday parallax: scrolling down, every layer lags behind the page by its depth (the ruins and sky most,
+     the glass mark less, Doom least), so Doom rises out of the scene; the words drift down and fade; the whole
+     scene sinks into black. Run by the compositor, so it costs nothing on a slow computer. */
+  html.theme-doom.has-motion .hero .doom { animation: doom-fade linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-doom.has-motion .doom .d-pb { animation: dpx-back linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-doom.has-motion .doom .d-pm { animation: dpx-mark linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  /* the glass's added glow has a Doom-shaped hole that only lines up at rest: it fades out as soon as the layers part,
+     so it never washes over Doom (the mark itself keeps its finished glass) */
+  html.theme-doom.has-motion .doom .d-pg { animation: dpx-glow linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  @keyframes dpx-glow { 0% { translate: 0 0; opacity: 1; } 6% { translate: 0 2.28vh; opacity: 0; } 100% { translate: 0 38vh; opacity: 0; } }
+  html.theme-doom.has-motion .doom .d-pd { animation: dpx-doom linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-doom.has-motion .hero .copy { animation: dpx-copy linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+  @keyframes doom-fade { 0%, 40% { opacity: 1; } to { opacity: .15; } }
+  @keyframes dpx-back { to { translate: 0 62vh; } }
+  @keyframes dpx-mark { to { translate: 0 38vh; } }
+  @keyframes dpx-doom { to { translate: 0 6vh; } }
+  @keyframes dpx-copy { to { translate: 0 30vh; opacity: 0; } }
 }
 
 /* ---------- the season title: FORGE × DOOMSDAY. or FORGE × KRAMPUS. It lands as the scene settles ---------- */
@@ -412,7 +440,12 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
 .xmas.is-shifted .xmas-art { -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); }
 .xmas.is-fitted .xmas-art { -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent);
   -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
-.xmas-art > *, .k-held > * { position: absolute; display: block; }
+.xmas-art > *, .xmas-art .k-px > *, .k-held > * { position: absolute; display: block; }
+/* depth: the workshop plate, and the hand with its globe (with the globe's glow and bell), each in a full-size
+   wrapper so it can move at its own speed when the page scrolls */
+.xmas-art .k-px { inset: 0; }
+/* the hand layer is cut straight along the floor under the globe: feather that line so it never shows as the layers part */
+.xmas-art .k-pf { -webkit-mask: linear-gradient(180deg, #000 90%, transparent 100%); mask: linear-gradient(180deg, #000 90%, transparent 100%); }
 .k-base { left: 0; top: 0; width: 100%; height: 100%; }
 /* the hand and globe move as one, turning about the foot of the globe's base */
 .k-held { inset: 0; transform-origin: 58.125% 96.667%; }
@@ -571,15 +604,19 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
     <!-- Doomsday season: the scene of Doom before the stained-glass mark (pictures load only in the season) -->
     <div class="doom" aria-hidden="true">
       <div class="doom-art">
-        <img class="d-base" alt="" width="1440" height="900" data-src="assets/img/season/doom-scene-1440.webp">
+        <span class="d-px d-pb">
+        <img class="d-base" alt="" width="1440" height="900" data-src="assets/img/season/doom-back-1440.webp">
         <img class="d-atmo" alt="" width="900" height="684" data-src="assets/img/season/doom-atmosphere.webp">
         <svg class="d-bolts" viewBox="0 0 1440 900" preserveAspectRatio="none">
           <g><path class="halo b1" pathLength="1" d="M470,-30 L483,-23 L494,-14 L508,-9 L522,-16 L535,-14 L549,-11 L563,-11 L573,1 L582,12 L594,21 L586,35 L593,50 L603,60 L609,73 L603,88 L610,101 L621,112 L618,128 L626,139 L638,146 L633,160 L638,173 L634,187 L643,199 L657,200 L669,206 L683,203 L696,210 L702,222 L715,229 L720,243 L734,248 L732,262 L737,274 L724,283 L725,298 L727,311 L737,321 L739,334 L739,346 L742,361 L737,374 L743,387 L752,398 L759,413 L751,428 L734,430 L725,444 L720,457 L725,470 L719,481 L709,490 L697,497 L693,510 L693,524 L681,531 L671,539 L664,549 L654,560 L656,574 L658,587 L661,601 L648,609 L640,620 M702,222 L683,228 L672,245 L663,264 L643,269 L632,285 L615,297 L595,299 L576,304 L584,325 L586,348 L570,365 L554,381 L578,386 L590,408 L592,431 L588,453 M618,128 L599,138 L584,154 L578,175 L572,196 L584,214 L587,235 L597,253 L608,270 L589,281 L567,280 L547,266 L525,276 L507,289 L491,306 L480,328 L490,351 M621,112 L638,120 L643,139 L659,145 L676,140 L693,142 L706,130 L720,122 L736,122 L747,132 L762,134 L777,138 L789,146 L800,158 L817,159 L825,172 L832,185"/><path class="mid b1" pathLength="1" d="M470,-30 L483,-23 L494,-14 L508,-9 L522,-16 L535,-14 L549,-11 L563,-11 L573,1 L582,12 L594,21 L586,35 L593,50 L603,60 L609,73 L603,88 L610,101 L621,112 L618,128 L626,139 L638,146 L633,160 L638,173 L634,187 L643,199 L657,200 L669,206 L683,203 L696,210 L702,222 L715,229 L720,243 L734,248 L732,262 L737,274 L724,283 L725,298 L727,311 L737,321 L739,334 L739,346 L742,361 L737,374 L743,387 L752,398 L759,413 L751,428 L734,430 L725,444 L720,457 L725,470 L719,481 L709,490 L697,497 L693,510 L693,524 L681,531 L671,539 L664,549 L654,560 L656,574 L658,587 L661,601 L648,609 L640,620 M702,222 L683,228 L672,245 L663,264 L643,269 L632,285 L615,297 L595,299 L576,304 L584,325 L586,348 L570,365 L554,381 L578,386 L590,408 L592,431 L588,453 M618,128 L599,138 L584,154 L578,175 L572,196 L584,214 L587,235 L597,253 L608,270 L589,281 L567,280 L547,266 L525,276 L507,289 L491,306 L480,328 L490,351 M621,112 L638,120 L643,139 L659,145 L676,140 L693,142 L706,130 L720,122 L736,122 L747,132 L762,134 L777,138 L789,146 L800,158 L817,159 L825,172 L832,185"/><path class="core b1" pathLength="1" d="M470,-30 L483,-23 L494,-14 L508,-9 L522,-16 L535,-14 L549,-11 L563,-11 L573,1 L582,12 L594,21 L586,35 L593,50 L603,60 L609,73 L603,88 L610,101 L621,112 L618,128 L626,139 L638,146 L633,160 L638,173 L634,187 L643,199 L657,200 L669,206 L683,203 L696,210 L702,222 L715,229 L720,243 L734,248 L732,262 L737,274 L724,283 L725,298 L727,311 L737,321 L739,334 L739,346 L742,361 L737,374 L743,387 L752,398 L759,413 L751,428 L734,430 L725,444 L720,457 L725,470 L719,481 L709,490 L697,497 L693,510 L693,524 L681,531 L671,539 L664,549 L654,560 L656,574 L658,587 L661,601 L648,609 L640,620 M702,222 L683,228 L672,245 L663,264 L643,269 L632,285 L615,297 L595,299 L576,304 L584,325 L586,348 L570,365 L554,381 L578,386 L590,408 L592,431 L588,453 M618,128 L599,138 L584,154 L578,175 L572,196 L584,214 L587,235 L597,253 L608,270 L589,281 L567,280 L547,266 L525,276 L507,289 L491,306 L480,328 L490,351 M621,112 L638,120 L643,139 L659,145 L676,140 L693,142 L706,130 L720,122 L736,122 L747,132 L762,134 L777,138 L789,146 L800,158 L817,159 L825,172 L832,185"/></g>
           <g><path class="halo b2" pathLength="1" d="M1390,-30 L1372,-36 L1354,-34 L1334,-34 L1320,-20 L1305,-10 L1289,-3 L1276,11 L1258,15 L1266,34 L1270,54 L1251,65 L1246,86 L1240,105 L1236,124 L1221,136 L1202,143 L1204,163 L1211,181 L1226,194 L1246,198 L1257,214 L1263,233 L1253,249 L1251,269 L1250,287 L1245,305 L1255,321 L1253,340 L1239,354 L1220,360 L1206,378 L1213,398 L1209,422 L1226,438 L1211,453 L1202,471 L1186,487 L1186,508 L1185,530 L1201,545 L1223,552 L1236,571 L1259,572 L1280,565 L1288,589 L1276,612 L1295,626 L1313,641 L1294,643 L1275,647 L1262,661 L1258,681 L1240,690 L1236,710 L1235,727 L1234,745 L1228,762 L1214,772 L1202,785 L1189,796 L1195,813 L1189,830 L1177,844 L1170,860 M1239,354 L1225,371 L1205,381 L1185,392 L1163,390 L1148,405 L1139,425 L1131,444 L1120,462 L1124,489 L1105,509 L1080,516 L1064,536 L1045,519 L1019,519 L994,511 L972,526 M1236,571 L1223,570 L1215,559 L1206,569 L1192,568 L1186,582 L1172,584 L1160,578 L1147,575 L1134,579 L1130,593 L1117,598 L1105,593 L1108,606 L1100,618 L1090,628 L1077,629 M1226,438 L1229,463 L1248,479 L1241,506 L1260,525 L1284,532 L1296,555 L1302,581 L1326,592 L1340,615 L1355,638 L1356,668 L1333,688 L1360,693 L1377,714 L1384,739 L1397,761 M1211,181 L1235,186 L1242,209 L1241,230 L1237,250 L1252,264 L1251,285 L1261,302 L1259,321 L1251,345 L1265,365 L1252,384 L1252,407 L1277,416 L1302,409 L1315,430 L1325,454"/><path class="mid b2" pathLength="1" d="M1390,-30 L1372,-36 L1354,-34 L1334,-34 L1320,-20 L1305,-10 L1289,-3 L1276,11 L1258,15 L1266,34 L1270,54 L1251,65 L1246,86 L1240,105 L1236,124 L1221,136 L1202,143 L1204,163 L1211,181 L1226,194 L1246,198 L1257,214 L1263,233 L1253,249 L1251,269 L1250,287 L1245,305 L1255,321 L1253,340 L1239,354 L1220,360 L1206,378 L1213,398 L1209,422 L1226,438 L1211,453 L1202,471 L1186,487 L1186,508 L1185,530 L1201,545 L1223,552 L1236,571 L1259,572 L1280,565 L1288,589 L1276,612 L1295,626 L1313,641 L1294,643 L1275,647 L1262,661 L1258,681 L1240,690 L1236,710 L1235,727 L1234,745 L1228,762 L1214,772 L1202,785 L1189,796 L1195,813 L1189,830 L1177,844 L1170,860 M1239,354 L1225,371 L1205,381 L1185,392 L1163,390 L1148,405 L1139,425 L1131,444 L1120,462 L1124,489 L1105,509 L1080,516 L1064,536 L1045,519 L1019,519 L994,511 L972,526 M1236,571 L1223,570 L1215,559 L1206,569 L1192,568 L1186,582 L1172,584 L1160,578 L1147,575 L1134,579 L1130,593 L1117,598 L1105,593 L1108,606 L1100,618 L1090,628 L1077,629 M1226,438 L1229,463 L1248,479 L1241,506 L1260,525 L1284,532 L1296,555 L1302,581 L1326,592 L1340,615 L1355,638 L1356,668 L1333,688 L1360,693 L1377,714 L1384,739 L1397,761 M1211,181 L1235,186 L1242,209 L1241,230 L1237,250 L1252,264 L1251,285 L1261,302 L1259,321 L1251,345 L1265,365 L1252,384 L1252,407 L1277,416 L1302,409 L1315,430 L1325,454"/><path class="core b2" pathLength="1" d="M1390,-30 L1372,-36 L1354,-34 L1334,-34 L1320,-20 L1305,-10 L1289,-3 L1276,11 L1258,15 L1266,34 L1270,54 L1251,65 L1246,86 L1240,105 L1236,124 L1221,136 L1202,143 L1204,163 L1211,181 L1226,194 L1246,198 L1257,214 L1263,233 L1253,249 L1251,269 L1250,287 L1245,305 L1255,321 L1253,340 L1239,354 L1220,360 L1206,378 L1213,398 L1209,422 L1226,438 L1211,453 L1202,471 L1186,487 L1186,508 L1185,530 L1201,545 L1223,552 L1236,571 L1259,572 L1280,565 L1288,589 L1276,612 L1295,626 L1313,641 L1294,643 L1275,647 L1262,661 L1258,681 L1240,690 L1236,710 L1235,727 L1234,745 L1228,762 L1214,772 L1202,785 L1189,796 L1195,813 L1189,830 L1177,844 L1170,860 M1239,354 L1225,371 L1205,381 L1185,392 L1163,390 L1148,405 L1139,425 L1131,444 L1120,462 L1124,489 L1105,509 L1080,516 L1064,536 L1045,519 L1019,519 L994,511 L972,526 M1236,571 L1223,570 L1215,559 L1206,569 L1192,568 L1186,582 L1172,584 L1160,578 L1147,575 L1134,579 L1130,593 L1117,598 L1105,593 L1108,606 L1100,618 L1090,628 L1077,629 M1226,438 L1229,463 L1248,479 L1241,506 L1260,525 L1284,532 L1296,555 L1302,581 L1326,592 L1340,615 L1355,638 L1356,668 L1333,688 L1360,693 L1377,714 L1384,739 L1397,761 M1211,181 L1235,186 L1242,209 L1241,230 L1237,250 L1252,264 L1251,285 L1261,302 L1259,321 L1251,345 L1265,365 L1252,384 L1252,407 L1277,416 L1302,409 L1315,430 L1325,454"/></g>
         </svg>
+        </span>
+        <span class="d-px d-pm"><img class="d-mark" alt="" width="725" height="609" data-src="assets/img/season/doom-mark.webp"></span>
+        <span class="d-px d-pd"><img class="d-doom" alt="" width="614" height="637" data-src="assets/img/season/doom-front.webp"></span>
         <span class="d-shade"></span>
-        <span class="d-glow"><img class="d-glass" alt="" width="725" height="609" data-src="assets/img/season/doom-glass.webp"></span>
-        <img class="d-figure" alt="" width="614" height="636" data-src="assets/img/season/doom-figure.webp">
+        <span class="d-px d-pm d-pg"><span class="d-glow"><img class="d-glass" alt="" width="725" height="609" data-src="assets/img/season/doom-glass.webp"></span></span>
+        <span class="d-px d-pd"><img class="d-figure" alt="" width="614" height="636" data-src="assets/img/season/doom-figure.webp"></span>
         <span class="d-embers"><i style="--x:23.4%;--s:1.7px;--d:6.6s;--dl:1.3s;--dx:-53px"></i><i style="--x:70.2%;--s:1.8px;--d:7.5s;--dl:5.0s;--dx:-41px"></i><i style="--x:55.4%;--s:2.5px;--d:6.8s;--dl:3.2s;--dx:-47px"></i><i style="--x:46.2%;--s:2.4px;--d:10.4s;--dl:0.2s;--dx:37px"></i><i style="--x:30.9%;--s:3.9px;--d:8.7s;--dl:0.6s;--dx:-36px"></i><i style="--x:77.2%;--s:2.9px;--d:10.4s;--dl:1.6s;--dx:-37px"></i><i style="--x:71.2%;--s:3.0px;--d:9.1s;--dl:5.8s;--dx:22px"></i><i style="--x:50.3%;--s:3.0px;--d:5.7s;--dl:2.6s;--dx:52px"></i><i style="--x:52.0%;--s:3.0px;--d:10.1s;--dl:0.0s;--dx:21px"></i><i style="--x:51.8%;--s:3.0px;--d:5.4s;--dl:3.0s;--dx:57px"></i><i style="--x:9.7%;--s:2.5px;--d:6.7s;--dl:3.5s;--dx:45px"></i><i style="--x:57.8%;--s:3.8px;--d:9.4s;--dl:4.4s;--dx:3px"></i><i style="--x:59.3%;--s:3.5px;--d:8.8s;--dl:3.8s;--dx:51px"></i><i style="--x:41.7%;--s:2.1px;--d:5.8s;--dl:0.1s;--dx:3px"></i><i style="--x:79.3%;--s:3.4px;--d:5.4s;--dl:2.5s;--dx:-22px"></i><i style="--x:36.6%;--s:3.2px;--d:6.2s;--dl:2.1s;--dx:22px"></i><i style="--x:43.5%;--s:3.9px;--d:7.9s;--dl:1.5s;--dx:5px"></i><i style="--x:28.0%;--s:2.7px;--d:7.6s;--dl:2.8s;--dx:-4px"></i></span>
       </div>
       <span class="d-flash"></span>
@@ -614,16 +651,16 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
     <!-- Christmas season: FORGE × KRAMPUS (pictures load only in the season) -->
     <div class="xmas" aria-hidden="true">
       <div class="xmas-art">
-        <img class="k-base" alt="" width="1440" height="900" data-src="assets/img/season/krampus-base.webp" data-src2x="assets/img/season/krampus-base-2x.webp">
-        <div class="k-held">
+        <span class="k-px k-pb"><img class="k-base" alt="" width="1440" height="900" data-src="assets/img/season/krampus-base.webp" data-src2x="assets/img/season/krampus-base-2x.webp"></span>
+        <div class="k-px k-pf"><div class="k-held">
           <img class="k-hand" alt="" width="1214" height="810" data-src="assets/img/season/krampus-hand.webp" data-src2x="assets/img/season/krampus-hand-2x.webp">
           <span class="k-globe"></span>
           <span class="k-gold"><b></b><em></em></span>
           <svg class="k-scratch" viewBox="0 0 1440 900" preserveAspectRatio="none"><path class="halo" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="cut" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/><path class="glint" pathLength="1" d="M813,327 C784,331 746,347 714,365 S668,394 652,408"/></svg>
-        </div>
+        </div></div>
         <span class="k-shade"></span>
-        <span class="k-core"><img alt="" width="420" height="420" data-src="assets/img/season/krampus-core.webp"></span>
-        <span class="k-bell"></span>
+        <span class="k-px k-pf"><span class="k-core"><img alt="" width="420" height="420" data-src="assets/img/season/krampus-core.webp"></span>
+        <span class="k-bell"></span></span>
         <span class="k-snow"></span>
       </div>
     </div>
@@ -886,10 +923,10 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <p class="toast" role="status" aria-live="polite"></p>
 
 <!-- shared:scripts home -->
-<script src="assets/js/site.js?v=20261202a"></script>
-<script src="assets/js/snow.js?v=20261202a" defer></script>
-<script src="assets/js/portrait-burn.js?v=20261202a" defer></script>
-<script src="assets/js/forge-motion.js?v=20261202a" defer></script>
+<script src="assets/js/site.js?v=20261202b"></script>
+<script src="assets/js/snow.js?v=20261202b" defer></script>
+<script src="assets/js/portrait-burn.js?v=20261202b" defer></script>
+<script src="assets/js/forge-motion.js?v=20261202b" defer></script>
 <!-- /shared:scripts -->
 <script>
 /* The season title (FORGE × DOOMSDAY. or FORGE × KRAMPUS.) is sized to fit the title's width at any screen size */
