@@ -149,11 +149,12 @@ h1 .gold { color: var(--gold); }
 
 
 /* =============== The archive: posters drifting past, the door to the Foundry =============== */
-/* ---------- 02 Behind the poster: one real piece forged in three steps, as the page scrolls ----------
-   The Avengers: Doomsday poster, from the first sketch (27 characters) to version one (the green world) to the final
-   (12 characters). On a wide screen with scroll timelines the section holds for a while and each step heats through
-   the one before, cooling into its real colours; everywhere else (phones, older browsers, less motion) the three steps
-   simply stand in a row or a column, each with its line. */
+/* ---------- 02 Behind the poster: "On the anvil" ----------
+   One real poster forged in three strikes as the page scrolls. A plate of hot metal lies on the anvil's face; each
+   strike throws sparks and burns the next stage into it from the hammer's point: the sketch's lines glow into the
+   metal, version one floods in, the final comes up white-hot; then the plate cools and swings up to face you.
+   Driven by assets/js/anvil.js (GSAP ScrollTrigger, scrubbed so every move eases after the scroll). Without it
+   (no script, less motion) the three steps stand in a row or a column, each with its line. */
 .bp { position: relative; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px); }
 .bp-head h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 76px); line-height: .98; letter-spacing: -.035em; }
 .bp-head h2 .gold { color: var(--gold); }
@@ -166,70 +167,67 @@ h1 .gold { color: var(--gold); }
 .bp-s figcaption .kicker { display: block; margin-bottom: 6px; }
 .bp-s figcaption > b { display: block; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; color: var(--cream); }
 .bp-s figcaption span:last-child { display: block; margin-top: 4px; font-size: 14px; color: var(--dim); }
-.bp-lines, .bp-steps, .bp-wipe { display: none; }
+.bp-lines, .bp-steps, .bp-scene { display: none; }
 .bp-more { display: inline-flex; gap: 8px; margin-top: 26px; color: var(--gold); font-weight: 600; font-size: 15px; }
-.bp-more:hover span, .bp-more:focus-visible span { transform: translateX(4px); }
 .bp-more span { display: inline-block; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.bp-more:hover span, .bp-more:focus-visible span { transform: translateX(4px); }
 @media (max-width: 760px) { .bp-frame { grid-template-columns: 1fr; max-width: 420px; } }
 
-@supports (animation-timeline: view()) {
-  @media (min-width: 761px) and (min-height: 560px) {
-    /* the section is three screens tall; its stage stays in view while the steps play out */
-    .has-motion .bp { height: 300vh; padding: 0; view-timeline: --bp block; }
-    .has-motion .bp-stage { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, .62fr);
-      align-items: center; gap: clamp(24px, 4vw, 72px); padding: 66px clamp(18px, 3vw, 44px) 0; }
-    .has-motion .bp-frame { margin: 0; display: block; position: relative; height: min(76vh, 900px); aspect-ratio: 2 / 3; padding: 8px; border-radius: 18px;
-      background: linear-gradient(160deg, rgba(48, 40, 33, .5) 0%, rgba(20, 17, 14, .46) 55%, rgba(14, 12, 10, .6) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 240, 215, .1), 0 0 0 1px rgba(237, 230, 216, .07), 0 40px 80px -30px rgba(0, 0, 0, .9); }
-    .has-motion .bp-s { position: absolute; inset: 8px; }
-    /* on the stage the steps are shown by the scroll itself, not by the page's reveal (a fully clipped step never counts as in view) */
-    .has-motion .bp-s[data-rise] { opacity: 1; transform: none; transition: none; }
-    .has-motion .bp-s .gm { height: 100%; aspect-ratio: auto; }
-    .has-motion .bp-s figcaption { display: none; }
-    /* each later step is poured in from the bottom with a hot edge, white-hot at first, cooling to its colours */
-    .has-motion .bp-s .gm::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; mix-blend-mode: screen;
-      background: linear-gradient(0deg, color-mix(in srgb, var(--ember) 90%, transparent), color-mix(in srgb, var(--gold) 60%, transparent) 45%, rgba(255, 240, 210, .3)); }
-    .has-motion .bp-s2 { animation: bp-in2 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-s3 { animation: bp-in3 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-s2 .gm::before { animation: bp-heat2 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-s3 .gm::before { animation: bp-heat3 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-wipe { display: block; position: absolute; inset: 8px; z-index: 2; overflow: hidden; border-radius: 11px; pointer-events: none; }
-    .has-motion .bp-wipe i { position: absolute; inset: 0; display: block; translate: 0 100%; opacity: 0; }
-    .has-motion .bp-wipe i::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 4px; border-radius: 2px;
-      background: linear-gradient(90deg, transparent, #FFF3D6 12%, #FFF3D6 88%, transparent);
-      box-shadow: 0 0 18px 4px color-mix(in srgb, var(--gold) 80%, transparent), 0 0 60px 14px color-mix(in srgb, var(--ember) 55%, transparent); }
-    .has-motion .bp-wipe i:first-child { animation: bp-edge2 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-wipe i:last-child { animation: bp-edge3 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    /* the words: one line per step, beside the poster */
-    .has-motion .bp-head p { display: none; }
-    .has-motion .bp-lines { display: grid; margin-top: clamp(24px, 4vh, 44px); }
-    .has-motion .bp-lines > div { grid-area: 1 / 1; opacity: 0; }
-    .has-motion .bp-lines .kicker { display: block; margin-bottom: 10px; }
-    .has-motion .bp-lines > div > b { display: block; font-size: clamp(22px, 2vw, 32px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--cream); }
-    .has-motion .bp-lines span:last-child { display: block; margin-top: 10px; color: var(--dim); max-width: 24em; }
-    .has-motion .bp-l1 { animation: bp-l1 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-l2 { animation: bp-l2 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-l3 { animation: bp-l3 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    /* the three steps, cut on the mark's 30-degree slant; each lights gold as the page reaches it */
-    .has-motion .bp-steps { display: grid; gap: 16px; align-self: center; }
-    .has-motion .bp-steps li { display: grid; grid-template-columns: 54px auto; align-items: center; gap: 14px; font-size: 14px; color: var(--dim); }
-    .has-motion .bp-steps li::before { content: ''; height: 10px; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); background: rgba(237, 230, 216, .16); }
-    .has-motion .bp-steps li:first-child::before { background: var(--gold); }
-    .has-motion .bp-steps li:nth-child(2)::before { animation: bp-p2 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-steps li:nth-child(3)::before { animation: bp-p3 linear both; animation-timeline: --bp; animation-range: contain 0% contain 100%; }
-    .has-motion .bp-more { margin-top: 30px; }
-    @keyframes bp-in2 { 0%, 30% { clip-path: inset(100% 0 0 0); } 42%, 100% { clip-path: inset(0 0 0 0); } }
-    @keyframes bp-in3 { 0%, 63% { clip-path: inset(100% 0 0 0); } 75%, 100% { clip-path: inset(0 0 0 0); } }
-    @keyframes bp-heat2 { 0%, 30% { opacity: .9; } 42% { opacity: .75; } 56%, 100% { opacity: 0; } }
-    @keyframes bp-heat3 { 0%, 63% { opacity: .9; } 75% { opacity: .75; } 89%, 100% { opacity: 0; } }
-    @keyframes bp-edge2 { 0%, 29% { translate: 0 100%; opacity: 0; } 30% { translate: 0 100%; opacity: 1; } 42% { translate: 0 0; opacity: 1; } 44%, 100% { translate: 0 0; opacity: 0; } }
-    @keyframes bp-edge3 { 0%, 62% { translate: 0 100%; opacity: 0; } 63% { translate: 0 100%; opacity: 1; } 75% { translate: 0 0; opacity: 1; } 77%, 100% { translate: 0 0; opacity: 0; } }
-    @keyframes bp-l1 { 0%, 26% { opacity: 1; translate: 0 0; } 33%, 100% { opacity: 0; translate: 0 -18px; } }
-    @keyframes bp-l2 { 0%, 34% { opacity: 0; translate: 0 18px; } 42%, 59% { opacity: 1; translate: 0 0; } 66%, 100% { opacity: 0; translate: 0 -18px; } }
-    @keyframes bp-l3 { 0%, 67% { opacity: 0; translate: 0 18px; } 75%, 100% { opacity: 1; translate: 0 0; } }
-    @keyframes bp-p2 { 0%, 38% { background: rgba(237, 230, 216, .16); } 42%, 100% { background: var(--gold); } }
-    @keyframes bp-p3 { 0%, 71% { background: rgba(237, 230, 216, .16); } 75%, 100% { background: var(--gold); } }
-  }
+/* the forge (anvil.js adds .bp-live) */
+.bp.bp-live { height: 420vh; padding: 0; }
+.bp-live .bp-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, .55fr); gap: clamp(24px, 4vw, 72px); padding: 66px clamp(18px, 3vw, 44px) 0; }
+.bp-live .bp-frame, .bp-live .bp-head p { display: none; }
+.bp-live .bp-lines { display: grid; margin-top: clamp(24px, 4vh, 44px); }
+.bp-live .bp-lines > div { grid-area: 1 / 1; opacity: 0; }
+.bp-live .bp-lines > div:first-child { opacity: 1; }
+.bp-live .bp-lines .kicker { display: block; margin-bottom: 10px; }
+.bp-live .bp-lines > div > b { display: block; font-size: clamp(22px, 2vw, 32px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--cream); }
+.bp-live .bp-lines span:last-child { display: block; margin-top: 10px; color: var(--dim); max-width: 24em; }
+.bp-live .bp-steps { display: grid; gap: 16px; }
+.bp-live .bp-steps li { display: grid; grid-template-columns: 54px auto; align-items: center; gap: 14px; font-size: 14px; color: var(--dim); }
+.bp-live .bp-steps li::before { content: ''; height: 10px; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  background: rgba(237, 230, 216, .16); transition: background .5s ease, box-shadow .5s ease; }
+.bp-live .bp-steps li.on { color: var(--cream); }
+.bp-live .bp-steps li.on::before { background: var(--gold); }
+
+.bp-live .bp-scene { display: block; position: relative; --pw: min(31vw, calc(min(70vh, 800px) * .6667)); width: var(--pw); aspect-ratio: 2 / 3; perspective: 1500px; }
+/* the plate and the anvil's face lie in one tilted table, so the plate always rests on the steel */
+.bp-table { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 55%; transform: rotateX(60deg) scale(1.14); }
+.bp-anvil { position: absolute; left: -26%; right: -26%; top: -12%; bottom: -12%; border-radius: 12px; transform-style: preserve-3d; background:
+    radial-gradient(48% 42% at 50% 50%, rgba(255, 120, 20, calc(var(--glow, 0) * .4)), transparent 72%),
+    linear-gradient(180deg, #2c2724 0%, #1b1715 50%, #100d0c 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 235, 210, .12), inset 0 0 80px rgba(0, 0, 0, .55), 0 80px 120px -30px rgba(0, 0, 0, .95); }
+/* the anvil's front edge, so the face reads as a block of steel and not a sheet */
+.bp-anvil::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 70px; border-radius: 0 0 10px 10px; transform-origin: 50% 0;
+  transform: rotateX(-90deg); background: linear-gradient(180deg, #221d1a, #0b0908); }
+.bp-plate { position: absolute; inset: 0; border-radius: 6px; overflow: hidden; background: #120e0c; transform: translateZ(1px);
+  box-shadow: 0 0 0 1px rgba(255, 200, 150, .1), 0 18px 40px -8px rgba(0, 0, 0, .85), 0 0 calc(var(--glow, 0) * 90px) calc(var(--glow, 0) * 10px) rgba(255, 110, 20, calc(var(--glow, 0) * .55)); }
+.bp-plate > * { position: absolute; inset: 0; display: block; }
+.bp-plate img { width: 100%; height: 100%; object-fit: cover; }
+/* the bare plate: dark steel with heat welling in it */
+.bp-metal { background:
+    radial-gradient(70% 55% at var(--hx, 50%) var(--hy, 40%), rgba(255, 150, 40, calc(var(--glow, 0) * .9)), rgba(200, 60, 10, calc(var(--glow, 0) * .5)) 45%, transparent 75%),
+    linear-gradient(160deg, #2b2420, #15110f 60%, #0e0b09); }
+.bp-metal::after { content: ''; position: absolute; inset: 0; opacity: .35; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* stage 1: the sketch's pencil lines, burnt into the metal as glowing lines */
+.bp-sk img { filter: invert(1) sepia(1) saturate(7) hue-rotate(-18deg) brightness(1.05) contrast(1.6); mix-blend-mode: screen; }
+.bp-sk, .bp-v1, .bp-v2 { clip-path: circle(0% at 50% 50%); }
+/* the heat on a fresh stage, cooling away */
+.bp-hot { mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(90% 75% at var(--hx, 50%) var(--hy, 50%), #FFF6DE 0%, #FFC45A 30%, #F06A12 62%, rgba(140, 30, 0, .6) 100%); }
+.bp-flash { opacity: 0; mix-blend-mode: screen; background: radial-gradient(40% 30% at var(--hx, 50%) var(--hy, 50%), #FFFFFF, rgba(255, 200, 120, .6) 40%, transparent 70%); }
+.bp-sparks { position: absolute; left: -60%; top: -40%; width: 220%; height: 180%; pointer-events: none; z-index: 3; }
+@media (max-width: 760px) {
+  .bp.bp-live { height: 380vh; }
+  .bp-live .bp-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 18px; padding-top: 84px; }
+  .bp-live .bp-head h2 { font-size: clamp(30px, 8.5vw, 40px); }
+  .bp-live .bp-lines { margin-top: 12px; min-height: 7.6em; }
+  .bp-live .bp-lines > div > b { font-size: 19px; }
+  .bp-live .bp-lines span:last-child { font-size: 14px; margin-top: 6px; }
+  .bp-live .bp-more, .bp-live .bp-steps { display: none; }
+  .bp-live .bp-scene { --pw: min(64vw, calc(48svh * .6667)); justify-self: center; align-self: center; margin-top: -4svh; }
 }
 
 .archive { position: relative; padding: clamp(72px, 11vh, 130px) 0; overflow: hidden; }
@@ -928,6 +926,19 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
         </div>
         <a class="bp-more" href="avengers-process.html">See the full process <span aria-hidden="true">→</span></a>
       </div>
+      <div class="bp-scene" aria-hidden="true">
+        <div class="bp-table">
+        <div class="bp-anvil"></div>
+        <div class="bp-plate">
+          <div class="bp-metal"></div>
+          <div class="bp-sk"><img src="assets/img/avengers-doomsday/avengers-doomsday-sketch-800.webp" srcset="assets/img/avengers-doomsday/avengers-doomsday-sketch-800.webp 800w, assets/img/avengers-doomsday/avengers-doomsday-sketch.webp 1300w" sizes="(max-width: 760px) 64vw, 31vw" width="1300" height="1787" alt="" loading="eager" fetchpriority="low" decoding="async"></div>
+          <div class="bp-v1"><img src="assets/img/avengers-doomsday/avengers-doomsday-v1-800.webp" srcset="assets/img/avengers-doomsday/avengers-doomsday-v1-800.webp 800w, assets/img/avengers-doomsday/avengers-doomsday-v1.webp 1200w" sizes="(max-width: 760px) 64vw, 31vw" width="1200" height="1800" alt="" loading="eager" fetchpriority="low" decoding="async"><i class="bp-hot"></i></div>
+          <div class="bp-v2"><img src="assets/img/avengers-doomsday/avengers-doomsday-v2-800.webp" srcset="assets/img/avengers-doomsday/avengers-doomsday-v2-800.webp 800w, assets/img/avengers-doomsday/avengers-doomsday-v2.webp 1200w" sizes="(max-width: 760px) 64vw, 31vw" width="1200" height="1800" alt="" loading="eager" fetchpriority="low" decoding="async"><i class="bp-hot"></i></div>
+          <i class="bp-flash"></i>
+        </div>
+        </div>
+        <canvas class="bp-sparks"></canvas>
+      </div>
       <div class="bp-frame">
         <figure class="bp-s bp-s1" data-rise style="--i:0"><div class="gm"><img src="assets/img/avengers-doomsday/avengers-doomsday-sketch-800.webp" srcset="assets/img/avengers-doomsday/avengers-doomsday-sketch-800.webp 800w, assets/img/avengers-doomsday/avengers-doomsday-sketch.webp 1300w" sizes="(max-width: 760px) 90vw, 32vw" width="1300" height="1787" alt="The first sketch of the Avengers: Doomsday poster, a pyramid of 27 characters" loading="lazy" decoding="async"></div>
           <figcaption><span class="kicker">Step 1 <b>/</b> The sketch</span><b>27 characters, one pyramid.</b><span>Big and cinematic, but carrying too much weight.</span></figcaption></figure>
@@ -935,9 +946,8 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
           <figcaption><span class="kicker">Step 2 <b>/</b> Version one</span><b>The green world.</b><span>One colour buried the depth; the cast filled the frame.</span></figcaption></figure>
         <figure class="bp-s bp-s3" data-rise style="--i:2"><div class="gm"><img src="assets/img/avengers-doomsday/avengers-doomsday-v2-800.webp" srcset="assets/img/avengers-doomsday/avengers-doomsday-v2-800.webp 800w, assets/img/avengers-doomsday/avengers-doomsday-v2.webp 1200w" sizes="(max-width: 760px) 90vw, 32vw" width="1200" height="1800" alt="The final Avengers: Doomsday poster with 12 characters and balanced colour" loading="eager" fetchpriority="low" decoding="async"></div>
           <figcaption><span class="kicker">Step 3 <b>/</b> The final</span><b>12 characters. The frame breathes.</b><span>Noise removed, colour balanced, every main character with a role.</span></figcaption></figure>
-        <span class="bp-wipe" aria-hidden="true"><i></i><i></i></span>
       </div>
-      <ol class="bp-steps" aria-hidden="true"><li>Sketch</li><li>Version one</li><li>Final</li></ol>
+      <ol class="bp-steps" aria-hidden="true"><li class="on">Sketch</li><li>Version one</li><li>Final</li></ol>
     </div>
   </section>
 
@@ -1031,6 +1041,18 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
 <p class="toast" role="status" aria-live="polite"></p>
 
+<script>
+  /* 02 Behind the poster: load GSAP + ScrollTrigger and the forge (assets/js/anvil.js) only when the section is
+     near, and only when the visitor's computer allows motion; otherwise the three steps simply stand in a row. */
+  (() => {
+    const sec = document.getElementById('process');
+    if (!sec || !document.documentElement.classList.contains('has-motion')) return;   // (has-motion: motion allowed, or switched on by the visitor)
+    const add = (src) => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.body.appendChild(sc); });
+    const go = () => add('assets/vendor/gsap.min.js').then(() => add('assets/vendor/ScrollTrigger.min.js')).then(() => add('assets/js/anvil.js?v=20261202b')).catch(() => {});
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '150% 0px' });
+    io.observe(sec);
+  })();
+</script>
 <!-- shared:scripts home -->
 <script src="assets/js/site.js?v=20261202b"></script>
 <script src="assets/js/snow.js?v=20261202b" defer></script>
