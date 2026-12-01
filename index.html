@@ -149,6 +149,67 @@ h1 .gold { color: var(--gold); }
 
 
 /* =============== The archive: posters drifting past, the door to the Foundry =============== */
+/* ---------- 02 What I make: the four crafts, set huge ----------
+   Each line is a link. Pointing at one heats it: the gold runs through the letters along the mark's slant and the
+   others step back, while a real piece of that kind follows the cursor a little behind it (and leans the way it
+   moves). On a phone the line in the middle of the screen heats and opens its picture in place. Ends in
+   "Start a project". */
+.mk { position: relative; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px) clamp(80px, 12vh, 140px); }
+.mk-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(28px, 5vh, 56px); }
+.mk-head h2 { font-weight: 600; font-size: clamp(34px, 4.6vw, 76px); line-height: .98; letter-spacing: -.035em; }
+.mk-head h2 .gold { color: var(--gold); }
+.mk-head p { color: var(--dim); max-width: 26em; }
+.mk-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mk-row { position: relative; border-bottom: 1px solid var(--line); }
+.mk-row a { position: relative; display: grid; grid-template-columns: 3.2em minmax(0, 1fr) minmax(0, 17em) 8em; align-items: center; gap: 0 clamp(16px, 2vw, 32px);
+  padding: clamp(16px, 2.6vh, 30px) 0; color: var(--cream); text-decoration: none; }
+.mk-n { font-size: 13px; letter-spacing: .12em; color: var(--gold); align-self: start; padding-top: .9em; }
+/* the line itself: cream until it is pointed at, then gold-to-ember heat runs through it on the slant */
+.mk-t { font-weight: 600; font-size: clamp(40px, 5.9vw, 112px); line-height: .92; letter-spacing: -.045em; white-space: nowrap;
+  background: linear-gradient(105deg, #FFE7A6 0%, var(--gold) 22%, var(--ember) 44%, var(--cream) 44.5%, var(--cream) 100%);
+  background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position .9s cubic-bezier(.2, .7, .2, 1), opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.mk-d { font-size: 15px; color: var(--dim); transition: opacity .5s ease; }
+.mk-c { justify-self: end; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); transition: color .5s ease; }
+.mk-c::after { content: ' \2192'; display: inline-block; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.mk-pic { display: none; }
+/* the slanted plate of heat that slides in under the line */
+.mk-row a::before { content: ''; position: absolute; left: 3.2em; right: 0; bottom: -1px; height: 2px; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--gold), var(--ember) 60%, transparent); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.mk-row.is-on .mk-t { background-position: 0 0; transform: translateX(.12em); }
+.mk-row.is-on a::before { transform: none; }
+.mk-row.is-on .mk-c { color: var(--gold); }
+.mk-row.is-on .mk-c::after { transform: translateX(4px); }
+.mk-list.has-on .mk-row:not(.is-on) .mk-t { opacity: .28; }
+.mk-list.has-on .mk-row:not(.is-on) .mk-d { opacity: .45; }
+.mk-row a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+/* the piece that follows the cursor */
+.mk-float { position: fixed; left: 0; top: 0; z-index: 4; width: clamp(220px, 20vw, 330px); pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility 0s .35s; will-change: transform; }
+.mk-float.is-on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.mk-float figure { position: relative; margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 40px 80px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 230, 190, .1); }
+.mk-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12);
+  transition: opacity .5s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.mk-float img.on { opacity: 1; transform: none; }
+.mk-float figure::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--ember) 80%, transparent), color-mix(in srgb, var(--gold) 40%, transparent) 50%, transparent); }
+.mk-float.is-heat figure::after { animation: mk-cool 1.1s ease-out both; }
+@keyframes mk-cool { from { opacity: .75; } to { opacity: 0; } }
+.mk-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: clamp(28px, 5vh, 52px); }
+.mk-cta p { color: var(--dim); font-size: 15px; }
+@media (max-width: 900px) {
+  .mk-row a { grid-template-columns: 2.4em minmax(0, 1fr) auto; grid-template-areas: 'n t c' '. d d' '. p p'; row-gap: 8px; }
+  .mk-n { grid-area: n; } .mk-t { grid-area: t; font-size: clamp(34px, 10vw, 64px); white-space: normal; } .mk-d { grid-area: d; } .mk-c { grid-area: c; align-self: start; padding-top: .6em; font-size: 11px; }
+  .mk-c::after { content: none; }
+  /* every picture keeps its place (nothing moves under the finger); the lit one heats into full colour */
+  .mk-pic { grid-area: p; display: block; overflow: hidden; border-radius: 10px; margin-top: 10px; height: 36vh; height: 36svh; }
+  .mk-pic img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.55); transform: scale(1.04);
+    transition: filter .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+  .mk-row.is-on .mk-pic img { filter: none; transform: none; }
+  .mk-float { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html:not(.has-motion) .mk-t, html:not(.has-motion) .mk-pic, html:not(.has-motion) .mk-float img { transition: none; } }
+
 .archive { position: relative; padding: clamp(72px, 11vh, 130px) 0; overflow: hidden; }
 .archive-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px;
   padding: 0 clamp(18px, 3vw, 44px); margin-bottom: clamp(32px, 5vh, 56px); }
@@ -810,7 +871,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
         <a class="cover" href="vijayism-piece.html" aria-label="30 Years of Vijayism: a career in one room"></a>
       </article>
       <article class="card" style="--i:2">
-        <div class="card-media"><img src="assets/img/work/seylune-900.webp" width="900" height="675" alt="Seylune luxury fashion website" loading="lazy" decoding="async"></div>
+        <div class="card-media"><img src="foundry/img/social/saagara/saagara-social-01.webp" width="1200" height="1500" alt="Saagara Seafoods grand opening invitation framed by hand-drawn fish, lobsters and squid" loading="lazy" decoding="async"></div>
         <div class="card-body"><span class="card-n">03</span><h3>Seylune <span>/ luxury fashion store</span></h3><span class="card-meta">Full-stack website · 2026</span></div>
         <a class="cover" href="seylune-frontend-case-study.html" aria-label="Seylune: luxury fashion store"></a>
       </article>
@@ -832,10 +893,43 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
     </div>
   </section>
 
+  <section class="mk" id="make" aria-labelledby="mk-h">
+    <div class="mk-head">
+      <div>
+        <span class="kicker" data-rise>02 <b>/</b> What I make</span>
+        <h2 id="mk-h" data-heat>Four crafts.<br><span class="gold">One forge.</span></h2>
+      </div>
+      <p data-rise>Film posters, event campaigns, brand identity and social media, designed by hand since 2019. Point at one to see it.</p>
+    </div>
+    <ul class="mk-list">
+      <li class="mk-row" data-i="0">
+        <a href="foundry/#/film"><span class="mk-n">01</span><span class="mk-t">Film posters</span><span class="mk-d">Tribute and concept posters for Tamil, Telugu and Hollywood releases.</span><span class="mk-c">69 posters</span>
+          <span class="mk-pic"><img src="foundry/img/movies/jana-nayagan/jana-nayagan-roaring.webp" width="1067" height="1600" alt="Jana Nayagan tribute poster" loading="lazy" decoding="async"></span></a>
+      </li>
+      <li class="mk-row" data-i="1">
+        <a href="foundry/#/events"><span class="mk-n">02</span><span class="mk-t">Event campaigns</span><span class="mk-d">Whole campaigns, from the first teaser to the thank-you post.</span><span class="mk-c">79 pieces</span>
+          <span class="mk-pic"><img src="foundry/img/campaigns/enchante/enchante-social-01.webp" width="1280" height="1600" alt="Enchanté event poster: a gold-framed invitation held in a hand" loading="lazy" decoding="async"></span></a>
+      </li>
+      <li class="mk-row" data-i="2">
+        <a href="forge-identity.html"><span class="mk-n">03</span><span class="mk-t">Brand identity</span><span class="mk-d">Marks, lockups, colour and type, built on a grid.</span><span class="mk-c">FORGE Studio</span>
+          <span class="mk-pic"><img src="assets/img/forge-identity/cover-foil-logo-800.webp" width="800" height="500" alt="The FORGE mark pressed in gold foil" loading="lazy" decoding="async"></span></a>
+      </li>
+      <li class="mk-row" data-i="3">
+        <a href="foundry/#/social"><span class="mk-n">04</span><span class="mk-t">Social media</span><span class="mk-d">Page covers, launches and a year of festive posts for local brands.</span><span class="mk-c">26 posts</span>
+          <span class="mk-pic"><img src="foundry/img/social/saagara/saagara-social-01.webp" width="1200" height="1500" alt="Saagara Seafoods grand opening invitation framed by hand-drawn fish, lobsters and squid" loading="lazy" decoding="async"></span></a>
+      </li>
+    </ul>
+    <div class="mk-cta" data-rise>
+      <a class="btn primary glass-gold" data-mail href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+      <p>Tell me what you're making. I'll reply by email.</p>
+    </div>
+    <div class="mk-float" aria-hidden="true"><figure style="aspect-ratio: 4 / 5"><img src="foundry/img/movies/jana-nayagan/jana-nayagan-roaring.webp" alt="" data-i="0" loading="lazy" decoding="async"><img src="foundry/img/campaigns/enchante/enchante-social-01.webp" alt="" data-i="1" loading="lazy" decoding="async"><img src="assets/img/forge-identity/cover-foil-logo-800.webp" alt="" data-i="2" loading="lazy" decoding="async"><img src="foundry/img/social/saagara/saagara-social-01.webp" alt="" data-i="3" loading="lazy" decoding="async"></figure></div>
+  </section>
+
   <section class="archive" id="archive" aria-labelledby="archive-h">
     <div class="archive-head">
       <div>
-        <span class="kicker" data-rise>02 <b>/</b> The archive</span>
+        <span class="kicker" data-rise>03 <b>/</b> The archive</span>
         <h2 id="archive-h" data-heat>200+ designs.<br><span class="gold">One forge.</span></h2>
       </div>
       <div>
@@ -857,7 +951,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
         <figcaption data-rise>Thinura Anjana · FORGE Studio</figcaption>
       </figure>
       <div class="about-copy">
-        <span class="kicker" data-rise>03 <b>/</b> About</span>
+        <span class="kicker" data-rise>04 <b>/</b> About</span>
         <h2 id="about-h" data-heat>I taught myself design in 2019 with free YouTube tutorials and a copy of Photoshop.</h2>
         <p data-rise>I'm <strong>Thinura Anjana</strong>, Marketing Executive at <strong>Jeewa Education</strong> and the designer behind FORGE Studio. I started designing the year I finished my O/Ls and took on my first client work in 2020.</p>
         <p data-rise><span data-since="2019">Seven</span> years on, my work has aired on Indian television, placed first out of two hundred entries, and grown into <strong>FORGE Studio</strong>: a practice where cinematic design meets campaigns and digital product thinking.</p>
@@ -899,7 +993,7 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 <!-- shared:contact home -->
   <footer class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-inner">
-      <span class="kicker" data-rise>04 <b>/</b> Contact</span>
+      <span class="kicker" data-rise>05 <b>/</b> Contact</span>
       <h2 id="contact-h" data-heat>Let's forge<br><span class="gold">something.</span></h2>
       <p class="lede" data-rise>Poster, campaign and identity commissions, creative collaborations, or just a conversation about visual storytelling.</p>
       <div class="acts" data-rise>
@@ -922,6 +1016,43 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
 <p class="toast" role="status" aria-live="polite"></p>
 
+<script>
+  /* 02 What I make: the piece that follows the cursor eases after it (and leans the way it moves); on a phone the
+     line nearest the middle of the screen heats and opens its picture. */
+  (() => {
+    const sec = document.getElementById('make'); if (!sec) return;
+    const list = sec.querySelector('.mk-list'), rows = [...sec.querySelectorAll('.mk-row')], float = sec.querySelector('.mk-float');
+    const pics = [...float.querySelectorAll('img')], fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, raf = 0, cur = -1, last = 0;
+    const on = (i) => {
+      if (i === cur) return; cur = i;
+      rows.forEach((r, k) => r.classList.toggle('is-on', k === i)); list.classList.toggle('has-on', i >= 0);
+      if (i >= 0) { pics.forEach((p, k) => p.classList.toggle('on', k === i)); float.classList.remove('is-heat'); void float.offsetWidth; float.classList.add('is-heat'); }
+    };
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000) || 0.016; last = now;
+      const k = 1 - Math.exp(-dt * 9), px = x;
+      x += (tx - x) * k; y += (ty - y) * k; vx += ((x - px) / dt - vx) * (1 - Math.exp(-dt * 8));
+      const lean = Math.max(-12, Math.min(12, vx * 0.012));
+      float.style.transform = 'translate3d(' + (x + 44).toFixed(1) + 'px,' + (y - float.offsetHeight / 2).toFixed(1) + 'px,0) rotate(' + lean.toFixed(2) + 'deg)';
+      raf = float.classList.contains('is-on') || Math.abs(tx - x) > 0.5 ? requestAnimationFrame(loop) : 0;
+    }
+    rows.forEach((r, i) => {
+      r.addEventListener('pointerenter', (e) => { if (!fine.matches) return; on(i); if (!float.classList.contains('is-on')) { x = tx = e.clientX; y = ty = e.clientY; } float.classList.add('is-on'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } });
+      r.addEventListener('focusin', () => on(i));
+    });
+    list.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+    list.addEventListener('pointerleave', () => { if (!fine.matches) return; float.classList.remove('is-on'); on(-1); });
+    list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget)) on(-1); });
+    // phones and tablets: the line nearest the middle of the screen is the one that is lit
+    let tick = 0;
+    const centre = () => { tick = 0; if (fine.matches) return; let best = -1, bd = 1e9;
+      rows.forEach((r, i) => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + Math.min(b.height, 140) / 2 - innerHeight * 0.42); if (b.bottom > 0 && b.top < innerHeight && d < bd) { bd = d; best = i; } });
+      const sb = sec.getBoundingClientRect(); on(sb.top < innerHeight * 0.6 && sb.bottom > innerHeight * 0.3 ? best : -1); };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(centre); }, { passive: true });
+    centre();
+  })();
+</script>
 <!-- shared:scripts home -->
 <script src="assets/js/site.js?v=20261202b"></script>
 <script src="assets/js/snow.js?v=20261202b" defer></script>
