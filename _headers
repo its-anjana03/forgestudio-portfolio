@@ -1,0 +1,19 @@
+# Security rules for Cloudflare Pages. Cloudflare adds these to every page it serves;
+# GitHub Pages ignores this file.
+#
+# - Other websites cannot show FORGE inside a frame of their own (stops look-alike and click-trap pages).
+# - Browsers must not guess file types, and must always use HTTPS for a year once they have visited.
+# - Other sites only learn "forgestudio.web.lk" when someone follows a link out, never the full page address.
+# - The site never asks for the camera, microphone, location or payments. Copy and share stay allowed.
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Keep the spare forgestudio.pages.dev address out of Google, so only forgestudio.web.lk is ever listed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
