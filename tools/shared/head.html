@@ -19,7 +19,7 @@
     // big and retina screens (not phones) get the Christmas art at twice the size
     var big = theme === 'xmas' && innerWidth >= 600 && innerWidth * (window.devicePixelRatio || 1) >= 1500;
     if (big) root.dataset.art2x = '';
-    var pics = { doom: ['doom-scene-1440', 'doom-figure'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
+    var pics = { doom: ['doom-back-1440', 'doom-mark', 'doom-front'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
     pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
       l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
     if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202b">
 {{#home}}
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 {{/home}}

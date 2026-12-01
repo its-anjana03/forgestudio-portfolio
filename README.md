@@ -136,6 +136,14 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
   built from the PSD's layers into `assets/img/season/doom-*.webp`: it opens in black, green lightning strikes twice
   behind the mark, the glass lights from behind with Doom standing dark against it, and the world comes up as the
   title FORGE × DOOMSDAY. lands. The storm then carries on below the hero, in the page's dots.
+- **Scroll parallax (both seasons):** the season scenes are in depth layers, each in a full-size wrapper moved by
+  scroll-driven CSS (`animation-timeline: scroll(root)`, run by the compositor). Doomsday: the clean plate
+  (`doom-back-1440`, mark and Doom removed in the PSD, graded to the finished picture) lags 62vh, the glass mark
+  (`doom-mark`) 38vh, Doom (`doom-front`) 6vh, so he rises out of the scene; the glass's added glow fades out as soon as
+  the layers part (its Doom-shaped hole only lines up at rest). Christmas: the workshop lags 62vh, the hand with its
+  globe 6vh. The words drift down and fade, and the scene sinks into black after 40% of the scroll. The front layers
+  are feathered at their foot. Browsers without scroll timelines show the hero still. The depth layers were made with
+  `_originals/doomsday-tools/` (psd.js reads the PSD, depth.js cuts and grades the layers).
 - **Christmas on the home page:** the hero becomes the artwork `FORGE x Krampus` (`D:FORGE x Krampus.psd`, 1440 x 900):
   Krampus's clawed, shackled and belled hand holds a snow globe on a blacksmith's bench, with the ruby-glass FORGE mark
   inside. Built from the PSD into `assets/img/season/krampus-*`: the workshop with its embers, glow and snow but no hand
@@ -317,7 +325,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261202a`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261202b`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");
