@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/forge-mark.svg">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="foundry.css?v=20261202b">
+<link rel="stylesheet" href="foundry.css?v=20261202c">
 <script>
   document.documentElement.classList.add('js');
   // A computer that asks for less motion gets the still page, unless the visitor chose "Turn it on" (forge-motion.js).
@@ -27,11 +27,12 @@
   try { forced = calm && localStorage.getItem('forge-motion') === 'on'; } catch (e) {}
   if (calm) document.documentElement.classList.add(forced ? 'motion-forced' : 'motion-ask');
   if (!calm || forced) document.documentElement.classList.add('has-motion');
-  // Christmas season, as on the rest of the site: 25 December to the end of 1 January on the visitor's own clock
+  // Christmas season, as on the rest of the site: 25 December to the end of 31 December on the visitor's own clock
   // (?season=xmas / ?season=off to preview). The Foundry keeps its own look; it takes the ruby-glass tab icon and the snow.
+  // (The New Year season after it leaves the Foundry as it is.)
   (function () {
-    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
-    var xmas = now >= new Date(2026, 11, 25).getTime() && now < new Date(2027, 0, 2).getTime();
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas|ny)/);
+    var xmas = now >= new Date(2026, 11, 25).getTime() && now < new Date(2027, 0, 1).getTime();
     if (m) xmas = m[1] === 'xmas';
     if (!xmas) return;
     document.documentElement.classList.add('theme-xmas');
@@ -121,10 +122,10 @@
 
 <div class="cur" aria-hidden="true"><span class="cur-ring"></span><span class="cur-label"></span></div>
 
-<script src="../assets/js/forge-sound.js?v=20261202b" defer></script>
-<script src="../assets/js/forge-motion.js?v=20261202b" defer></script>
-<script src="data.js?v=20261202b"></script>
-<script src="foundry.js?v=20261202b"></script>
-<script src="../assets/js/snow.js?v=20261202b" defer></script>
+<script src="../assets/js/forge-sound.js?v=20261202c" defer></script>
+<script src="../assets/js/forge-motion.js?v=20261202c" defer></script>
+<script src="data.js?v=20261202c"></script>
+<script src="foundry.js?v=20261202c"></script>
+<script src="../assets/js/snow.js?v=20261202c" defer></script>
 </body>
 </html>

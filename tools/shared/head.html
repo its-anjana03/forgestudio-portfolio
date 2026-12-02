@@ -7,19 +7,23 @@
     try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
     if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
     if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
-    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
-    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
-    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
-    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, Christmas until the end of
+    // 31 December, then the New Year (FORGE × 2027) until the end of 14 January 2027. Preview any time with
+    // ?season=doom, ?season=xmas, ?season=ny or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas|ny)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 1).getTime() ? 'xmas' : now < new Date(2027, 0, 15).getTime() ? 'ny' : '';
     if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
     if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
 {{#home}}
     // the season's main pictures start downloading now, not when the hero's script finds them
     // (out of season the heat shader's code is fetched early instead)
-    // big and retina screens (not phones) get the Christmas art at twice the size
-    var big = theme === 'xmas' && innerWidth >= 600 && innerWidth * (window.devicePixelRatio || 1) >= 1500;
+    // big and retina screens (not phones) get the Christmas art at twice the size; the New Year art opens close on
+    // the sky, so any screen with more than about 1000 real pixels across (phones included) gets it at twice the size
+    var px = innerWidth * (window.devicePixelRatio || 1);
+    var big = theme === 'xmas' ? innerWidth >= 600 && px >= 1500 : theme === 'ny' && px >= 1000;
     if (big) root.dataset.art2x = '';
-    var pics = { doom: ['doom-back-1440', 'doom-mark', 'doom-front'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
+    var x2 = big ? '-2x' : '';
+    var pics = { doom: ['doom-back-1440', 'doom-mark', 'doom-front'], xmas: ['krampus-base' + x2, 'krampus-hand' + x2], ny: ['ny-sky' + x2, 'ny-street' + x2, 'ny-city' + x2] }[theme] || [];
     pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
       l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
     if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
@@ -30,7 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202c">
 {{#home}}
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 {{/home}}

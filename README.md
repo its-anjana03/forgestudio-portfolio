@@ -39,7 +39,7 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 │   ├── img/                           Optimised WebP images, grouped by project (big posters also have -800 phone copies)
 │   │   ├── hero/                      The mark's heat map, prepared once so visitors' computers never do it
 │   │   ├── work/                      The six project cards on the home page
-│   │   ├── season/                    The seasons (Doomsday, Christmas): scene layers, glass marks, tab icons, share pictures
+│   │   ├── season/                    The seasons (Doomsday, Christmas, New Year): scene layers, glass marks, tab icons, share pictures
 │   │   ├── og/                        1200x630 social share cards
 │   │   ├── icon-192.png, icon-512.png  Home-screen icons (site.webmanifest)
 │   │   └── forge-mark.svg             The FORGE mark (also the favicon)
@@ -115,19 +115,33 @@ unless a page is named.
 Only `transform`, `opacity` and `clip-path` move, apart from the short heat pass on headings; anything tied to the
 scroll is run by the browser itself where it can (`animation-timeline`), so a slow computer only pays while things land.
 
-## The seasons: Doomsday, then Christmas
+## The seasons: Doomsday, Christmas, then the New Year
 
-Two seasons take over the site in turn, each on the visitor's own clock, then it goes back to the FORGE golds by itself:
+Three seasons take over the site in turn, each on the visitor's own clock, then it goes back to the FORGE golds by itself:
 
 | Season | On | Look |
 |---|---|---|
 | **Doomsday** (Avengers: Doomsday, in cinemas 18 December) | until the end of 24 December 2026 | the green of the stained-glass mark |
-| **Christmas** (FORGE × KRAMPUS) | 25 December 2026 to the end of 1 January 2027 | FORGE gold over crimson heat, the ruby-glass mark |
+| **Christmas** (FORGE × KRAMPUS) | 25 December to the end of 31 December 2026 | FORGE gold over crimson heat, the ruby-glass mark |
+| **New Year** (FORGE × 2027, "Look down") | 1 January to the end of 14 January 2027 | FORGE's own golds and mark |
 
-- **When:** each page's `<head>` script adds `season` plus `theme-doom` or `theme-xmas` to the page. To move a date,
-  change `new Date(2026, 11, 25)` (Christmas starts) or `new Date(2027, 0, 2)` (Christmas ends) in
-  `tools/shared/head.html` and in `404.html`, then run `node tools/shared.js`.
-- **Preview:** add `?season=doom`, `?season=xmas` or `?season=off` to any address (`?season=on` = Doomsday).
+- **When:** each page's `<head>` script adds `season` plus `theme-doom`, `theme-xmas` or `theme-ny` to the page. To move
+  a date, change `new Date(2026, 11, 25)` (Christmas starts), `new Date(2027, 0, 1)` (the New Year starts) or
+  `new Date(2027, 0, 15)` (the New Year ends) in `tools/shared/head.html` and in `404.html`, then run
+  `node tools/shared.js` (the Foundry's own head script has the Christmas dates too).
+- **Preview:** add `?season=doom`, `?season=xmas`, `?season=ny` or `?season=off` to any address (`?season=on` = Doomsday).
+- **New Year on the home page:** the hero becomes his artwork `2027 New Year` (`D:\2027 New Year.psd`, 2880 x 1800):
+  Colombo in 2027, a glass skyline, flying taxis, air lanes and the FORGE mark drawn in the sky by a drone show; below
+  it a rain-soaked street where a girl holds a newborn and a shrine lamp is the only warm light. Cut from the PSD with
+  `_originals/newyear-2027/bake.js` into `assets/img/season/ny-*` (sky as a clean plate, the drone mark, the skyline,
+  the street with the girl, the taxis; each takes the finished picture's colours where it shows, and its hidden parts
+  are graded to match; `-2x` versions for screens with about 1000 or more device pixels across, phones included,
+  because the opening starts close on the sky). The opening is the message: it starts close on the sky with "In 2026 we
+  taught machines to think and taxis to fly.", the drones light the mark, the camera comes down to the street with "We
+  still could not keep her safe.", the lamp comes up and FORGE × 2027. lands, with "In 2027, look down" at her feet
+  and the two lines as the lede. Afterwards light rain falls, a light runs across the drone mark now and then, the
+  taxis hover and the lamp flickers. Parallax: sky 62vh, mark 46vh, skyline 30vh, taxis 22vh, street 6vh. On phones the
+  artwork ends just above the words and the opening lines play below it. The nav keeps the gold FORGE mark.
 - **The dots** behind every page (and the storm dots under Selected Work) sit at a little over half their old strength
   since 1 December 2026, so cards and text read clearly in every look.
 - **The colours** are four tracked values (`--t-pale`, `--t-gold`, `--t-ember`, `--t-deep`) in `site.css`, one set per
@@ -173,7 +187,8 @@ Two seasons take over the site in turn, each on the visitor's own clock, then it
 - **Going live:** the Christmas version waits on `preview` under the tag `xmas-2026`. The GitHub Action
   `.github/workflows/christmas.yml` (on `main`) merges that tag into `main` on 24 December at 12:00 UTC (Doomsday keeps
   running until each visitor's own midnight), switches the share picture to the Krampus scene at midnight in Sri Lanka
-  going into 25 December, and back to the FORGE picture at midnight going into 2 January. Each step has a back-up time
+  going into 25 December, to the New Year scene (`og-newyear.jpg`) at midnight going into 1 January, and back to the
+  FORGE picture at midnight going into 15 January. Each step has a back-up time
   later the same day (GitHub can delay or drop scheduled runs) and is safe to run twice; run it by hand with step
   `skip` to check that GitHub still accepts the job. If anything changes on
   `preview` before then, move the tag to the new commit (`git tag -f xmas-2026 && git push -f origin xmas-2026`).
@@ -325,7 +340,7 @@ so it works wherever a missing page is asked for).
 ## Updating content
 
 - **After changing CSS or JavaScript:** every page links its stylesheet and scripts with a version stamp
-  (`site.css?v=20261202b`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
+  (`site.css?v=20261202c`). Give them all a new one with `node tools/stamp.js 20261012a` (the date and a letter),
   so visitors' browsers fetch the new files instead of an old cached copy.
 - **New work in the Foundry:** see "Adding work" above.
 - **The home archive:** the two drifting rows of posters are plain HTML in `index.html` (section "The archive");

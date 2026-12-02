@@ -149,18 +149,19 @@ window.forgeTrack = (name, label) => {
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('season')) return;
-  // each season has its own glass mark in the nav and its own tab icon (Doomsday: green glass; Christmas: ruby glass)
-  const XMAS = root.classList.contains('theme-xmas');
+  // each season has its own glass mark in the nav and its own tab icon (Doomsday: green glass; Christmas: ruby glass).
+  // The New Year keeps FORGE's own gold mark and icon: its artwork's mark is the gold FORGE mark itself.
+  const XMAS = root.classList.contains('theme-xmas'), NY = root.classList.contains('theme-ny');
   const MARK = XMAS ? 'assets/img/season/forge-xmas-mark-96.webp' : 'assets/img/season/forge-doomsday-mark-96.webp';
   const ICON = XMAS ? 'assets/img/season/forge-xmas-icon-64.png' : 'assets/img/season/forge-doomsday-icon-64.png';
-  document.querySelectorAll('.brand').forEach((b) => {
+  if (!NY) document.querySelectorAll('.brand').forEach((b) => {
     const g = new Image(); g.className = 'glass-mark'; g.alt = ''; g.width = 30; g.height = 25;
     g.src = FORGE_BASE + MARK; b.prepend(g);
   });
   const turn = () => {
     root.classList.add('is-green');
     const icon = document.querySelector('link[rel="icon"]');
-    if (icon) { icon.type = 'image/png'; icon.href = FORGE_BASE + ICON; }
+    if (icon && !NY) { icon.type = 'image/png'; icon.href = FORGE_BASE + ICON; }
     try { sessionStorage.setItem('forge-green', '1'); } catch (e) { /* every page turns slowly instead */ }
     dispatchEvent(new Event('forge:green'));
   };

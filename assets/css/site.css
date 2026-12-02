@@ -313,6 +313,8 @@ html.season.theme-doom.is-green { --t-pale: #E3F5A6; --t-gold: #A6D94E; --t-embe
 /* Christmas (25 December to the end of 1 January): FORGE gold stays the gold; the heat beneath it burns crimson,
    like the Nutcracker's coat and the ruby glass of the Christmas mark */
 html.season.theme-xmas.is-green { --t-pale: #FFF1E0; --t-gold: #FFC247; --t-ember: #E0353F; --t-deep: #8E1B22; }
+/* New Year (1 to 14 January, FORGE × 2027): the drone mark burns in FORGE's own golds, so the heat stays gold */
+html.season.theme-ny.is-green { --t-pale: #FFF4D6; --t-gold: #FFC247; --t-ember: #FF8A00; --t-deep: #C25A00; }
 html.season.green-now { transition: none; }
 
 /* everything below follows the four colours while the season is on */

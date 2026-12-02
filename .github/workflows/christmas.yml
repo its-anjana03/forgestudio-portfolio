@@ -1,22 +1,25 @@
 # The Christmas season (FORGE × KRAMPUS) goes live on its own.
 # The site already switches seasons by each visitor's own clock (Doomsday until the end of 24 December, Christmas
-# from 25 December to the end of 1 January). This job only puts the queued Christmas version (the tag xmas-2026 on
-# preview) live in time, and switches the home page's share picture, which cannot change by date on its own.
+# from 25 December to the end of 31 December, the New Year (FORGE × 2027) from 1 January to the end of 14 January).
+# This job only puts the queued Christmas version (the tag xmas-2026 on preview) live in time, and switches the home
+# page's share picture, which cannot change by date on its own.
 name: Christmas season
 
 on:
   schedule:
     - cron: '0 12 24 12 *'    # 24 Dec 12:00 UTC: publish the queued version (Doomsday keeps running until each visitor's midnight)
     - cron: '30 18 24 12 *'   # 25 Dec 00:00 in Sri Lanka: share picture -> the Krampus scene
-    - cron: '30 18 1 1 *'     # 2 Jan 00:00 in Sri Lanka: share picture -> FORGE again
+    - cron: '30 18 31 12 *'   # 1 Jan 00:00 in Sri Lanka: share picture -> the New Year scene (FORGE × 2027)
+    - cron: '30 18 14 1 *'    # 15 Jan 00:00 in Sri Lanka: share picture -> FORGE again
     # back-up times: GitHub can delay or drop a scheduled run when it is busy; each step is safe to run twice
     - cron: '17 14 24 12 *'   # 24 Dec 14:17 UTC: publish again (no change if it is already live)
     - cron: '47 19 24 12 *'   # 25 Dec 01:17 in Sri Lanka: share picture again
-    - cron: '47 19 1 1 *'     # 2 Jan 01:17 in Sri Lanka: share picture again
+    - cron: '47 19 31 12 *'   # 1 Jan 01:17 in Sri Lanka: share picture again
+    - cron: '47 19 14 1 *'    # 15 Jan 01:17 in Sri Lanka: share picture again
   workflow_dispatch:
     inputs:
       step:
-        description: 'publish, share-xmas, share-home or skip (a dry run that only checks the job starts)'
+        description: 'publish, share-xmas, share-ny, share-home or skip (a dry run that only checks the job starts)'
         required: true
         default: publish
 
@@ -41,7 +44,8 @@ jobs:
           case "${{ github.event.schedule }}" in
             '0 12 24 12 *'|'17 14 24 12 *')  s=publish ;;
             '30 18 24 12 *'|'47 19 24 12 *') s=share-xmas ;;
-            '30 18 1 1 *'|'47 19 1 1 *')     s=share-home ;;
+            '30 18 31 12 *'|'47 19 31 12 *') s=share-ny ;;
+            '30 18 14 1 *'|'47 19 14 1 *')   s=share-home ;;
             *)               s='${{ github.event.inputs.step }}' ;;
           esac
           y=$(date -u +%Y)
@@ -71,10 +75,16 @@ jobs:
           sed -i 's#assets/img/season/og-doomsday.jpg#assets/img/season/og-xmas.jpg#g' index.html
           if git diff --quiet; then echo "nothing to change"; else git commit -am "Show the FORGE × KRAMPUS share picture for Christmas" && git push origin HEAD:main; fi
 
+      - name: Share picture -> the New Year scene
+        if: steps.step.outputs.step == 'share-ny'
+        run: |
+          sed -i 's#assets/img/season/og-xmas.jpg#assets/img/season/og-newyear.jpg#g; s#assets/img/season/og-doomsday.jpg#assets/img/season/og-newyear.jpg#g' index.html
+          if git diff --quiet; then echo "nothing to change"; else git commit -am "Show the FORGE × 2027 share picture for the New Year" && git push origin HEAD:main; fi
+
       - name: Share picture -> FORGE
         if: steps.step.outputs.step == 'share-home'
         run: |
-          sed -i 's#assets/img/season/og-xmas.jpg#assets/img/og/home.jpg#g; s#assets/img/season/og-doomsday.jpg#assets/img/og/home.jpg#g' index.html
+          sed -i 's#assets/img/season/og-newyear.jpg#assets/img/og/home.jpg#g; s#assets/img/season/og-xmas.jpg#assets/img/og/home.jpg#g; s#assets/img/season/og-doomsday.jpg#assets/img/og/home.jpg#g' index.html
           if git diff --quiet; then echo "nothing to change"; else git commit -am "Show the FORGE share picture again after the seasons" && git push origin HEAD:main; fi
 
       - name: Ask GitHub Pages to rebuild the site

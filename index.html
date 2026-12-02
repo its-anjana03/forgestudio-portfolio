@@ -26,18 +26,22 @@
     try { forced = calm && localStorage.getItem('forge-motion') === 'on'; seen = !!localStorage.getItem('forge-seen'); } catch (e) {}
     if (calm) root.classList.add(forced ? 'motion-forced' : 'motion-ask');
     if (!calm || forced) root.classList.add('has-motion', seen ? 'intro-quick' : 'intro-full');
-    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, then Christmas until the end of
-    // 1 January 2027. Preview any time with ?season=doom, ?season=xmas or ?season=off (?season=on = Doomsday, as before).
-    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas)/);
-    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 2).getTime() ? 'xmas' : '';
+    // Seasons, on the visitor's own clock: Doomsday until the end of 24 December 2026, Christmas until the end of
+    // 31 December, then the New Year (FORGE × 2027) until the end of 14 January 2027. Preview any time with
+    // ?season=doom, ?season=xmas, ?season=ny or ?season=off (?season=on = Doomsday, as before).
+    var q = location.search, now = Date.now(), m = q.match(/season=(off|on|doom|xmas|ny)/);
+    var theme = now < new Date(2026, 11, 25).getTime() ? 'doom' : now < new Date(2027, 0, 1).getTime() ? 'xmas' : now < new Date(2027, 0, 15).getTime() ? 'ny' : '';
     if (m) theme = m[1] === 'off' ? '' : m[1] === 'on' ? 'doom' : m[1];
     if (theme) root.classList.add('season', 'theme-' + theme, 'is-green', 'green-now');   // a season opens in its colours on every page
     // the season's main pictures start downloading now, not when the hero's script finds them
     // (out of season the heat shader's code is fetched early instead)
-    // big and retina screens (not phones) get the Christmas art at twice the size
-    var big = theme === 'xmas' && innerWidth >= 600 && innerWidth * (window.devicePixelRatio || 1) >= 1500;
+    // big and retina screens (not phones) get the Christmas art at twice the size; the New Year art opens close on
+    // the sky, so any screen with more than about 1000 real pixels across (phones included) gets it at twice the size
+    var px = innerWidth * (window.devicePixelRatio || 1);
+    var big = theme === 'xmas' ? innerWidth >= 600 && px >= 1500 : theme === 'ny' && px >= 1000;
     if (big) root.dataset.art2x = '';
-    var pics = { doom: ['doom-back-1440', 'doom-mark', 'doom-front'], xmas: big ? ['krampus-base-2x', 'krampus-hand-2x'] : ['krampus-base', 'krampus-hand'] }[theme] || [];
+    var x2 = big ? '-2x' : '';
+    var pics = { doom: ['doom-back-1440', 'doom-mark', 'doom-front'], xmas: ['krampus-base' + x2, 'krampus-hand' + x2], ny: ['ny-sky' + x2, 'ny-street' + x2, 'ny-city' + x2] }[theme] || [];
     pics.forEach(function (p) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/season/' + p + '.webp';
       l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); });
     if (!theme) { var mp = document.createElement('link'); mp.rel = 'modulepreload'; mp.href = 'assets/vendor/paper-shaders/shader-mount.js'; document.head.appendChild(mp); }
@@ -47,7 +51,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202c">
 <link rel="alternate" type="application/json" href="work.json" title="FORGE Studio catalogue">
 <!-- /shared:head -->
 <script type="application/ld+json">
@@ -91,7 +95,8 @@ h1 .gold { color: var(--gold); }
 /* ---------- Selected work: panes of the same smoked glass as the bar ----------
    Behind the glass sit a few soft embers (still gradients), so the panes read as glass without any live blur:
    the background is already soft, which keeps scrolling cheap on slow computers. */
-.work { position: relative; isolation: isolate; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px) clamp(80px, 12vh, 140px); }
+.work { position: relative; isolation: isolate; padding: clamp(72px, 11vh, 130px) clamp(18px, 3vw, 44px) clamp(80px, 12vh, 140px);
+  overflow-x: clip; }   /* (the cards lean back in 3D before they rise; on very wide screens the lean reached past the screen's edge) */
 .work::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(38% 30% at 18% 32%, rgba(255, 138, 0, .16), transparent 70%),
@@ -454,7 +459,7 @@ h1 { position: relative; }
 .hl-alt .x { color: var(--dim); font-weight: 500; }
 .season-word i { display: inline-block; font-style: normal; }
 html.season h1 > .hl { display: none; }
-html.theme-doom .hl-alt.alt-doom, html.theme-xmas .hl-alt.alt-xmas { display: block; }
+html.theme-doom .hl-alt.alt-doom, html.theme-xmas .hl-alt.alt-xmas, html.theme-ny .hl-alt.alt-ny { display: block; }
 .has-motion .hl-alt .hl > span, .has-motion .season-word i { animation: none; }
 html.season.has-motion .hero:not(.season-on) .hl-alt .hl > span { transform: translateY(110%); }
 html.season.has-motion .hero:not(.season-on) .season-word i { opacity: 0; }
@@ -575,6 +580,124 @@ html.theme-xmas .xmas::after { content: ''; position: absolute; inset: 0;
 @keyframes k-turn { to { transform: rotate(360deg); } }
 @keyframes k-gold-breathe { from { opacity: .1; } to { opacity: .62; } }
 @keyframes k-gold-flow { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: .95; } 45% { transform: translate3d(-183%, 188%, 0); opacity: .95; } 55% { transform: translate3d(-183%, 188%, 0); opacity: 0; } 100% { transform: translate3d(0, 0, 0); opacity: 0; } }
+
+/* =============== New Year season (1 to 14 January): FORGE × 2027, "Look down" ===============
+   His New Year artwork: Colombo in 2027, a glass skyline, flying taxis, air lanes and the FORGE mark drawn in the sky
+   by a drone show; below it a rain-soaked street, where a girl stands holding a newborn and a shrine lamp is the only
+   warm light. Built from the PSD with the finished grade in every layer: the sky (clean plate), the drone mark, the
+   skyline, the street with the girl, and the taxis.
+   The opening is the message: it starts high on the sky ("In 2026 we taught machines to think and taxis to fly."),
+   the drones light the mark, then the camera comes down to the street ("We still could not keep her safe."), the
+   lamp comes up, and FORGE × 2027 lands with "In 2027, look down" at her feet. Afterwards light rain falls, a light
+   runs across the drone mark now and then, the taxis hover and the lamp flickers. Transform and opacity only; paused
+   while the hero is off screen. Without motion the finished scene simply shows. */
+.ny, .ny-say, .ny-look { display: none; }
+html.theme-ny .ny { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #06070a; --dur: 5.8s; }
+html.theme-ny.intro-quick .ny { --dur: 2.9s; }
+html.theme-ny .ny::after { content: ''; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(90deg, rgba(5, 6, 8, .78) 0%, rgba(5, 6, 8, .45) 30%, rgba(5, 6, 8, 0) 56%), linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0) 22%); }
+.ny-art { position: absolute; left: var(--ax, 0); top: var(--ay, 0); width: var(--aw, 100%); height: var(--ah, 100%); }
+.ny[data-art="phone"] .ny-art { -webkit-mask: linear-gradient(180deg, #000 84%, transparent); mask: linear-gradient(180deg, #000 84%, transparent); }
+/* the camera: everything in the artwork sits inside it, so the opening can start close on the sky */
+.ny-cam { position: absolute; inset: 0; transform-origin: 62% 3%; }
+/* depth layers, each in a full-size wrapper that moves at its own speed when the page scrolls */
+.ny-p { position: absolute; inset: 0; }
+.ny-p > * { position: absolute; display: block; }
+.ny-sky { left: 0; top: 0; width: 100%; height: 100%; }
+.ny-mark { left: 45.66%; top: 5.889%; width: 40.417%; height: 65.333%; }
+.ny-city { left: 0; top: 2.056%; width: 100%; height: 95.056%; }
+.ny-street { left: 0; top: 0; width: 100%; height: 100%; }
+.ny-taxi { left: 42.396%; top: 12.444%; width: 37.882%; height: 26.111%; }
+/* a light that runs across the drone mark: cut to the mark itself, so only the drones catch it */
+.ny-sweep { left: 45.66%; top: 5.889%; width: 40.417%; height: 65.333%; overflow: hidden; mix-blend-mode: screen; opacity: .8;
+  -webkit-mask: url('assets/img/season/ny-mark.webp') 0 0 / 100% 100% no-repeat; mask: url('assets/img/season/ny-mark.webp') 0 0 / 100% 100% no-repeat; }
+.ny-sweep b { position: absolute; left: -60%; top: -20%; width: 45%; height: 140%; transform: translate3d(0, 0, 0) rotate(28deg); opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 250, 232, .9) 50%, rgba(255, 244, 214, 0)); }
+/* the shrine lamp: the street's only warm light */
+.ny-lamp { left: 74.41%; top: 65.94%; width: 15%; aspect-ratio: 1; margin: -7.5% 0 0 -7.5%; border-radius: 50%; mix-blend-mode: screen; opacity: 1;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, .62), rgba(255, 150, 50, .26) 42%, rgba(255, 120, 30, 0)); }
+.ny-lamp i { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 190, .7), rgba(255, 170, 70, 0)); }
+.ny-shade { position: absolute; inset: 0; background: #020305; opacity: 0; }
+.ny-rain { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.ny-rain i { position: absolute; left: var(--x); top: -12%; width: 1px; height: var(--l); opacity: 0; transform: rotate(9deg);
+  background: linear-gradient(180deg, rgba(210, 225, 245, 0), rgba(220, 232, 250, var(--o))); }
+/* the two lines of the opening (the same words stay below the title, as the lede) */
+html.theme-ny.has-motion .ny-say { display: block; position: absolute; z-index: 3; left: clamp(18px, 3vw, 44px); max-width: 14em; pointer-events: none;
+  font-weight: 600; font-size: clamp(30px, 3.8vw, 60px); line-height: 1.04; letter-spacing: -.03em; color: var(--cream); opacity: 0; text-align: left; }
+.ny-say .kicker { margin-bottom: 18px; }
+.ny-say .gold { color: var(--gold); }
+.ny-say.s1 { top: max(112px, 14vh); }
+.ny-say.s2 { bottom: 16vh; }
+/* "In 2027, look down", at her feet */
+/* (centred with translate, not transform: its rise-in animation sets transform) */
+html.theme-ny .ny-look { display: block; position: absolute; z-index: 3; left: var(--lx, 58.6%); top: var(--ly, 88%); translate: -50% 0;
+  margin: 0; text-align: center; white-space: nowrap; font-weight: 600; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--cream);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .9); }
+.ny-look b { display: block; margin-top: 4px; color: var(--gold); font-size: 18px; letter-spacing: 0; }
+/* the lede: in the season the message replaces the usual line */
+.lede-ny { display: none; }
+html.theme-ny .hero .lede:not(.lede-ny) { display: none; }
+html.theme-ny .hero .lede-ny { display: block; }
+
+/* ---------- the opening (first visit 5.8 s; a returning visitor 2.9 s) ---------- */
+.has-motion .ny:not(.is-on) .ny-art, .has-motion .ny:not(.is-on) ~ .ny-say { visibility: hidden; }
+.has-motion .ny.is-on .ny-cam { animation: ny-cam var(--dur) linear both; }
+.has-motion .ny.is-on .ny-shade { animation: ny-shade var(--dur) linear both; }
+.has-motion .ny.is-on .ny-mark { animation: ny-ignite var(--dur) linear both; }
+.has-motion .ny.is-on .ny-lamp { animation: ny-lamp var(--dur) linear both; }
+.has-motion .ny.is-on .ny-lamp i { animation: ny-flicker 2.6s steps(1) var(--dur) infinite; }
+.has-motion .ny.is-on .ny-taxi { animation: ny-hover 7s ease-in-out var(--dur) infinite alternate; }
+.has-motion .ny.is-on .ny-sweep b { animation: ny-sweep 9s ease-in-out calc(var(--dur) * .5) infinite; }
+html.theme-ny.has-motion .hero.season-on .ny-say.s1 { animation: ny-say1 var(--nyd) linear both; }
+html.theme-ny.has-motion .hero.season-on .ny-say.s2 { animation: ny-say2 var(--nyd) linear both; }
+html.theme-ny.has-motion .hero:not(.season-on) .ny-look { opacity: 0; }
+html.theme-ny.has-motion .hero.season-on .ny-look { animation: rise-in 1.2s cubic-bezier(.2, .7, .2, 1) calc(var(--nyd) * .96) both; }
+.ny.is-away *, .ny.is-away ~ .ny-say { animation-play-state: paused !important; }
+@keyframes ny-cam { 0% { transform: scale(1.75); } 32% { transform: scale(1.71); animation-timing-function: cubic-bezier(.5, 0, .2, 1); } 80%, 100% { transform: none; } }
+@keyframes ny-shade { 0% { opacity: 1; } 12%, 100% { opacity: 0; } }
+@keyframes ny-ignite { 0%, 9% { opacity: 0; } 11% { opacity: .35; } 12.5% { opacity: .1; } 15% { opacity: .65; } 16.5% { opacity: .4; } 24%, 100% { opacity: 1; } }
+@keyframes ny-lamp { 0%, 56% { opacity: 0; } 62% { opacity: .5; } 64% { opacity: .25; } 80%, 100% { opacity: 1; } }
+@keyframes ny-flicker { 0% { opacity: 1; } 14% { opacity: .72; } 20% { opacity: 1; } 47% { opacity: .85; } 52% { opacity: 1; } 78% { opacity: .66; } 83% { opacity: .95; } }
+@keyframes ny-hover { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(.6%, -2.2%, 0); } }
+@keyframes ny-sweep { 0% { transform: translate3d(0, 0, 0) rotate(28deg); opacity: 0; } 6% { opacity: 1; } 34% { transform: translate3d(330%, 0, 0) rotate(28deg); opacity: 1; } 38%, 100% { transform: translate3d(330%, 0, 0) rotate(28deg); opacity: 0; } }
+@keyframes ny-say1 { 0%, 13% { opacity: 0; transform: translateY(24px); } 21% { opacity: 1; transform: none; } 44% { opacity: 1; transform: none; } 52%, 100% { opacity: 0; transform: translateY(-18px); } }
+@keyframes ny-say2 { 0%, 58% { opacity: 0; transform: translateY(24px); } 66% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(-14px); } }
+/* the title and the words wait for the street: they land as the camera settles */
+html.theme-ny { --nyd: 5.8s; }
+html.theme-ny.intro-quick { --nyd: 2.9s; }
+html.season.theme-ny.has-motion .hero.season-on .hl-alt .hl > span { animation-delay: calc(var(--nyd) * .9); }
+html.season.theme-ny.has-motion .hero.season-on .hl-alt .hl:nth-child(2) > span { animation-delay: calc(var(--nyd) * .9 + .15s); }
+html.season.theme-ny.has-motion .hero.season-on .season-word i { animation-delay: calc(var(--nyd) * .9 + .35s + var(--k) * .07s); }
+html.season.theme-ny.has-motion .hero .kicker { animation-delay: calc(var(--nyd) * .86); }
+html.season.theme-ny.has-motion .hero .lede { animation-delay: calc(var(--nyd) * .9 + .6s); }
+html.season.theme-ny.has-motion .hero .acts { animation-delay: calc(var(--nyd) * .9 + .85s); }
+html.season.theme-ny.has-motion .hero .proof { animation-delay: calc(var(--nyd) * .9 + 1.05s); }
+@supports (animation-timeline: view()) {
+  /* New Year parallax: the sky lags furthest, then the drone mark, the skyline and the taxis; the street and the
+     girl hardly at all, so she stays while the celebrated future slides away behind her */
+  html.theme-ny.has-motion .hero .ny { animation: doom-fade linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-ny.has-motion .ny .ny-ps { animation: dpx-back linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-ny.has-motion .ny .ny-pm { animation: ny-px-mark linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-ny.has-motion .ny .ny-pc { animation: ny-px-city linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-ny.has-motion .ny .ny-pt { animation: ny-px-taxi linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-ny.has-motion .ny .ny-pst { animation: dpx-doom linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  html.theme-ny.has-motion .hero .copy { animation: dpx-copy linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+  html.theme-ny.has-motion .hero .ny-look-wrap { animation: dpx-doom linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  @keyframes ny-px-mark { to { translate: 0 46vh; } }
+  @keyframes ny-px-city { to { translate: 0 30vh; } }
+  @keyframes ny-px-taxi { to { translate: 0 22vh; } }
+}
+.ny-look-wrap { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+@media (max-width: 820px), (max-aspect-ratio: 4/5) {
+  html.theme-ny .ny::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, .86) 34%, rgba(10, 9, 8, 0) 50%); }
+  html.theme-ny.has-motion .ny-say { top: var(--sy, 60vh); bottom: auto; left: 18px; right: 18px; max-width: none; text-align: center; font-size: clamp(26px, 7.4vw, 40px); }
+  .ny-look { font-size: 12px; }
+  .ny-look b { font-size: 15px; margin-top: 2px; }
+}
+/* the label steps aside when the words leave it no room (set by the scene's script) */
+html.theme-ny .ny-look-wrap.is-off .ny-look { display: none; }
+/* short phones: the proof line makes way for the scene in this season */
+@media (max-width: 820px) and (max-height: 640px) { html.theme-ny .hero .proof { display: none; } }
 
 /* =============== The storm follows down, through the dots ===============
    Below the hero the storm carries on as the page's own dots: a layer cut on exactly the same dot lattice as the
@@ -835,6 +958,113 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
       if ('IntersectionObserver' in window) new IntersectionObserver((en) => { const away = !en[0].isIntersecting; xm.classList.toggle('is-away', away); falls.forEach((a) => (away ? a.pause() : a.play())); }).observe(hero);
     })();
     </script>
+    <!-- New Year season: FORGE × 2027, "Look down" (pictures load only in the season) -->
+    <div class="ny" aria-hidden="true">
+      <div class="ny-art">
+        <div class="ny-cam">
+          <span class="ny-p ny-ps"><img class="ny-sky" alt="" width="1440" height="900" data-src="assets/img/season/ny-sky.webp" data-src2x="assets/img/season/ny-sky-2x.webp"></span>
+          <span class="ny-p ny-pm"><img class="ny-mark" alt="" width="582" height="588" data-src="assets/img/season/ny-mark.webp" data-src2x="assets/img/season/ny-mark-2x.webp"><span class="ny-sweep"><b></b></span></span>
+          <span class="ny-p ny-pc"><img class="ny-city" alt="" width="1440" height="856" data-src="assets/img/season/ny-city.webp" data-src2x="assets/img/season/ny-city-2x.webp"></span>
+          <span class="ny-p ny-pt"><img class="ny-taxi" alt="" width="546" height="235" data-src="assets/img/season/ny-taxi.webp" data-src2x="assets/img/season/ny-taxi-2x.webp"></span>
+          <span class="ny-p ny-pst"><img class="ny-street" alt="" width="1440" height="900" data-src="assets/img/season/ny-street.webp" data-src2x="assets/img/season/ny-street-2x.webp"><span class="ny-lamp"><i></i></span></span>
+          <span class="ny-shade"></span>
+        </div>
+      </div>
+      <span class="ny-rain"></span>
+    </div>
+    <p class="ny-say s1" aria-hidden="true"><span class="kicker">New Year <b>/</b> 2027</span>In 2026 we taught machines to think and taxis to fly.</p>
+    <p class="ny-say s2" aria-hidden="true">We still could not keep <span class="gold">her</span> safe.</p>
+    <div class="ny-look-wrap"><p class="ny-look">In 2027, look down<b aria-hidden="true">↓</b></p></div>
+    <script>
+    /* The New Year scene: sized to cover the hero with the girl kept in view (on a tall phone screen the artwork
+       sits at the top, the girl whole, above the words); the rain is made here; the opening starts once the
+       pictures are ready. */
+    (() => {
+      const root = document.documentElement, ny = document.querySelector('.ny'), hero = ny && ny.closest('.hero');
+      if (!ny || !root.classList.contains('theme-ny')) return;
+      const art = ny.querySelector('.ny-art'), look = hero.querySelector('.ny-look-wrap'), RATIO = 1440 / 900;
+      const tall = matchMedia('(max-aspect-ratio: 4/5), (max-width: 820px) and (max-aspect-ratio: 5/4)');
+      // where she stands in the artwork (her feet), and the lamp: both must stay in view
+      const GIRL = { x: .586, feet: .855 }, FX = .6, FY = .55;
+      const fit = () => {
+        const w = hero.clientWidth, h = hero.clientHeight;
+        let aw, ah, ax, ay;
+        if (tall.matches) {
+          // phones and upright tablets: the artwork across the top, ending just above the words, centred on her;
+          // the two opening lines play in the space below it, where the words will land
+          const copy = hero.querySelector('.copy');   // (the words come after this script in the page)
+          ay = Math.max(48, h * .05);
+          const words = copy ? copy.getBoundingClientRect().top - hero.getBoundingClientRect().top : h * .6;
+          ah = Math.min(h * (w < 600 ? .58 : .62), words - 14 - ay); aw = ah * RATIO;
+          if (aw < w) { aw = w; ah = aw / RATIO; }
+          ax = Math.min(0, Math.max(w - aw, w / 2 - aw * GIRL.x));
+          hero.style.setProperty('--sy', Math.round(ay + ah + 22) + 'px');
+          ny.dataset.art = 'phone';
+        } else {
+          aw = w; ah = w / RATIO; if (ah < h) { ah = h; aw = h * RATIO; }
+          ax = Math.min(0, Math.max(w - aw, w / 2 - aw * FX)); ay = Math.min(0, Math.max(h - ah, h / 2 - ah * FY));
+          ny.dataset.art = 'desk';
+        }
+        art.style.setProperty('--aw', aw + 'px'); art.style.setProperty('--ah', ah + 'px');
+        art.style.setProperty('--ax', ax + 'px'); art.style.setProperty('--ay', ay + 'px');
+        // "In 2027, look down" just below her feet, never off the screen and never on the words
+        const label = look.querySelector('.ny-look'), lw = label.offsetWidth || 190, lh = label.offsetHeight || 44;
+        // (within the first screen: on a phone held sideways the hero is taller than the screen)
+        let lx = Math.min(w - lw / 2 - 10, Math.max(lw / 2 + 10, ax + aw * GIRL.x)), ly = Math.min(Math.min(h, innerHeight) - lh - 12, ay + ah * (GIRL.feet + .035));
+        let off = false;
+        const copy = hero.querySelector('.copy');
+        if (copy) {
+          const top = hero.getBoundingClientRect().top, left = hero.getBoundingClientRect().left;
+          // the words as they read on screen (their real text, not their boxes)
+          let tl = Infinity, tt = Infinity, tr = -Infinity, tb = -Infinity;
+          copy.querySelectorAll('.kicker, h1 .hl-alt.alt-ny .hl > span, .lede-ny, .acts > *, .proof').forEach((el) => {
+            if (!el.offsetParent) return;
+            const rg = document.createRange(); rg.selectNodeContents(el); const b = rg.getBoundingClientRect();
+            if (!b.width) return;
+            tl = Math.min(tl, b.left - left); tt = Math.min(tt, b.top - top); tr = Math.max(tr, b.right - left); tb = Math.max(tb, b.bottom - top);
+          });
+          const hits = () => lx - lw / 2 < tr + 12 && lx + lw / 2 > tl - 12 && ly < tb + 8 && ly + lh > tt - 8;
+          if (tt < Infinity && hits()) {
+            if (tall.matches) ly = tt - 10 - lh;                                    // upright screens: just above the words
+            else { lx = tr + 20 + lw / 2; if (lx + lw / 2 > w - 10) off = true; }  // wide screens: beside them, or not at all
+          }
+        }
+        look.classList.toggle('is-off', off);
+        look.style.setProperty('--lx', Math.round(lx) + 'px');
+        look.style.setProperty('--ly', Math.round(ly) + 'px');
+      };
+      fit(); new ResizeObserver(fit).observe(hero); tall.addEventListener('change', fit);
+      addEventListener('DOMContentLoaded', fit); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+      // (the title comes later in the page, so its label is changed once the page has been read)
+      addEventListener('DOMContentLoaded', () => { const h1 = hero.querySelector('h1[data-label-ny]'); if (h1) h1.setAttribute('aria-label', h1.dataset.labelNy); });
+      const imgs = [...ny.querySelectorAll('img[data-src]')], art2x = 'art2x' in root.dataset;   // (set by the head script)
+      imgs.forEach((i) => { i.src = art2x && i.dataset.src2x || i.dataset.src; });
+      // light rain: thin streaks at three depths, falling by the Web Animations API in plain numbers
+      const r = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+      let streaks = '';
+      const band = (i0, n, l0, l1, o0, o1) => { for (let i = i0; i < i0 + n; i++)
+        streaks += '<i style="--x:' + (r(i, 1) * 104 - 2).toFixed(1) + '%;--l:' + Math.round(l0 + r(i, 2) * (l1 - l0)) + 'px;--o:' + (o0 + r(i, 3) * (o1 - o0)).toFixed(2) + '" data-d="' + (r(i, 4)).toFixed(3) + '"></i>'; };
+      band(0, 34, 28, 52, .14, .26);    // far: short, faint
+      band(100, 18, 60, 96, .2, .34);   // near: longer, brighter
+      ny.querySelector('.ny-rain').innerHTML = streaks;
+      let falls = [];
+      const rain = () => {
+        if (!root.classList.contains('has-motion') || !('animate' in Element.prototype)) return;
+        const lead = (parseFloat(getComputedStyle(ny).getPropertyValue('--dur')) || 5.8) * 560;
+        falls = [...ny.querySelectorAll('.ny-rain i')].map((el) => {
+          const k = +el.dataset.d, near = parseFloat(el.style.getPropertyValue('--l')) > 56, d = (near ? 620 : 900) + k * 380;
+          return el.animate([{ transform: 'translate3d(0, 0, 0) rotate(9deg)', opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 },
+            { transform: 'translate3d(-' + (near ? 22 : 14) + 'vh, 124vh, 0) rotate(9deg)', opacity: 0 }], { duration: d, delay: lead + k * d * 3, iterations: Infinity, easing: 'linear' });
+        });
+      };
+      let started = false;
+      const start = () => { if (started) return; started = true; ny.classList.add('is-on'); hero.classList.add('season-on', 'ny-on'); rain(); };
+      Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(start);
+      setTimeout(start, 3500);   // a slow connection still gets the scene, in whatever state it has loaded
+      // the living scene rests while the hero is off screen
+      if ('IntersectionObserver' in window) new IntersectionObserver((en) => { const away = !en[0].isIntersecting; ny.classList.toggle('is-away', away); falls.forEach((a) => (away ? a.pause() : a.play())); }).observe(hero);
+    })();
+    </script>
     <div class="lattice" data-paper-shader aria-hidden="true"></div>
     <div class="heat" data-paper-shader aria-hidden="true">
       <svg class="layer steel" viewBox="0 0 2962 2488" preserveAspectRatio="none"><path fill="#100E0C" d="M2962,267L2499,0L1038,392L771,854L1234,1121L504,1317L0,2190L516,2488L1162,2314L1430,1851L2160,1656L2427,1193L1964,925L2695,729Z"/></svg>
@@ -843,8 +1073,9 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
 
     <div class="copy">
       <span class="kicker">Thinura Anjana <b>/</b> FORGE Studio</span>
-      <h1 aria-label="Enter the world of FORGE." data-label-doom="FORGE × Doomsday." data-label-xmas="FORGE × Krampus."><span class="hl" aria-hidden="true"><span>Enter the world</span></span><span class="hl" aria-hidden="true"><span>of <span class="gold forge-word"><i style="--k:0">F</i><i style="--k:1">O</i><i style="--k:2">R</i><i style="--k:3">G</i><i style="--k:4">E</i><i style="--k:5">.</i></span></span></span><span class="hl-alt alt-doom" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold doom-word season-word"><i style="--k:0">D</i><i style="--k:1">O</i><i style="--k:2">O</i><i style="--k:3">M</i><i style="--k:4">S</i><i style="--k:5">D</i><i style="--k:6">A</i><i style="--k:7">Y</i><i style="--k:8">.</i></span></span></span></span><span class="hl-alt alt-xmas" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold xmas-word season-word"><i style="--k:0">K</i><i style="--k:1">R</i><i style="--k:2">A</i><i style="--k:3">M</i><i style="--k:4">P</i><i style="--k:5">U</i><i style="--k:6">S</i><i style="--k:7">.</i></span></span></span></span></h1>
+      <h1 aria-label="Enter the world of FORGE." data-label-doom="FORGE × Doomsday." data-label-xmas="FORGE × Krampus." data-label-ny="FORGE × 2027."><span class="hl" aria-hidden="true"><span>Enter the world</span></span><span class="hl" aria-hidden="true"><span>of <span class="gold forge-word"><i style="--k:0">F</i><i style="--k:1">O</i><i style="--k:2">R</i><i style="--k:3">G</i><i style="--k:4">E</i><i style="--k:5">.</i></span></span></span><span class="hl-alt alt-doom" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold doom-word season-word"><i style="--k:0">D</i><i style="--k:1">O</i><i style="--k:2">O</i><i style="--k:3">M</i><i style="--k:4">S</i><i style="--k:5">D</i><i style="--k:6">A</i><i style="--k:7">Y</i><i style="--k:8">.</i></span></span></span></span><span class="hl-alt alt-xmas" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold xmas-word season-word"><i style="--k:0">K</i><i style="--k:1">R</i><i style="--k:2">A</i><i style="--k:3">M</i><i style="--k:4">P</i><i style="--k:5">U</i><i style="--k:6">S</i><i style="--k:7">.</i></span></span></span></span><span class="hl-alt alt-ny" aria-hidden="true"><span class="hl"><span>FORGE</span></span><span class="hl"><span><span class="x">×</span> <span class="gold ny-word season-word"><i style="--k:0">2</i><i style="--k:1">0</i><i style="--k:2">2</i><i style="--k:3">7</i><i style="--k:4">.</i></span></span></span></span></h1>
       <p class="lede"><b>Film posters, campaigns and brand identity</b>, designed by hand since 2019. Seven years, 200+ designs.</p>
+      <p class="lede lede-ny">In 2026 we taught machines to think and taxis to fly. <b>We still could not keep her safe.</b></p>
       <div class="acts">
         <a class="btn primary glass-gold" href="#work">See the work <span aria-hidden="true">→</span></a>
       </div>
@@ -1055,10 +1286,10 @@ html.season .sig.is-hot .sig-mark { filter: drop-shadow(0 0 7px color-mix(in srg
   })();
 </script>
 <!-- shared:scripts home -->
-<script src="assets/js/site.js?v=20261202b"></script>
-<script src="assets/js/snow.js?v=20261202b" defer></script>
-<script src="assets/js/portrait-burn.js?v=20261202b" defer></script>
-<script src="assets/js/forge-motion.js?v=20261202b" defer></script>
+<script src="assets/js/site.js?v=20261202c"></script>
+<script src="assets/js/snow.js?v=20261202c" defer></script>
+<script src="assets/js/portrait-burn.js?v=20261202c" defer></script>
+<script src="assets/js/forge-motion.js?v=20261202c" defer></script>
 <!-- /shared:scripts -->
 <script>
 /* The season title (FORGE × DOOMSDAY. or FORGE × KRAMPUS.) is sized to fit the title's width at any screen size */
